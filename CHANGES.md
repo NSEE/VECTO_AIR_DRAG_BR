@@ -1,5 +1,12 @@
 VECTO-AirDrag: Changes
 ===================
+#### 2018-02-15: v3.1.6 ####
+TUG improvements:
+
+  * New version number
+  * Hotfix for VECTO Input file
+  * Culture info is automatically set to [en-US] standard
+  
 #### 2018-02-08: v3.1.5 ####
 TUG improvements:
 
