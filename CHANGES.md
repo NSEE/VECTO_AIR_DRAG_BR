@@ -1,5 +1,11 @@
 VECTO-AirDrag: Changes
 ===================
+#### 2018-06-26: v3.1.7 ####
+TUG improvements:
+
+  * New version number
+  * Correction of the result output for gearbox type AT if n_eng is given
+  
 #### 2018-02-15: v3.1.6 ####
 TUG improvements:
 
