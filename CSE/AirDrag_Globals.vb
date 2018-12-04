@@ -449,25 +449,25 @@ Module AirDrag_Globals
             Case tCompCali.rh_stat
                 Return "rh_stat"
             Case tCompCali.n_ec
-                If AT Then
+                If APT Then
                     Return "n_card"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng"
                 Else
                     Return "ERROR"
                 End If
             Case tCompCali.n_ec_1s
-                If AT Then
+                If APT Then
                     Return "n_card_1s"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_1s"
                 Else
                     Return "ERROR"
                 End If
             Case tCompCali.n_ec_float
-                If AT Then
+                If APT Then
                     Return "n_card_float"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_float"
                 Else
                     Return "ERROR"
@@ -605,57 +605,57 @@ Module AirDrag_Globals
             Case tCompErg.calcT
                 Return "calcT"
             Case tCompErg.n_ec
-                If AT Then
+                If APT Then
                     Return "n_card"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s
-                If AT Then
+                If APT Then
                     Return "n_card_1s"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_1s"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float
-                If AT Then
+                If APT Then
                     Return "n_card_float"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_float"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s_max
-                If AT Then
+                If APT Then
                     Return "n_card_1s_max"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_1s_max"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s_min
-                If AT Then
+                If APT Then
                     Return "n_card_1s_min"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_1s_min"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float_max
-                If AT Then
+                If APT Then
                     Return "n_card_float_max"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_float_max"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float_min
-                If AT Then
+                If APT Then
                     Return "n_card_float_min"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "n_eng_float_min"
                 Else
                     Return "ERROR"
@@ -751,9 +751,9 @@ Module AirDrag_Globals
             Case tCompErg.val_dist
                 Return "val_dist"
             Case tCompErg.val_n_eng
-                If AT Then
+                If APT Then
                     Return "val_n_card"
-                ElseIf MT_AMT Then
+                ElseIf SMT_AMT_DCT Then
                     Return "val_n_eng"
                 Else
                     Return "ERROR"

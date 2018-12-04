@@ -1,5 +1,15 @@
 VECTO-AirDrag: Changes
 ===================
+#### 2018-12-04: v3.1.8 ####
+TUG improvements:
+
+  * New version number
+  * Adaption of gearbox types on new legalisation
+  * Adaption of GUI´s to only show the logo from the European Commission
+  * Update DemoData
+  * Update ReleaseNotes
+  * Update UserManual
+  
 #### 2018-06-26: v3.1.7 ####
 TUG improvements:
 

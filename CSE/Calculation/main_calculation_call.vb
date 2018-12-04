@@ -835,7 +835,7 @@ Public Module main_calculation_call
         ' Evaluation
         Select Case coastingSeq
             Case 1, 2 ' Low speed test
-                If MT_AMT Then
+                If SMT_AMT_DCT Then
                     igear = vehicleX.gearRatio_low
                 Else
                     igear = 1
@@ -845,17 +845,17 @@ Public Module main_calculation_call
                 For i = 0 To ErgValues(tCompErg.SecID).Count - 1
                     ' Identify whitch criteria is not valid
                     If ErgValues(tCompErg.user_valid)(i) = 1 Then ErgValues(tCompErg.val_User)(i) = 1
-                    If ErgValues(tCompErg.v_veh)(i) < Crt.v_veh_avg_max_LS And _
+                    If ErgValues(tCompErg.v_veh)(i) < Crt.v_veh_avg_max_LS And
                        ErgValues(tCompErg.v_veh)(i) > Crt.v_veh_avg_min_LS Then ErgValues(tCompErg.val_vVeh_avg)(i) = 1
-                    If ErgValues(tCompErg.v_veh_float_max)(i) < (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) And _
+                    If ErgValues(tCompErg.v_veh_float_max)(i) < (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) And
                        ErgValues(tCompErg.v_veh_float_min)(i) > (ErgValues(tCompErg.v_veh)(i) - Crt.v_veh_float_delta_LS) Then ErgValues(tCompErg.val_vVeh_f)(i) = 1
-                    If (ErgValues(tCompErg.tq_sum_float_max)(i) - ErgValues(tCompErg.tq_grd)(i)) < ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 + Crt.tq_sum_float_delta_LS)) And _
+                    If (ErgValues(tCompErg.tq_sum_float_max)(i) - ErgValues(tCompErg.tq_grd)(i)) < ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 + Crt.tq_sum_float_delta_LS)) And
                        (ErgValues(tCompErg.tq_sum_float_min)(i) - ErgValues(tCompErg.tq_grd)(i)) > ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 - Crt.tq_sum_float_delta_LS)) Then ErgValues(tCompErg.val_tq_f)(i) = 1
-                    If ErgValues(tCompErg.n_ec_float_max)(i) < ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 + Crt.delta_n_ec_LS) And _
+                    If ErgValues(tCompErg.n_ec_float_max)(i) < ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 + Crt.delta_n_ec_LS) And
                        ErgValues(tCompErg.n_ec_float_min)(i) > ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) - Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 - Crt.delta_n_ec_LS) Then ErgValues(tCompErg.val_n_eng)(i) = 1
-                    If ErgValues(tCompErg.dist)(i) < fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) + Crt.leng_crit And _
+                    If ErgValues(tCompErg.dist)(i) < fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) + Crt.leng_crit And
                        ErgValues(tCompErg.dist)(i) > fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) - Crt.leng_crit Then ErgValues(tCompErg.val_dist)(i) = 1
-                    If ErgValues(tCompErg.t_amb_veh)(i) > Crt.t_amb_min And _
+                    If ErgValues(tCompErg.t_amb_veh)(i) > Crt.t_amb_min And
                        ErgValues(tCompErg.t_amb_veh)(i) < Crt.t_amb_max Then ErgValues(tCompErg.val_t_amb)(i) = 1
                     If ErgValues(tCompErg.t_ground)(i) < Crt.t_ground_max Then ErgValues(tCompErg.val_t_ground)(i) = 1
 
@@ -880,7 +880,7 @@ Public Module main_calculation_call
                     ErgValues(tCompErg.val_tq_1s)(i) = 1
                 Next i
             Case Else ' high speed test
-                If MT_AMT Then
+                If SMT_AMT_DCT Then
                     igear = vehicleX.gearRatio_high
                 Else
                     igear = 1

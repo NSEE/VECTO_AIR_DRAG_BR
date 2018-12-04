@@ -535,22 +535,22 @@ Public Module input
                                 OptPar(1) = False
                             End If
                         Case tComp.n_card, tComp.n_eng
-                            If vehicleX.IsAT Then
+                            If vehicleX.IsAPT Then
                                 If MeasCheck(tComp.n_card) = False Then
                                     If MeasCheck(tComp.n_eng) = False Then
                                         Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & " or " & fCompName(tComp.n_card))
                                     Else
-                                        MT_AMT = True
-                                        AT = False
+                                        SMT_AMT_DCT = True
+                                        APT = False
                                     End If
                                 Else
-                                    AT = True
-                                    MT_AMT = False
+                                    APT = True
+                                    SMT_AMT_DCT = False
                                 End If
                             End If
-                            If vehicleX.IsMT Then
-                                MT_AMT = True
-                                AT = False
+                            If vehicleX.IsSMT_AMT_DCT Then
+                                SMT_AMT_DCT = True
+                                APT = False
                                 If MeasCheck(tComp.n_eng) = False Then
                                     Throw New Exception("Missing signal for " & fCompName(sKVM.Key))
                                 End If

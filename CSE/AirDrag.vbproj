@@ -347,6 +347,7 @@
     <None Include="Resources\bug-edit-icon.png" />
     <None Include="Resources\AirDrag.ico" />
     <None Include="Resources\Speichern_unter_klein.png" />
+    <None Include="Resources\EuropeanCommission.jpg" />
     <Content Include="Resources\Stop-icon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
