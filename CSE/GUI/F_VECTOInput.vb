@@ -172,13 +172,20 @@ Public Class F_VECTOInput
     End Function
 
     Protected Function CreateAirdrag(ns As XNamespace)
+        Dim AppVersx As String
+        If RELEASE_CANDIDATE Then
+            AppVersx = AppVers + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
+        Else
+            AppVersx = AppVers
+        End If
+
         Return New XElement(ns + "AirDrag",
                 New XElement(tns + "Data",
                     New XElement(tns + "Manufacturer", VECTOconf.Manufacturer),
                     New XElement(tns + "Model", VECTOconf.Model),
                     New XElement(tns + "CertificationNumber", VECTOconf.CertNum),
                     New XElement(tns + "Date", XmlConvert.ToString(DateTime.Now, XmlDateTimeSerializationMode.Utc)),
-                    New XElement(tns + "AppVersion", "VECTOAirDrag_" + AppVers),
+                    New XElement(tns + "AppVersion", "VECTOAirDrag_" + AppVersx),
                     New XElement(tns + "CdxA_0", Math.Round(VECTOconf.CdxA, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     New XElement(tns + "TransferredCdxA", Math.Round(VECTOconf.CdxA + VECTOconf.TransfR, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     New XElement(tns + "DeclaredCdxA", Math.Round((VECTOconf.CdxA + VECTOconf.TransfR + VECTOconf.WorstCase), 2, MidpointRounding.AwayFromZero).ToString("0.00"))))

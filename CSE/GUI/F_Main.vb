@@ -223,9 +223,12 @@ Public Class F_Main
                 logme(7, False, "Background operation ended with ERROR.")
             Else
                 logme(7, False, "Background operation ended OK.")
+                If RELEASE_CANDIDATE Then
+                    logme(7, False, "ATTENTION: RELEASE CANDIDATE, Not FOR CERTIFICATION!")
+                End If
             End If
 
-            Dim asyncJob As cAsyncJob = e.Result
+                Dim asyncJob As cAsyncJob = e.Result
             If asyncJob.IsCalibration Then Me.ButtonEval.Enabled = True
             If asyncJob.IsEvaluation And SelMode = 1 Then Me.ButtonGenVECTO.Enabled = True
             doSaveJob(False)
