@@ -1,6 +1,6 @@
 VECTO-AirDrag: Changes
 ===================
-#### 2018-12-04: v3.1.8 ####
+#### 2019-01-04: v3.1.8 ####
 TUG improvements:
 
   * New version number
@@ -9,6 +9,7 @@ TUG improvements:
   * Update DemoData
   * Update ReleaseNotes
   * Update UserManual
+  * Release candidate output
   
 #### 2018-06-26: v3.1.7 ####
 TUG improvements:
