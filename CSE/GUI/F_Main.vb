@@ -226,6 +226,9 @@ Public Class F_Main
                 If RELEASE_CANDIDATE Then
                     logme(7, False, "ATTENTION: RELEASE CANDIDATE, Not FOR CERTIFICATION!")
                 End If
+                If BETA_VERSION Then
+                    logme(7, False, "ATTENTION: BETA VERSION, Not FOR CERTIFICATION!")
+                End If
             End If
 
                 Dim asyncJob As cAsyncJob = e.Result

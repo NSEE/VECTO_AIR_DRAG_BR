@@ -175,6 +175,8 @@ Public Class F_VECTOInput
         Dim AppVersx As String
         If RELEASE_CANDIDATE Then
             AppVersx = AppVers + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
+        ElseIf BETA_VERSION Then
+            AppVersx = AppVers + " - BETA VERSION, NOT FOR CERTIFICATION!"
         Else
             AppVersx = AppVers
         End If
