@@ -30,7 +30,7 @@ Public Class cVehicle
     Protected Overrides Function HeaderOverlay() As JObject
         Return JObject.Parse(<json>{
                 "Title": "VECTO-Air Drag VEHICLE",
-                "FileVersion":  "1.0.0",
+                "FileVersion":  "1.0.1",
            }</json>.Value)
     End Function
 
@@ -49,7 +49,10 @@ Public Class cVehicle
                 "gearRatio_high":   null,
                 "axleRatio":        null,
                 "gearBox_type":     null,
-                "gearRatio_low_s":    null,
+                "tqDriftLeft":      null,
+                "tqDriftRight":     null,
+                "tDriftZero":       null,
+                "tDriftCheck":      null,
             }</json>.Value)
     End Function
 
@@ -120,6 +123,26 @@ The generic parameters for classes are stored in the GenShape.shp",
                     "required": true,
                     "title": "Gear box type is SMT, AMT, DCT or APT?",
                 },
+                "tqDriftLeft": {
+                    "title": "tq Drift Left", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tqDriftRight": {
+                    "title": "tq Drift Right", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tDriftZero": {
+                    "title": "t Drift Zero", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tDriftCheck": {
+                    "title": "t Drift Check", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
             }
         }</json>.Value
     End Function
@@ -270,6 +293,38 @@ The generic parameters for classes are stored in the GenShape.shp",
         End Get
         Set(ByVal value As gearBoxConfig)
             Me.Body("gearBox_type") = value.ToString()
+        End Set
+    End Property
+    Public Property tqDriftLeft As String
+        Get
+            Return Me.Body("tqDriftLeft")
+        End Get
+        Set(ByVal value As String)
+            Me.Body("tqDriftLeft") = value
+        End Set
+    End Property
+    Public Property tqDriftRight As String
+        Get
+            Return Me.Body("tqDriftRight")
+        End Get
+        Set(ByVal value As String)
+            Me.Body("tqDriftRight") = value
+        End Set
+    End Property
+    Public Property tDriftZero As String
+        Get
+            Return Me.Body("tDriftZero")
+        End Get
+        Set(ByVal value As String)
+            Me.Body("tDriftZero") = value
+        End Set
+    End Property
+    Public Property tDriftCheck As String
+        Get
+            Return Me.Body("tDriftCheck")
+        End Get
+        Set(ByVal value As String)
+            Me.Body("tDriftCheck") = value
         End Set
     End Property
 #End Region ' "json props"

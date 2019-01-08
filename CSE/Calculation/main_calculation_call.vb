@@ -110,6 +110,12 @@ Public Module main_calculation_call
                 ReadDataFile(Job.coasting_fpaths(i), MSC, vehicle)
                 Starttime(i) = CalcData(tCompCali.t).First
                 Endtime(i) = CalcData(tCompCali.t).Last
+                If (i = 1 And Starttime(i) < vehicle.tDriftZero) Then
+                    logme(9, False, format("The Starttime of LS1 is shorter then tDriftZero in the vehicle file (Starttime: {0} < tDriftZero {1})!", Starttime(i), vehicle.tDriftZero))
+                End If
+                If (i = 2 And Starttime(i) > vehicle.tDriftCheck) Then
+                    logme(9, False, format("The Starttime of LS2 is greater then tDriftCheck in the vehicle file (Starttime: {0} > tDriftCheck {1})!", Starttime(i), vehicle.tDriftCheck))
+                End If
 
                 ' Exit function if error is detected
                 If BWorker.CancellationPending Then Return
@@ -1091,6 +1097,17 @@ Public Module main_calculation_call
             Else
                 logme(8, False, format("The axleRatio in the vehicle file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})!", Job.vehicle_fpath, AnzDigit))
             End If
+        End If
+
+        'Check the left drift
+        If Math.Abs(Convert.ToDouble(vehicle.tqDriftLeft)) > 25 Then
+            Flag = False
+            logme(9, False, format("The tqLeftDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+        End If
+        'Check the right drift
+        If Math.Abs(Convert.ToDouble(vehicle.tqDriftRight)) > 25 Then
+            Flag = False
+            logme(9, False, format("The tqRightDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
         End If
 
         Return Flag
