@@ -642,9 +642,9 @@ Public Module input
                                 Throw New Exception("The beta_ic angle is higher then +-360°! This is not a valid angle. Please correct.")
                             End If
                         ElseIf sKV.Key = tComp.tq_l Then
-                            InputData(tComp.tq_l)(tDim) = InputData(tComp.tq_l)(tDim) - vehicleX.tqDriftLeft * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero)
+                            CalcData(tCompCali.tq_l_c).Add(InputData(sKV.Key)(tDim) - vehicleX.tqDriftLeft * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
                         ElseIf sKV.Key = tComp.tq_r Then
-                            InputData(tComp.tq_r)(tDim) = InputData(tComp.tq_r)(tDim) - vehicleX.tqDriftRight * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero)
+                            CalcData(tCompCali.tq_r_c).Add(InputData(sKV.Key)(tDim) - vehicleX.tqDriftRight * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
                         End If
                     Next sKV
 

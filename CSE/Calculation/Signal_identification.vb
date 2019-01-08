@@ -871,7 +871,7 @@ Module Signal_identification
             CalcData(tCompCali.omega_wh)(i) = (CalcData(tCompCali.n_ec)(i) * Math.PI / (30 * vehicleX.axleRatio * igear))
 
             ' Torque sum
-            CalcData(tCompCali.tq_sum)(i) = InputData(tComp.tq_l)(i) + InputData(tComp.tq_r)(i)
+            CalcData(tCompCali.tq_sum)(i) = CalcData(tCompCali.tq_l_c)(i) + CalcData(tCompCali.tq_r_c)(i)
 
             ' Time
             If CalcData(tCompCali.v_veh_c)(i) < (2.5 * 3.6) Then
@@ -881,7 +881,7 @@ Module Signal_identification
             End If
 
             ' F trac raw
-            CalcData(tCompCali.F_trac)(i) = (InputData(tComp.tq_l)(i) + InputData(tComp.tq_r)(i)) * CalcData(tCompCali.omega_wh)(i) / (CalcData(tCompCali.v_veh_c)(i) / 3.6)
+            CalcData(tCompCali.F_trac)(i) = (CalcData(tCompCali.tq_l_c)(i) + CalcData(tCompCali.tq_r_c)(i)) * CalcData(tCompCali.omega_wh)(i) / (CalcData(tCompCali.v_veh_c)(i) / 3.6)
 
             If Crt.gradient_correction Then
                 If CalcData(tCompCali.SecID)(i) <> 0 Then

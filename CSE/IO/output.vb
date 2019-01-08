@@ -340,6 +340,8 @@ Module output
 
         If Not calibration Then
             AddToErg(tCompCali.omega_wh, fCompName(tCompCali.omega_wh), fCompUnit(tCompCali.omega_wh), "CalcData")
+            AddToErg(tCompCali.tq_l_c, fCompName(tCompCali.tq_l_c), fCompUnit(tCompCali.tq_l_c), "CalcData")
+            AddToErg(tCompCali.tq_r_c, fCompName(tCompCali.tq_r_c), fCompUnit(tCompCali.tq_r_c), "CalcData")
             AddToErg(tCompCali.tq_sum, fCompName(tCompCali.tq_sum), fCompUnit(tCompCali.tq_sum), "CalcData")
             AddToErg(tCompCali.tq_sum_1s, fCompName(tCompCali.tq_sum_1s), fCompUnit(tCompCali.tq_sum_1s), "CalcData")
             AddToErg(tCompCali.tq_sum_float, fCompName(tCompCali.tq_sum_float), fCompUnit(tCompCali.tq_sum_float), "CalcData")

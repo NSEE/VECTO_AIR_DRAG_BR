@@ -45,6 +45,8 @@ Module AirDrag_Globals
         lati_UTM
         longi_UTM
         trigger_c
+        tq_l_c
+        tq_r_c
         SecID
         DirID
         lati_root
@@ -418,6 +420,10 @@ Module AirDrag_Globals
                 Return "slope_deg"
             Case tCompCali.omega_wh
                 Return "omega_wh"
+            Case tCompCali.tq_l_c
+                Return "tq_l_c"
+            Case tCompCali.tq_r_c
+                Return "tq_r_c"
             Case tCompCali.tq_sum
                 Return "tq_sum"
             Case tCompCali.tq_sum_1s
@@ -521,6 +527,10 @@ Module AirDrag_Globals
                 Return "[°]"
             Case tCompCali.omega_wh
                 Return "[rad/s]"
+            Case tCompCali.tq_l_c
+                Return "[Nm]"
+            Case tCompCali.tq_r_c
+                Return "[Nm]"
             Case tCompCali.tq_sum
                 Return "[Nm]"
             Case tCompCali.tq_sum_1s
