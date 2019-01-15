@@ -60,7 +60,11 @@ Module output
             FileOut.WriteLine("#")
 
             ' Write the head and units
-            FileOut.WriteLine(ErgHead("InputData") & Prefs.listSep & ErgHead("InputUndefData") & Prefs.listSep & ErgHead("CalcData"))
+            If ErgEntryListI.Count > 0 Then s.Append(ErgHead("InputData"))
+            If ErgEntryListIU.Count > 0 Then s.Append(Prefs.listSep & ErgHead("InputUndefData"))
+            If ErgEntryListC.Count > 0 Then s.Append(Prefs.listSep & ErgHead("CalcData"))
+            FileOut.WriteLine(s.ToString)
+            s.Clear()
 
             ' Write the data
             For i = 0 To InputData.Item(tComp.t).Count - 1
