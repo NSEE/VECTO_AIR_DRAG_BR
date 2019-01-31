@@ -1,5 +1,13 @@
 VECTO-AirDrag: Changes
 ===================
+#### 2019-01-31: v3.1.9 ####
+TUG improvements:
+
+  * New version number
+  * Adaption of gearbox types. Old gearbox types are also valid
+  * Update DemoData
+  * Update ReleaseNotes
+  
 #### 2019-01-04: v3.1.8 ####
 TUG improvements:
 

@@ -18,7 +18,9 @@ Public Enum VehicleConfig
 End Enum
 
 Public Enum gearBoxConfig
+    AT
     APT
+    MT_AMT
     SMT
     AMT
     DCT
@@ -116,7 +118,7 @@ The generic parameters for classes are stored in the GenShape.shp",
                 }, 
                 "gearBox_type": {
                     "title": "gearBox type", 
-                    "enum": ["SMT", "AMT", "DCT", "APT"],
+                    "enum": ["SMT", "AMT", "DCT", "APT", "AT", "MT_AMT"],
                     "required": true,
                     "title": "Gear box type is SMT, AMT, DCT or APT?",
                 },
@@ -282,13 +284,13 @@ The generic parameters for classes are stored in the GenShape.shp",
 
     Public ReadOnly Property IsAPT As Boolean
         Get
-            Return Me.gearBox_type = gearBoxConfig.APT
+            Return (Me.gearBox_type = gearBoxConfig.APT Or Me.gearBox_type = gearBoxConfig.AT)
         End Get
     End Property
 
     Public ReadOnly Property IsSMT_AMT_DCT As Boolean
         Get
-            Return (Me.gearBox_type = gearBoxConfig.SMT Or Me.gearBox_type = gearBoxConfig.AMT Or Me.gearBox_type = gearBoxConfig.DCT)
+            Return (Me.gearBox_type = gearBoxConfig.SMT Or Me.gearBox_type = gearBoxConfig.AMT Or Me.gearBox_type = gearBoxConfig.DCT Or Me.gearBox_type = gearBoxConfig.MT_AMT)
         End Get
     End Property
 End Class
