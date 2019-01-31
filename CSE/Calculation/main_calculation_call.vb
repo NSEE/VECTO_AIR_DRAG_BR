@@ -1100,14 +1100,18 @@ Public Module main_calculation_call
         End If
 
         'Check the left drift
-        If Math.Abs(Convert.ToDouble(vehicle.tqDriftLeft)) > 25 Then
-            Flag = False
-            logme(9, False, format("The tqLeftDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
-        End If
-        'Check the right drift
-        If Math.Abs(Convert.ToDouble(vehicle.tqDriftRight)) > 25 Then
-            Flag = False
-            logme(9, False, format("The tqRightDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+        If Not vehicle.OldVehicle Then
+            If Math.Abs(Convert.ToDouble(vehicle.tqDriftLeft)) > 25 Then
+                Flag = False
+                logme(9, False, format("The tqLeftDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+            End If
+            'Check the right drift
+            If Math.Abs(Convert.ToDouble(vehicle.tqDriftRight)) > 25 Then
+                Flag = False
+                logme(9, False, format("The tqRightDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+            End If
+        Else
+            logme(8, False, format("Old vehicle file is used. CALCULATION WITHOUT DRIFT CORRECTION! ({0})", Job.vehicle_fpath))
         End If
 
         Return Flag

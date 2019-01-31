@@ -18,7 +18,9 @@ Public Enum VehicleConfig
 End Enum
 
 Public Enum gearBoxConfig
+    AT
     APT
+    MT_AMT
     SMT
     AMT
     DCT
@@ -26,6 +28,7 @@ End Enum
 
 Public Class cVehicle
     Inherits cJsonFile
+    Private IsOldVeh As Boolean
 
     Protected Overrides Function HeaderOverlay() As JObject
         Return JObject.Parse(<json>{
@@ -146,7 +149,75 @@ The generic parameters for classes are stored in the GenShape.shp",
             }
         }</json>.Value
     End Function
-
+    Public Shared Function JSchemaStrOld(Optional ByVal isStrictBody As Boolean = False) As String
+        Dim allowAdditionalProps_str As String = (Not isStrictBody).ToString.ToLower
+        Return <json>{
+            "title": "Schema for VECTO-Air Drag VEHICLE",
+            "type": "object", "additionalProperties": <%= allowAdditionalProps_str %>, 
+            "required": true,
+            "properties": {
+                "classCode": {
+                    "title": "Class code [1-16]",
+                    "type": "integer", 
+                    "required": true,
+                    "description": "The class the vehicle belongs to according to the legislation.
+The generic parameters for classes are stored in the GenShape.shp",
+                }, 
+                "configuration with trailer": {
+                    "title": "Vehicle Configuration with trailer", 
+                    "enum": ["no", "yes"],
+                    "required": true,
+                    "title": "Vehicle contains trailer?", 
+                }, 
+                "GVMMax": {
+                    "title": "Maximum gross vehicle mass [kg]", 
+                    "type":"number",                     
+                    "required": true,
+                },
+                "vVehMax": {
+                    "title": "Vehicle maximum design speed [km/h]", 
+                    "type":"number",                     
+                    "required": false,
+                },
+                "vehHeight": {
+                    "title": "Vehicle height [m]", 
+                    "type":"number",                     
+                    "required": true,
+                } ,
+                "anemometerHeight": {
+                    "title": "Anemomenter height [m]", 
+                    "type":"number",                     
+                    "required": true,
+                }, 
+                "testMass": {
+                    "title": "Vehicle test mass [kg]", 
+                    "type":"number",                   
+                    "required": true,
+                }, 
+                "gearRatio_low": {
+                    "title": "Gear ratio low speed", 
+                    "type":"string",                     
+                    "required": true,
+                }, 
+                "gearRatio_high": {
+                    "title": "Gear ratio high speed", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "axleRatio": {
+                    "title": "Axle ratio", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "gearBox_type": {
+                    "title": "gearBox type", 
+                    "enum": ["MT_AMT", "AT"],
+                    "required": true,
+                    "title": "Gear box type is MT_AMT or AT?",
+                }, 
+            }
+        }</json>.Value
+    End Function
 
     ''' <summary>creates defaults</summary>
     ''' <remarks>See cJsonFile() constructor</remarks>
@@ -177,8 +248,15 @@ The generic parameters for classes are stored in the GenShape.shp",
         End If
 
         ' Check schema
-        Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
-        ValidateJson(Body, schema, validateMsgs)
+        If (Me.FileVersion = "1.0.0") Then
+            Dim schema = JsonSchema.Parse(JSchemaStrOld(isStrictBody))
+            ValidateJson(Body, schema, validateMsgs)
+            IsOldVeh = True
+        Else
+            Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+            ValidateJson(Body, schema, validateMsgs)
+            IsOldVeh = False
+        End If
 
         If validateMsgs.Any() Then Return
 
@@ -327,6 +405,14 @@ The generic parameters for classes are stored in the GenShape.shp",
             Me.Body("tDriftCheck") = value
         End Set
     End Property
+    Public Property OldVehicle As Boolean
+        Get
+            Return IsOldVeh
+        End Get
+        Set(ByVal value As Boolean)
+            IsOldVeh = value
+        End Set
+    End Property
 #End Region ' "json props"
 
     Public ReadOnly Property IsWithTrailer As Boolean
@@ -337,13 +423,13 @@ The generic parameters for classes are stored in the GenShape.shp",
 
     Public ReadOnly Property IsAPT As Boolean
         Get
-            Return Me.gearBox_type = gearBoxConfig.APT
+            Return (Me.gearBox_type = gearBoxConfig.APT Or Me.gearBox_type = gearBoxConfig.AT)
         End Get
     End Property
 
     Public ReadOnly Property IsSMT_AMT_DCT As Boolean
         Get
-            Return (Me.gearBox_type = gearBoxConfig.SMT Or Me.gearBox_type = gearBoxConfig.AMT Or Me.gearBox_type = gearBoxConfig.DCT)
+            Return (Me.gearBox_type = gearBoxConfig.SMT Or Me.gearBox_type = gearBoxConfig.AMT Or Me.gearBox_type = gearBoxConfig.DCT Or Me.gearBox_type = gearBoxConfig.MT_AMT)
         End Get
     End Property
 End Class

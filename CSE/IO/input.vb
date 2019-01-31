@@ -644,8 +644,13 @@ Public Module input
                         End If
                     Next sKV
 
-                    CalcData(tCompCali.tq_l_c).Add(InputData(tComp.tq_l)(tDim) - vehicleX.tqDriftLeft * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
-                    CalcData(tCompCali.tq_r_c).Add(InputData(tComp.tq_r)(tDim) - vehicleX.tqDriftRight * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
+                    If (vehicleX.OldVehicle) Then
+                        CalcData(tCompCali.tq_l_c).Add(InputData(tComp.tq_l)(tDim))
+                        CalcData(tCompCali.tq_r_c).Add(InputData(tComp.tq_r)(tDim))
+                    Else
+                        CalcData(tCompCali.tq_l_c).Add(InputData(tComp.tq_l)(tDim) - vehicleX.tqDriftLeft * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
+                        CalcData(tCompCali.tq_r_c).Add(InputData(tComp.tq_r)(tDim) - vehicleX.tqDriftRight * (InputData(tComp.t)(tDim) - vehicleX.tDriftZero) / (vehicleX.tDriftCheck - vehicleX.tDriftZero))
+                    End If
 
                     If valid_set Then
                         If tDim = 0 Then
