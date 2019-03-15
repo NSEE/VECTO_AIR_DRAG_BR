@@ -716,7 +716,7 @@ Module Signal_identification
                 If firstIn Then
                     ErgValues(tCompErg.v_wind_avg)(run) = (CalcData(tCompCali.vwind_c)(i))
                     ErgValues(tCompErg.v_wind_1s)(run) = (CalcData(tCompCali.vwind_1s)(i))
-                    ErgValues(tCompErg.beta_avg)(run) = (CalcData(tCompCali.beta_c)(i))
+                    ErgValues(tCompErg.beta_avg)(run) = Math.Abs((CalcData(tCompCali.beta_c)(i)))
                     ErgValues(tCompErg.vair)(run) = (CalcData(tCompCali.vair_c)(i))
                     ErgValues(tCompErg.beta_uf)(run) = (CalcData(tCompCali.beta_uf)(i))
                     ErgValues(tCompErg.vair_uf)(run) = (CalcData(tCompCali.vair_uf)(i))
@@ -728,7 +728,7 @@ Module Signal_identification
                         ' Build the sum
                         ErgValues(tCompErg.v_wind_avg)(run) += CalcData(tCompCali.vwind_c)(i)
                         ErgValues(tCompErg.v_wind_1s)(run) += CalcData(tCompCali.vwind_1s)(i)
-                        ErgValues(tCompErg.beta_avg)(run) += CalcData(tCompCali.beta_c)(i)
+                        ErgValues(tCompErg.beta_avg)(run) += Math.Abs(CalcData(tCompCali.beta_c)(i))
                         ErgValues(tCompErg.vair)(run) += CalcData(tCompCali.vair_c)(i)
                         ErgValues(tCompErg.beta_uf)(run) += CalcData(tCompCali.beta_uf)(i)
                         ErgValues(tCompErg.vair_uf)(run) += CalcData(tCompCali.vair_uf)(i)
@@ -758,7 +758,7 @@ Module Signal_identification
                         run += 1
                         ErgValues(tCompErg.v_wind_avg)(run) = (CalcData(tCompCali.vwind_c)(i))
                         ErgValues(tCompErg.v_wind_1s)(run) = (CalcData(tCompCali.vwind_1s)(i))
-                        ErgValues(tCompErg.beta_avg)(run) = (CalcData(tCompCali.beta_c)(i))
+                        ErgValues(tCompErg.beta_avg)(run) = Math.Abs((CalcData(tCompCali.beta_c)(i)))
                         ErgValues(tCompErg.vair)(run) = (CalcData(tCompCali.vair_c)(i))
                         ErgValues(tCompErg.beta_uf)(run) = (CalcData(tCompCali.beta_uf)(i))
                         ErgValues(tCompErg.vair_uf)(run) = (CalcData(tCompCali.vair_uf)(i))
