@@ -26,6 +26,20 @@ Public Enum gearBoxConfig
     DCT
 End Enum
 
+Public Enum tVehClass
+    HL1 = 1         ' rigid or tractor 4x2
+    HL2 = 2         ' rigid or tractor 4x2
+    HL3 = 3         ' rigid or tractor 4x2
+    HL4 = 4         ' rigid 4x2
+    HL5 = 5         ' tractor 4x2
+    HL9 = 9         ' rigid 6x2/2-4
+    HL10 = 10       ' tractor 6x2/2-4
+    MLr = 21        ' MLr - medium regid lorries
+    MLvan = 22      ' MLvan - medium van lorries
+    MB = 23         ' MB - medium busses
+    HB = 24         ' HB - heavy busses
+End Enum
+
 Public Class cVehicle
     Inherits cJsonFile
     Private IsOldVeh As Boolean
@@ -60,7 +74,7 @@ Public Class cVehicle
     End Function
 
     ''' <param name="isStrictBody">when true, more strict validation</param>
-    Public Shared Function JSchemaStr(Optional ByVal isStrictBody As Boolean = False) As String
+    Public Shared Function JSchemaStrV102(Optional ByVal isStrictBody As Boolean = False) As String
         Dim allowAdditionalProps_str As String = (Not isStrictBody).ToString.ToLower
         Return <json>{
             "title": "Schema for VECTO-Air Drag VEHICLE",
@@ -68,8 +82,8 @@ Public Class cVehicle
             "required": true,
             "properties": {
                 "classCode": {
-                    "title": "Class code [1-16]",
-                    "type": "integer", 
+                    "title": "Class code",
+                    "type": "string",
                     "required": true,
                     "description": "The class the vehicle belongs to according to the legislation.
 The generic parameters for classes are stored in the GenShape.shp",
@@ -149,7 +163,96 @@ The generic parameters for classes are stored in the GenShape.shp",
             }
         }</json>.Value
     End Function
-    Public Shared Function JSchemaStrOld(Optional ByVal isStrictBody As Boolean = False) As String
+    Public Shared Function JSchemaStrV101(Optional ByVal isStrictBody As Boolean = False) As String
+        Dim allowAdditionalProps_str As String = (Not isStrictBody).ToString.ToLower
+        Return <json>{
+            "title": "Schema for VECTO-Air Drag VEHICLE",
+            "type": "object", "additionalProperties": <%= allowAdditionalProps_str %>, 
+            "required": true,
+            "properties": {
+                "classCode": {
+                    "title": "Class code",
+                    "type": "number",
+                    "required": true,
+                    "description": "The class the vehicle belongs to according to the legislation.
+The generic parameters for classes are stored in the GenShape.shp",
+                }, 
+                "configuration with trailer": {
+                    "title": "Vehicle Configuration with trailer", 
+                    "enum": ["no", "yes"],
+                    "required": true,
+                    "title": "Vehicle contains trailer?", 
+                }, 
+                "GVMMax": {
+                    "title": "Maximum gross vehicle mass [kg]", 
+                    "type":"number",                     
+                    "required": true,
+                },
+                "vVehMax": {
+                    "title": "Vehicle maximum design speed [km/h]", 
+                    "type":"number",                     
+                    "required": false,
+                },
+                "vehHeight": {
+                    "title": "Vehicle height [m]", 
+                    "type":"number",                     
+                    "required": true,
+                } ,
+                "anemometerHeight": {
+                    "title": "Anemomenter height [m]", 
+                    "type":"number",                     
+                    "required": true,
+                }, 
+                "testMass": {
+                    "title": "Vehicle test mass [kg]", 
+                    "type":"number",                   
+                    "required": true,
+                }, 
+                "gearRatio_low": {
+                    "title": "Gear ratio low speed", 
+                    "type":"string",                     
+                    "required": true,
+                }, 
+                "gearRatio_high": {
+                    "title": "Gear ratio high speed", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "axleRatio": {
+                    "title": "Axle ratio", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "gearBox_type": {
+                    "title": "gearBox type", 
+                    "enum": ["SMT", "AMT", "DCT", "APT"],
+                    "required": true,
+                    "title": "Gear box type is SMT, AMT, DCT or APT?",
+                },
+                "tqDriftLeft": {
+                    "title": "tq Drift Left", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tqDriftRight": {
+                    "title": "tq Drift Right", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tDriftZero": {
+                    "title": "t Drift Zero", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+                "tDriftCheck": {
+                    "title": "t Drift Check", 
+                    "type":"string",                    
+                    "required": true,
+                }, 
+            }
+        }</json>.Value
+    End Function
+    Public Shared Function JSchemaStrV100(Optional ByVal isStrictBody As Boolean = False) As String
         Dim allowAdditionalProps_str As String = (Not isStrictBody).ToString.ToLower
         Return <json>{
             "title": "Schema for VECTO-Air Drag VEHICLE",
@@ -232,7 +335,7 @@ The generic parameters for classes are stored in the GenShape.shp",
 
 
     Protected Overrides Function BodySchemaStr() As String
-        Return JSchemaStr()
+        Return JSchemaStrV102()
     End Function
 
     ''' <exception cref="SystemException">includes all validation errors</exception>
@@ -249,11 +352,15 @@ The generic parameters for classes are stored in the GenShape.shp",
 
         ' Check schema
         If (Me.FileVersion = "1.0.0") Then
-            Dim schema = JsonSchema.Parse(JSchemaStrOld(isStrictBody))
+            Dim schema = JsonSchema.Parse(JSchemaStrV100(isStrictBody))
             ValidateJson(Body, schema, validateMsgs)
             IsOldVeh = True
+        ElseIf (Me.FileVersion = "1.0.1") Then
+            Dim schema = JsonSchema.Parse(JSchemaStrV101(isStrictBody))
+            ValidateJson(Body, schema, validateMsgs)
+            IsOldVeh = False
         Else
-            Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+            Dim schema = JsonSchema.Parse(JSchemaStrV102(isStrictBody))
             ValidateJson(Body, schema, validateMsgs)
             IsOldVeh = False
         End If
@@ -281,12 +388,14 @@ The generic parameters for classes are stored in the GenShape.shp",
     End Sub
 
 #Region "json props"
-    Public Property classCode As Integer
+    Public Property classCode As tVehClass
         Get
-            Return Me.Body("classCode")
+            Dim value As String = Me.Body("classCode")
+
+            Return [Enum].Parse(GetType(tVehClass), value, True)
         End Get
-        Set(ByVal value As Integer)
-            Me.Body("classCode") = value
+        Set(ByVal value As tVehClass)
+            Me.Body("classCode") = value.ToString()
         End Set
     End Property
     Public Property configuration As VehicleConfig

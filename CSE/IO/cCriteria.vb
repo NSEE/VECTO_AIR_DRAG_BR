@@ -223,7 +223,7 @@ Public Class cCriteria
                             "units": "km/h", 
                         },
                         "tq_sum_float_delta_LS": {"type": "number", "required": true, 
-                            "description": "+/- maximum relative deviation of floating average torque from average torque over entire section (low speed test)", 
+                            "description": "+/- maximum relative deviation of floating average torque from average torque over entire section (low speed test). Dependent of vehicle class in Declaration mode (set automatically)", 
                         },
                         "delta_n_ec_LS": {"type": "number", "required": true, 
                             "description": "+/- maximum relative deviation of variance of engine/card speed compared to variance in vehicle speed (used as plausibility check for engine speed signal) (low speed test)", 

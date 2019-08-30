@@ -190,7 +190,6 @@ Module AirDrag_Globals
         CdxA0_singleMS
     End Enum
 
-
     Public Function fComp(ByVal sK As String) As tComp
         sK = Trim(UCase(sK))
         Select Case sK

@@ -1048,7 +1048,7 @@ Public Module main_calculation_call
 
         ' Check the vehicle class
         Select Case vehicle.classCode
-            Case 1, 2, 3, 4, 5, 9, 10, 21, 22, 23
+            Case 1, 2, 3, 4, 5, 9, 10, 21, 22, 23, 24
                 ' Check the hight of the vehicle
                 If Job.mode = 1 Then
                     If (vehicle.vehHeight > GenShape.h_max) Then
@@ -1062,7 +1062,7 @@ Public Module main_calculation_call
                 End If
             Case Else
                 Flag = False
-                logme(9, False, format("Vehicle class not supported ({0})! Supported classes are: 1 - 5, 9, 10, 21 - 23.", vehicle.classCode))
+                logme(9, False, format("Vehicle class not supported ({0})! Supported classes are: 1 - 5, 9, 10, 21 - 24.", vehicle.classCode))
         End Select
 
         ' Check the configuration
@@ -1114,6 +1114,11 @@ Public Module main_calculation_call
             logme(8, False, format("Old vehicle file is used. CALCULATION WITHOUT DRIFT CORRECTION! ({0})", Job.vehicle_fpath))
         End If
 
+        'Check the criteria parameter dependent of the vehicle class and calculation mode
+        If SetCritVeh(Job.mode, vehicle.classCode) Then
+            logme(7, False, format("Criteria parameter tq_sum_float_delta_LS set to new value ({0})", Crt.tq_sum_float_delta_LS))
+        End If
+
         Return Flag
     End Function
 
@@ -1127,6 +1132,21 @@ Public Module main_calculation_call
         End If
 
         Return True
+    End Function
+
+    ' Set the criteria parameters dependent of the vehicle class and mode
+    Private Function SetCritVeh(ByVal mode As Integer, ByVal vehicleclass As tVehClass) As Boolean
+        If mode = 1 Then
+            Select Case (vehicleclass)
+                Case 1, 2, 21, 22, 23
+                    Crt.tq_sum_float_delta_LS = 0.5
+                Case 3, 4, 5, 9, 10, 24
+                    Crt.tq_sum_float_delta_LS = 0.3
+            End Select
+            Return True
+        End If
+
+        Return False
     End Function
 
     ' Save the Dictionaries
