@@ -24,6 +24,8 @@ Public Enum gearBoxConfig
     SMT
     AMT
     DCT
+    No
+    Yes
 End Enum
 
 Public Enum tVehClass
@@ -65,7 +67,7 @@ Public Class cVehicle
                 "gearRatio_low":    null,
                 "gearRatio_high":   null,
                 "axleRatio":        null,
-                "gearBox_type":     null,
+                "fixedTransmission":     null,
                 "tqDriftLeft":      null,
                 "tqDriftRight":     null,
                 "tDriftZero":       null,
@@ -134,11 +136,11 @@ The generic parameters for classes are stored in the GenShape.shp",
                     "type":"string",                    
                     "required": true,
                 }, 
-                "gearBox_type": {
-                    "title": "gearBox type", 
-                    "enum": ["SMT", "AMT", "DCT", "APT"],
+                "fixedTransmission": {
+                    "title": "Fixed transmission ratio in low speed test", 
+                    "enum": ["no", "yes"],
                     "required": true,
-                    "title": "Gear box type is SMT, AMT, DCT or APT?",
+                    "title": "Fixed transmission ratio in low speed test?",
                 },
                 "tqDriftLeft": {
                     "title": "tq Drift Left", 
@@ -223,7 +225,7 @@ The generic parameters for classes are stored in the GenShape.shp",
                     "type":"string",                    
                     "required": true,
                 }, 
-                "gearBox_type": {
+                "fixedTransmission": {
                     "title": "gearBox type", 
                     "enum": ["SMT", "AMT", "DCT", "APT"],
                     "required": true,
@@ -312,7 +314,7 @@ The generic parameters for classes are stored in the GenShape.shp",
                     "type":"string",                    
                     "required": true,
                 }, 
-                "gearBox_type": {
+                "fixedTransmission": {
                     "title": "gearBox type", 
                     "enum": ["MT_AMT", "AT"],
                     "required": true,
@@ -472,14 +474,14 @@ The generic parameters for classes are stored in the GenShape.shp",
             Me.Body("axleRatio") = value
         End Set
     End Property
-    Public Property gearBox_type As gearBoxConfig
+    Public Property fixedTransmission As gearBoxConfig
         Get
-            Dim value As String = Me.Body("gearBox_type")
+            Dim value As String = Me.Body("fixedTransmission")
 
             Return [Enum].Parse(GetType(gearBoxConfig), value, True)
         End Get
         Set(ByVal value As gearBoxConfig)
-            Me.Body("gearBox_type") = value.ToString()
+            Me.Body("fixedTransmission") = value.ToString()
         End Set
     End Property
     Public Property tqDriftLeft As String
@@ -532,13 +534,13 @@ The generic parameters for classes are stored in the GenShape.shp",
 
     Public ReadOnly Property IsAPT As Boolean
         Get
-            Return (Me.gearBox_type = gearBoxConfig.APT Or Me.gearBox_type = gearBoxConfig.AT)
+            Return (Me.fixedTransmission = gearBoxConfig.APT Or Me.fixedTransmission = gearBoxConfig.AT Or Me.fixedTransmission = gearBoxConfig.No)
         End Get
     End Property
 
     Public ReadOnly Property IsSMT_AMT_DCT As Boolean
         Get
-            Return (Me.gearBox_type = gearBoxConfig.SMT Or Me.gearBox_type = gearBoxConfig.AMT Or Me.gearBox_type = gearBoxConfig.DCT Or Me.gearBox_type = gearBoxConfig.MT_AMT)
+            Return (Me.fixedTransmission = gearBoxConfig.SMT Or Me.fixedTransmission = gearBoxConfig.AMT Or Me.fixedTransmission = gearBoxConfig.DCT Or Me.fixedTransmission = gearBoxConfig.MT_AMT Or Me.fixedTransmission = gearBoxConfig.Yes)
         End Get
     End Property
 End Class
