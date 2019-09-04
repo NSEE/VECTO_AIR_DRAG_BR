@@ -18,7 +18,7 @@
         "gearRatio_low":                "2.500",
         "gearRatio_high":               "1.000",
         "axleRatio":                    "3.600",
-        "fixedTransmission":            "no",
+        "fixedTransmission":            "yes",
         "tqDriftLeft":                  "17",
         "tqDriftRight":                 "-12.4",
         "tDriftZero":                   "44000",

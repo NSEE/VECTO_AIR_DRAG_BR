@@ -1123,6 +1123,8 @@ Public Class F_Main
                 ButtonModeEng.ForeColor = Color.Black
                 ButtonModeDec.Font = New Font("Microsoft Sans Serif", 8.25, FontStyle.Bold)
                 ButtonModeDec.ForeColor = Color.Blue
+                LInfoDM.Visible = True
+                LStar.Visible = True
                 ' Set all values to default
                 Crt = New cCriteria
                 UI_PopulateFromCriteria()
@@ -1137,6 +1139,8 @@ Public Class F_Main
                 ButtonModeEng.ForeColor = Color.Red
                 ButtonModeDec.Font = New Font("Microsoft Sans Serif", 8.25, FontStyle.Regular)
                 ButtonModeDec.ForeColor = Color.Black
+                LInfoDM.Visible = False
+                LStar.Visible = False
                 ' Enable all criteria values
                 UI_SetCriteriaStatus()
         End Select
