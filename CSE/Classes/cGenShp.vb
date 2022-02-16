@@ -40,15 +40,11 @@ Public Class cGenShp
                 a1_val = -0.000794
                 a2_val = 0.02109
                 a3_val = -0.00109
-            Case 4 ' MLr
+            Case 4 ' MLr (53)
                 a1_val = -0.0015
                 a2_val = 0.0086
                 a3_val = -0.00029
-            Case 5 ' MLvan
-                a1_val = 0.0032
-                a2_val = 0.00532
-                a3_val = -0.00028
-            Case 6 ' MB
+            Case 5 ' MLvan (54)
                 a1_val = 0.0032
                 a2_val = 0.00532
                 a3_val = -0.00028
@@ -70,9 +66,9 @@ Public Class cGenShp
     End Sub
 
     ' Get the vehicle class data
-    Private Sub GetVehClassData(ByVal VehClass As tVehClass, ByVal VehConf As Integer, ByVal GVM As Double, ByVal VehHeight As Double)
+    Private Sub GetVehClassData(ByVal VehClass As tVehClass, ByVal VehConf As Integer, ByVal TPMLM As Double, ByVal VehHeight As Double)
         Select Case (VehClass)
-            Case tVehClass.HL1 ' rigid or tractor 4x2
+            Case tVehClass.Class1 ' rigid or tractor 4x2
                 hmin = 3.4
                 hmax = 3.6
                 href = 3.6
@@ -81,7 +77,7 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.HL2 ' rigid or tractor 4x2
+            Case tVehClass.Class2 ' rigid or tractor 4x2
                 hmin = 3.5
                 hmax = 3.75
                 href = 3.75
@@ -90,7 +86,7 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.HL3 ' rigid or tractor 4x2
+            Case tVehClass.Class3 ' rigid or tractor 4x2
                 hmin = 3.7
                 hmax = 3.9
                 href = 3.9
@@ -99,7 +95,7 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.HL4 ' rigid 4x2
+            Case tVehClass.Class4 ' rigid 4x2
                 hmin = 3.85
                 hmax = 4
                 href = 4
@@ -112,7 +108,7 @@ Public Class cGenShp
                         AirDragCurv_val = 1
                     End If
                 End If
-            Case tVehClass.HL5 ' tractor 4x2
+            Case tVehClass.Class5 ' tractor 4x2
                 hmin = 3.9
                 hmax = 4
                 href = 4
@@ -121,18 +117,18 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = 2
                 End If
-            Case tVehClass.HL9 ' rigid 6x2/2-4
-                If (GVM <= 10000) Then
+            Case tVehClass.Class9 ' rigid 6x2/2-4
+                If (TPMLM <= 10000) Then
                     ' vehicle class 1
                     hmin = 3.5
                     hmax = 3.75
                     href = 3.75
-                ElseIf (GVM > 10000 And GVM <= 12000) Then
+                ElseIf (TPMLM > 10000 And TPMLM <= 12000) Then
                     ' vehicle class 2
                     hmin = 3.4
                     hmax = 3.6
                     href = 3.6
-                ElseIf (GVM > 12000 And GVM <= 16000) Then
+                ElseIf (TPMLM > 12000 And TPMLM <= 16000) Then
                     ' vehicle class 3
                     hmin = 3.7
                     hmax = 3.9
@@ -152,7 +148,7 @@ Public Class cGenShp
                         AirDragCurv_val = 1
                     End If
                 End If
-            Case tVehClass.HL10 ' tractor 6x2/2-4
+            Case tVehClass.Class10 ' tractor 6x2/2-4
                 hmin = 3.9
                 hmax = 4
                 href = 4
@@ -161,7 +157,7 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = 2
                 End If
-            Case tVehClass.MLr ' MLr
+            Case tVehClass.Class53 ' MLr
                 hmin = 2
                 hmax = 5
                 href = 3.5
@@ -170,7 +166,7 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.MLvan ' MLvan
+            Case tVehClass.Class54 ' MLvan
                 hmin = 2
                 hmax = 5
                 href = VehHeight
@@ -179,16 +175,41 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.MB ' MB
-                hmin = 2
-                hmax = 5
-                href = VehHeight
-                If VehConf = 0 Then
-                    AirDragCurv_val = 6
-                Else
-                    AirDragCurv_val = -1
-                End If
-            Case tVehClass.HB ' HB
+            Case tVehClass.Class31b2 ' HB
+            Case tVehClass.Class32a
+            Case tVehClass.Class32b
+            Case tVehClass.Class32c
+            Case tVehClass.Class32d
+            Case tVehClass.Class32e
+            Case tVehClass.Class32f
+            Case tVehClass.Class33b2
+            Case tVehClass.Class34a
+            Case tVehClass.Class34b
+            Case tVehClass.Class34c
+            Case tVehClass.Class34d
+            Case tVehClass.Class34e
+            Case tVehClass.Class34f
+            Case tVehClass.Class35b2
+            Case tVehClass.Class36a
+            Case tVehClass.Class36b
+            Case tVehClass.Class36c
+            Case tVehClass.Class36d
+            Case tVehClass.Class36e
+            Case tVehClass.Class36f
+            Case tVehClass.Class37b2
+            Case tVehClass.Class38a
+            Case tVehClass.Class38b
+            Case tVehClass.Class38c
+            Case tVehClass.Class38d
+            Case tVehClass.Class38e
+            Case tVehClass.Class38f
+            Case tVehClass.Class39b2
+            Case tVehClass.Class40a
+            Case tVehClass.Class40b
+            Case tVehClass.Class40c
+            Case tVehClass.Class40d
+            Case tVehClass.Class40e
+            Case tVehClass.Class40f
                 hmin = 2
                 hmax = 5
                 href = VehHeight
@@ -201,7 +222,7 @@ Public Class cGenShp
     End Sub
 
     ' Get the AirDrag curve parameters
-    Public Function GetAirDragPara(ByVal VehClass As tVehClass, ByVal VehConf As Integer, ByVal GVM As Double, ByVal VehHeight As Double) As Boolean
+    Public Function GetAirDragPara(ByVal VehClass As tVehClass, ByVal VehConf As Integer, ByVal TPMLM As Double, ByVal VehHeight As Double) As Boolean
         ' Set flag
         valid_val = True
 
@@ -209,7 +230,7 @@ Public Class cGenShp
         fa_pe = 1
 
         ' Get Vehicle class data
-        GetVehClassData(VehClass, VehConf, GVM, VehHeight)
+        GetVehClassData(VehClass, VehConf, TPMLM, VehHeight)
 
         ' Get the curve parameters
         GetAirDragCurvePara()

@@ -29,17 +29,55 @@ Public Enum gearBoxConfig
 End Enum
 
 Public Enum tVehClass
-    HL1 = 1         ' rigid or tractor 4x2
-    HL2 = 2         ' rigid or tractor 4x2
-    HL3 = 3         ' rigid or tractor 4x2
-    HL4 = 4         ' rigid 4x2
-    HL5 = 5         ' tractor 4x2
-    HL9 = 9         ' rigid 6x2/2-4
-    HL10 = 10       ' tractor 6x2/2-4
-    MLr = 21        ' MLr - medium regid lorries
-    MLvan = 22      ' MLvan - medium van lorries
-    MB = 23         ' MB - medium busses
-    HB = 24         ' HB - heavy busses
+    ' Heavy lorries
+    Class1         ' rigid or tractor 4x2
+    Class2         ' rigid or tractor 4x2
+    Class3         ' rigid or tractor 4x2
+    Class4         ' rigid 4x2
+    Class5         ' tractor 4x2
+    Class9         ' rigid 6x2/2-4
+    Class10        ' tractor 6x2/2-4
+
+    ' Medium lorries
+    Class53        ' MLr - medium regid lorries
+    Class54        ' MLvan - medium van lorries
+
+    ' Primary busses
+    Class31b2
+    Class32a
+    Class32b
+    Class32c
+    Class32d
+    Class32e
+    Class32f
+    Class33b2
+    Class34a
+    Class34b
+    Class34c
+    Class34d
+    Class34e
+    Class34f
+    Class35b2
+    Class36a
+    Class36b
+    Class36c
+    Class36d
+    Class36e
+    Class36f
+    Class37b2
+    Class38a
+    Class38b
+    Class38c
+    Class38d
+    Class38e
+    Class38f
+    Class39b2
+    Class40a
+    Class40b
+    Class40c
+    Class40d
+    Class40e
+    Class40f
 End Enum
 
 Public Class cVehicle
@@ -59,7 +97,7 @@ Public Class cVehicle
         Return JObject.Parse(<json>{
                 "vehClass":         null,
                 "configuration":    null,
-                "GVMMax":           null,
+                "TPMLM":            null,
                 "vVehMax":          null,
                 "vehHeight":        null,
                 "anemometerHeight": null,
@@ -96,8 +134,8 @@ The generic parameters for classes are stored in the GenShape.shp",
                     "required": true,
                     "title": "Vehicle contains trailer?", 
                 }, 
-                "GVMMax": {
-                    "title": "Maximum gross vehicle mass [kg]", 
+                "TPMLM": {
+                    "title": "Technically permissible maximum laden mass [kg]", 
                     "type":"number",                     
                     "required": true,
                 },
@@ -383,7 +421,7 @@ The generic parameters for classes are stored in the GenShape.shp",
 
         ' Check others
         ' Check if vehicle class with the given configuration class is available
-        Call GenShape.GetAirDragPara(Me.classCode, Me.configuration, Me.GVWMax, Me.vehHeight)
+        Call GenShape.GetAirDragPara(Me.classCode, Me.configuration, Me.TPMLM, Me.vehHeight)
         If GenShape.valid Then
             Job.fa_pe = GenShape.fa_pe
         End If
@@ -392,9 +430,10 @@ The generic parameters for classes are stored in the GenShape.shp",
 #Region "json props"
     Public Property classCode As tVehClass
         Get
+            Const Prefix = "Class"
             Dim value As String = Me.Body("classCode")
 
-            Return [Enum].Parse(GetType(tVehClass), value, True)
+            Return [Enum].Parse(GetType(tVehClass), Prefix + value, True)
         End Get
         Set(ByVal value As tVehClass)
             Me.Body("classCode") = value.ToString()
@@ -410,12 +449,12 @@ The generic parameters for classes are stored in the GenShape.shp",
             Me.Body("configuration with trailer") = value.ToString()
         End Set
     End Property
-    Public Property GVWMax As Double
+    Public Property TPMLM As Double
         Get
-            Return Me.Body("GVMMax")
+            Return Me.Body("TPMLM")
         End Get
         Set(ByVal value As Double)
-            Me.Body("GVMMax") = value
+            Me.Body("TPMLM") = value
         End Set
     End Property
     Public Property vVehMax As Double

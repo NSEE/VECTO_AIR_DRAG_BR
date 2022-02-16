@@ -35,35 +35,36 @@ Module declaration_public
     End Sub
 
     ' General Path variables
-    Public MyPath As String                                     ' Path of the *.exe
-    Public RestartN As Boolean = False                          ' Restart of the *.exe
+    Public MyPath As String                                         ' Path of the *.exe
+    Public RestartN As Boolean = False                              ' Restart of the *.exe
 
     ' Jobfile and output folder
-    Public JobFile As String                                    ' Jobfile
-    Public OutFolder As String                                  ' Output folder
+    Public JobFile As String                                        ' Jobfile
+    Public OutFolder As String                                      ' Output folder
 
     ' Constant Values
-    Public Const LengKX = 1852                                  ' Length in meter for one minute in X (Latitude) direction
-    Public Const AveSec = 1                                     ' Seconds over that the moving average should be calculated
-    Public Const IDLS1 = 1                                      ' Run ID for the first low test run
-    Public Const IDLS2 = 2                                      ' Run ID for the second low test run
-    Public Const IDHS = 0                                       ' Run ID for the high test run
-    Public Const f_rollHS = 1                                   ' Constant value for HS rolling resistance
-    Public Zone1CentralMeridian = -177                          ' Central UTM zone meridian (Will be changed by zone adjustment)
-    Public Const AmeAng = 180                                   ' Installation angle of the anemomenter
+    Public Const LengKX = 1852                                      ' Length in meter for one minute in X (Latitude) direction
+    Public Const AveSec = 1                                         ' Seconds over that the moving average should be calculated
+    Public Const IDLS1 = 1                                          ' Run ID for the first low test run
+    Public Const IDLS2 = 2                                          ' Run ID for the second low test run
+    Public Const IDHS = 0                                           ' Run ID for the high test run
+    Public Const f_rollHS = 1                                       ' Constant value for HS rolling resistance
+    Public Zone1CentralMeridian = -177                              ' Central UTM zone meridian (Will be changed by zone adjustment)
+    Public Const AmeAng = 180                                       ' Installation angle of the anemomenter
 
     ' Constances for the array declaration
-    Public JumpPoint As List(Of Integer)                        ' Point at that a jump in the time-resolved data is detected
-    Public OptPar() As Boolean = ({True, True})                 ' Array to identify if optional parameters are given
-    Public APT As Boolean = False                               ' Calculation of an automatic transmission (with n_card)
-    Public SMT_AMT_DCT As Boolean = False                       ' Calculation of an manual transmission (always when n_eng available)
-    Public KoordSys() As Boolean = {False, False}               ' Used Koordinate system 0. (MM.MM); 1.(DD.DD)
-    Public AnzDigit(,) As Integer = {{5, 7}, {3, 5}}            ' Minimum ammount of digits position (x) 0. DGPS, 1. GPS --> x.0 (MM.MM); x.1 (DD.DD)
+    Public JumpPoint As List(Of Integer)                            ' Point at that a jump in the time-resolved data is detected
+    Public OptPar() As Boolean = ({True, True})                     ' Array to identify if optional parameters are given
+    Public SpeedPar() As Boolean = ({False, False, False, False})   ' Array to identify which speed parameters are given
+    Public APT As Boolean = False                                   ' Calculation of an automatic transmission (with n_card)
+    Public SMT_AMT_DCT As Boolean = False                           ' Calculation of an manual transmission (always when n_eng available)
+    Public KoordSys() As Boolean = {False, False}                   ' Used Koordinate system 0. (MM.MM); 1.(DD.DD)
+    Public AnzDigit(,) As Integer = {{5, 7}, {3, 5}}                ' Minimum ammount of digits position (x) 0. DGPS, 1. GPS --> x.0 (MM.MM); x.1 (DD.DD)
 
     ' Boolean for the programm control
-    Public FileBlock As Boolean = False                         ' Variable if a file is blocked by an other process
-    Public uRB As Boolean = False                               ' Update the result boxes on the GUI
-    Public DecErrorFlag As Boolean = False                      ' Error Flag for declaration mode
+    Public FileBlock As Boolean = False                             ' Variable if a file is blocked by an other process
+    Public uRB As Boolean = False                                   ' Update the result boxes on the GUI
+    Public DecErrorFlag As Boolean = False                          ' Error Flag for declaration mode
 
     'File browser
     Public FB_Drives() As String

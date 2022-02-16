@@ -856,13 +856,12 @@ Module Signal_identification
             RunIDx = IDHS
         End If
 
-        ' Calculate n_eng/n_card of the speed run
+        ' Calculate n_eng/n_card/n_wheel_ave/n_EM of the speed run
         For i = 0 To CalcData(tCompCali.SecID).Count - 1
-            If SMT_AMT_DCT Then
-                CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_eng)(i)
-            Else
-                CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_card)(i)
-            End If
+            If InputData.ContainsKey(tComp.n_eng) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_eng)(i)
+            If InputData.ContainsKey(tComp.n_card) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_card)(i)
+            If InputData.ContainsKey(tComp.n_wheel_ave) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_wheel_ave)(i)
+            If InputData.ContainsKey(tComp.n_EM) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_EM)(i)
         Next i
 
         ' Calculate the other values of the speed run

@@ -470,6 +470,8 @@ Public Module input
             MeasCheck.Add(tComp.beta_ic, False)
             MeasCheck.Add(tComp.n_card, False)
             MeasCheck.Add(tComp.n_eng, False)
+            MeasCheck.Add(tComp.n_wheel_ave, False)
+            MeasCheck.Add(tComp.n_EM, False)
             MeasCheck.Add(tComp.tq_l, False)
             MeasCheck.Add(tComp.tq_r, False)
             MeasCheck.Add(tComp.t_ground, False)
@@ -534,26 +536,77 @@ Public Module input
                                 valid_set2 = True
                                 OptPar(1) = False
                             End If
-                        Case tComp.n_card, tComp.n_eng
-                            If vehicleX.IsAPT Then
-                                If MeasCheck(tComp.n_card) = False Then
-                                    If MeasCheck(tComp.n_eng) = False Then
-                                        Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & " or " & fCompName(tComp.n_card))
-                                    Else
-                                        SMT_AMT_DCT = True
-                                        APT = False
-                                    End If
-                                Else
-                                    APT = True
-                                    SMT_AMT_DCT = False
-                                End If
+                        Case tComp.n_eng, tComp.n_card, tComp.n_wheel_ave, tComp.n_EM
+                            Dim outText = ""
+                            Dim MoreAs1 = 0
+                            If MeasCheck(tComp.n_eng) Then
+                                outText = fCompName(tComp.n_eng)
+                                SpeedPar(0) = True
+                                MoreAs1 += 1
                             End If
-                            If vehicleX.IsSMT_AMT_DCT Then
-                                SMT_AMT_DCT = True
-                                APT = False
-                                If MeasCheck(tComp.n_eng) = False Then
-                                    Throw New Exception("Missing signal for " & fCompName(sKVM.Key))
+                            If MeasCheck(tComp.n_card) Then
+                                If outText.Length > 0 Then
+                                    outText += ", " & fCompName(tComp.n_card)
+                                Else
+                                    outText = fCompName(tComp.n_card)
                                 End If
+                                SpeedPar(1) = True
+                                MoreAs1 += 1
+                            End If
+                            If MeasCheck(tComp.n_wheel_ave) Then
+                                If outText.Length > 0 Then
+                                    outText += ", " & fCompName(tComp.n_wheel_ave)
+                                Else
+                                    outText = fCompName(tComp.n_card)
+                                End If
+                                SpeedPar(2) = True
+                                MoreAs1 += 1
+                            End If
+                            If MeasCheck(tComp.n_EM) Then
+                                If outText.Length > 0 Then
+                                    outText += ", " & fCompName(tComp.n_EM)
+                                Else
+                                    outText = fCompName(tComp.n_card)
+                                End If
+                                SpeedPar(3) = True
+                                MoreAs1 += 1
+                            End If
+
+                            If (MoreAs1 > 1) Then
+                                Throw New Exception("Given components: " & outText & "! Please check input data and only give one.")
+                            End If
+                            If (MeasCheck(tComp.n_eng) = False And MeasCheck(tComp.n_card) = False And MeasCheck(tComp.n_wheel_ave) = False And MeasCheck(tComp.n_EM) = False) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & ", " & fCompName(tComp.n_card) & ", " & fCompName(tComp.n_wheel_ave) & " or " & fCompName(tComp.n_EM))
+                            End If
+                        Case tComp.n_card
+                            If (MeasCheck(tComp.n_card) = True And (MeasCheck(tComp.n_eng) = True Or MeasCheck(tComp.n_wheel_ave) = True Or MeasCheck(tComp.n_EM) = True)) Then
+                                Dim outText = fCompName(tComp.n_card)
+                                If MeasCheck(tComp.n_eng) Then outText += ", " & fCompName(tComp.n_eng)
+                                If MeasCheck(tComp.n_wheel_ave) Then outText += ", " & fCompName(tComp.n_wheel_ave)
+                                If MeasCheck(tComp.n_EM) Then outText += ", " & fCompName(tComp.n_EM)
+                                Throw New Exception("Given components: " & outText & "! Please check input data and only give one.")
+                            ElseIf (MeasCheck(tComp.n_card) = False And MeasCheck(tComp.n_wheel_ave) = False And MeasCheck(tComp.n_eng) = False And MeasCheck(tComp.n_EM) = False) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & ", " & fCompName(tComp.n_card) & ", " & fCompName(tComp.n_wheel_ave) & " or " & fCompName(tComp.n_EM))
+                            End If
+                        Case tComp.n_wheel_ave
+                            If (MeasCheck(tComp.n_wheel_ave) = True And (MeasCheck(tComp.n_eng) = True Or MeasCheck(tComp.n_card) = True Or MeasCheck(tComp.n_EM) = True)) Then
+                                Dim outText = fCompName(tComp.n_wheel_ave)
+                                If MeasCheck(tComp.n_eng) Then outText += ", " & fCompName(tComp.n_eng)
+                                If MeasCheck(tComp.n_card) Then outText += ", " & fCompName(tComp.n_card)
+                                If MeasCheck(tComp.n_EM) Then outText += ", " & fCompName(tComp.n_EM)
+                                Throw New Exception("Given components: " & outText & "! Please check input data and only give one.")
+                            ElseIf (MeasCheck(tComp.n_card) = False And MeasCheck(tComp.n_wheel_ave) = False And MeasCheck(tComp.n_eng) = False And MeasCheck(tComp.n_EM) = False) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & ", " & fCompName(tComp.n_card) & ", " & fCompName(tComp.n_wheel_ave) & " or " & fCompName(tComp.n_EM))
+                            End If
+                        Case tComp.n_EM
+                            If (MeasCheck(tComp.n_EM) = True And (MeasCheck(tComp.n_eng) = True Or MeasCheck(tComp.n_card) = True Or MeasCheck(tComp.n_wheel_ave) = True)) Then
+                                Dim outText = fCompName(tComp.n_EM)
+                                If MeasCheck(tComp.n_eng) Then outText += ", " & fCompName(tComp.n_eng)
+                                If MeasCheck(tComp.n_card) Then outText += ", " & fCompName(tComp.n_card)
+                                If MeasCheck(tComp.n_wheel_ave) Then outText += ", " & fCompName(tComp.n_wheel_ave)
+                                Throw New Exception("Given components: " & outText & "! Please check input data and only give one.")
+                            ElseIf (MeasCheck(tComp.n_card) = False And MeasCheck(tComp.n_wheel_ave) = False And MeasCheck(tComp.n_eng) = False And MeasCheck(tComp.n_EM) = False) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.n_eng) & ", " & fCompName(tComp.n_card) & ", " & fCompName(tComp.n_wheel_ave) & " or " & fCompName(tComp.n_EM))
                             End If
                         Case tComp.lati, tComp.lati_D, tComp.longi, tComp.longi_D, tComp.longi, tComp.longi_D
                             ' Latitude controlling

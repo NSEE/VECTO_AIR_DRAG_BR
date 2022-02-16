@@ -1062,7 +1062,7 @@ Public Module main_calculation_call
                 End If
             Case Else
                 Flag = False
-                logme(9, False, format("Vehicle class not supported ({0})! Supported classes are: 1 - 5, 9, 10, 21 - 24.", vehicle.classCode))
+                logme(9, False, format("Vehicle class not supported ({0})!", vehicle.classCode))
         End Select
 
         ' Check the configuration

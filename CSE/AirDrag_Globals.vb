@@ -22,6 +22,8 @@ Module AirDrag_Globals
         beta_ic
         n_eng
         n_card
+        n_wheel_ave
+        n_EM
         tq_l
         tq_r
         t_ground
@@ -217,6 +219,10 @@ Module AirDrag_Globals
                 Return tComp.n_eng
             Case sKey.Meas.n_card
                 Return tComp.n_card
+            Case sKey.Meas.n_wheel_ave
+                Return tComp.n_wheel_ave
+            Case sKey.Meas.n_EM
+                Return tComp.n_EM
             Case sKey.Meas.tq_l
                 Return tComp.tq_l
             Case sKey.Meas.tq_r
@@ -292,6 +298,10 @@ Module AirDrag_Globals
                 Return "n_eng"
             Case tComp.n_card
                 Return "n_card"
+            Case tComp.n_wheel_ave
+                Return "n_wheel_ave"
+            Case tComp.n_EM
+                Return "n_EM"
             Case tComp.tq_l
                 Return "tq_l"
             Case tComp.tq_r
@@ -336,6 +346,10 @@ Module AirDrag_Globals
             Case tComp.n_eng
                 Return "[rpm]"
             Case tComp.n_card
+                Return "[rpm]"
+            Case tComp.n_wheel_ave
+                Return "[rpm]"
+            Case tComp.n_EM
                 Return "[rpm]"
             Case tComp.tq_l
                 Return "[Nm]"
@@ -454,26 +468,38 @@ Module AirDrag_Globals
             Case tCompCali.rh_stat
                 Return "rh_stat"
             Case tCompCali.n_ec
-                If APT Then
-                    Return "n_card"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM"
                 Else
                     Return "ERROR"
                 End If
             Case tCompCali.n_ec_1s
-                If APT Then
-                    Return "n_card_1s"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_1s"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_1s"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_1s"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_1s"
                 Else
                     Return "ERROR"
                 End If
             Case tCompCali.n_ec_float
-                If APT Then
-                    Return "n_card_float"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_float"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_float"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_float"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_float"
                 Else
                     Return "ERROR"
                 End If
@@ -614,58 +640,86 @@ Module AirDrag_Globals
             Case tCompErg.calcT
                 Return "calcT"
             Case tCompErg.n_ec
-                If APT Then
-                    Return "n_card"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s
-                If APT Then
-                    Return "n_card_1s"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_1s"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_1s"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_1s"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_1s"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float
-                If APT Then
-                    Return "n_card_float"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_float"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_float"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_float"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_float"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s_max
-                If APT Then
-                    Return "n_card_1s_max"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_1s_max"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_1s_max"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_1s_max"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_1s_max"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_1s_min
-                If APT Then
-                    Return "n_card_1s_min"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_1s_min"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_1s_min"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_1s_min"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_1s_min"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float_max
-                If APT Then
-                    Return "n_card_float_max"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_float_max"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_float_max"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_float_max"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_float_max"
                 Else
                     Return "ERROR"
                 End If
             Case tCompErg.n_ec_float_min
-                If APT Then
-                    Return "n_card_float_min"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "n_eng_float_min"
+                ElseIf SpeedPar(1) Then
+                    Return "n_card_float_min"
+                ElseIf SpeedPar(2) Then
+                    Return "n_wheel_ave_float_min"
+                ElseIf SpeedPar(3) Then
+                    Return "n_EM_float_min"
                 Else
                     Return "ERROR"
                 End If
@@ -760,10 +814,14 @@ Module AirDrag_Globals
             Case tCompErg.val_dist
                 Return "val_dist"
             Case tCompErg.val_n_eng
-                If APT Then
-                    Return "val_n_card"
-                ElseIf SMT_AMT_DCT Then
+                If SpeedPar(0) Then
                     Return "val_n_eng"
+                ElseIf SpeedPar(1) Then
+                    Return "val_n_card"
+                ElseIf SpeedPar(2) Then
+                    Return "val_n_wheel_ave"
+                ElseIf SpeedPar(3) Then
+                    Return "val_n_EM"
                 Else
                     Return "ERROR"
                 End If
