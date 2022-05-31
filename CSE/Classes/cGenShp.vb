@@ -175,41 +175,41 @@ Public Class cGenShp
                 Else
                     AirDragCurv_val = -1
                 End If
-            Case tVehClass.Class31b2 ' HB
-            Case tVehClass.Class32a
-            Case tVehClass.Class32b
-            Case tVehClass.Class32c
-            Case tVehClass.Class32d
-            Case tVehClass.Class32e
-            Case tVehClass.Class32f
-            Case tVehClass.Class33b2
-            Case tVehClass.Class34a
-            Case tVehClass.Class34b
-            Case tVehClass.Class34c
-            Case tVehClass.Class34d
-            Case tVehClass.Class34e
-            Case tVehClass.Class34f
-            Case tVehClass.Class35b2
-            Case tVehClass.Class36a
-            Case tVehClass.Class36b
-            Case tVehClass.Class36c
-            Case tVehClass.Class36d
-            Case tVehClass.Class36e
-            Case tVehClass.Class36f
-            Case tVehClass.Class37b2
-            Case tVehClass.Class38a
-            Case tVehClass.Class38b
-            Case tVehClass.Class38c
-            Case tVehClass.Class38d
-            Case tVehClass.Class38e
-            Case tVehClass.Class38f
-            Case tVehClass.Class39b2
-            Case tVehClass.Class40a
-            Case tVehClass.Class40b
-            Case tVehClass.Class40c
-            Case tVehClass.Class40d
-            Case tVehClass.Class40e
-            Case tVehClass.Class40f
+            Case tVehClass.Class31b2, ' HB
+                 tVehClass.Class32a,
+                 tVehClass.Class32b,
+                 tVehClass.Class32c,
+                 tVehClass.Class32d,
+                 tVehClass.Class32e,
+                 tVehClass.Class32f,
+                 tVehClass.Class33b2,
+                 tVehClass.Class34a,
+                 tVehClass.Class34b,
+                 tVehClass.Class34c,
+                 tVehClass.Class34d,
+                 tVehClass.Class34e,
+                 tVehClass.Class34f,
+                 tVehClass.Class35b2,
+                 tVehClass.Class36a,
+                 tVehClass.Class36b,
+                 tVehClass.Class36c,
+                 tVehClass.Class36d,
+                 tVehClass.Class36e,
+                 tVehClass.Class36f,
+                 tVehClass.Class37b2,
+                 tVehClass.Class38a,
+                 tVehClass.Class38b,
+                 tVehClass.Class38c,
+                 tVehClass.Class38d,
+                 tVehClass.Class38e,
+                 tVehClass.Class38f,
+                 tVehClass.Class39b2,
+                 tVehClass.Class40a,
+                 tVehClass.Class40b,
+                 tVehClass.Class40c,
+                 tVehClass.Class40d,
+                 tVehClass.Class40e,
+                 tVehClass.Class40f
                 hmin = 2
                 hmax = 5
                 href = VehHeight

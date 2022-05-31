@@ -149,7 +149,7 @@ Partial Class F_Preferences
         '
         'logSize
         '
-        Me.logSize.Location = New System.Drawing.Point(128, 70)
+        Me.logSize.Location = New System.Drawing.Point(128, 71)
         Me.logSize.Name = "logSize"
         Me.logSize.Size = New System.Drawing.Size(36, 20)
         Me.logSize.TabIndex = 3

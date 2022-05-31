@@ -1,33 +1,29 @@
-﻿# Resultfile Programm Air Drag - BETA 1.1.0.0 Comp 1/26/2022
-# Datafile LS1: ,I:\martindippold\Git\VECTO-AirDrag\DemoData\DemoData_HS.csdat
-# Datafile HS: ,I:\martindippold\Git\VECTO-AirDrag\DemoData\DemoData_LS1.csdat
+﻿# Resultfile Programm Air Drag - RC 1.2.0.0 Comp 5/31/2022
+# Datafile LS1: ,I:\martindippold\Git\VECTO-AirDrag\DemoData\DemoData_LS1.csdat
+# Datafile HS: ,I:\martindippold\Git\VECTO-AirDrag\DemoData\DemoData_HS.csdat
 # Datafile LS2: ,I:\martindippold\Git\VECTO-AirDrag\DemoData\DemoData_LS2.csdat
 #
 # Results
 # fv_veh:,0.968501080129236,[-] calibration factor for vehicle speed
 # fv_pe:,1.12031450849315,[-] calibration factor for air speed (position error)
 # fa_pe:,1,[-] position error correction factor for measured air inflow angle (beta)
-# beta_ame:,-0.431041730696336,[°] calibration factor for beta (misalignment)
-# t_amb_LS1:,20,[°] average ambient temperature during first low speed test
-# v_avg_LS:,15.0597653392657,[km/h] average vehicle speed used datasets low speed tests
-# v_avg_HS:,84.7865175082316,[km/h] average vehicle speed used datasets high speed test
-# CdxA(ß)_H1:,5.23787932499676,[m²] average CdxA before yaw angle correction for heading 1
-# beta_H1:,0.708978646760527,[°] average absolute yaw angle from high speed tests for heading 1
-# CdxA(ß)_H2:,5.16999038897115,[m²] average CdxA before yaw angle correction for heading 2
-# beta_H2:,0.90068851172067,[°] average absolute yaw angle from high speed tests for heading 2
-# CdxA(ß):,5.20393485698395,[m²] average CdxA before yaw angle correction
-# beta:,0.804833579240598,[°] average absolute yaw angle from high speed tests
-# delta_CdxA_beta:,-0.0246327365262378,[m²] correction of CdxA for yaw angle
-# CdxA(0)meas:,5.17930212045771,[m²] average measured CdxA for zero yaw angle
-# delta_CdxA_height:,0.201790991706145,[m²] correction of CdxA to reference vehicle height
+# beta_ame:,-0.0156820291773556,[°] calibration factor for beta (misalignment)
+# t_amb_LS1:,0,[°] average ambient temperature during first low speed test
+# v_avg_LS:,0,[km/h] average vehicle speed used datasets low speed tests
+# v_avg_HS:,0,[km/h] average vehicle speed used datasets high speed test
+# CdxA(ß)_H1:,0,[m²] average CdxA before yaw angle correction for heading 1
+# beta_H1:,0,[°] average absolute yaw angle from high speed tests for heading 1
+# CdxA(ß)_H2:,0,[m²] average CdxA before yaw angle correction for heading 2
+# beta_H2:,0,[°] average absolute yaw angle from high speed tests for heading 2
+# CdxA(ß):,0,[m²] average CdxA before yaw angle correction
+# beta:,0,[°] average absolute yaw angle from high speed tests
+# delta_CdxA_beta:,0,[m²] correction of CdxA for yaw angle
+# CdxA(0)meas:,0,[m²] average measured CdxA for zero yaw angle
+# delta_CdxA_height:,0,[m²] correction of CdxA to reference vehicle height
 # delta_CdxA_anemo:,-0.15,[m²] CdxA influence from anemometer
-# CdxA(0):,5.23,[m²] average CdxA for zero yaw angle
+# CdxA(0):,0,[m²] average CdxA for zero yaw angle
 #
 # Validity criteria:
 # RRC:,Ok
 #
 SecID [-],DirID [-],HeadID [-],NumUsed [-],F0_singleMS [N],F0_singleMS_LS1 [N],F0_singleMS_LS2 [N],CdxA(ß)_ave_singleMS [m2],CdxA(0)_singleMS [m2],delta_CdxA_singleMS [m2],beta_ave_singleMS [°],RRC_singleMS [kg/t],RRC_singleMS_LS1 [kg/t],RRC_singleMS_LS2 [kg/t],valid_RRC [-],F2_singleMS [N/(m2/s2)],F2_singleMS_LS1 [N/(m2/s2)],F2_singleMS_LS2 [N/(m2/s2)]
-1,1,1,8,1300.1947176019,1347.57012456454,1250.83949860078,4.77040326498514,4.74295578905032,0.0274474759348194,0.89680049450498,5.30150751315759,5.49467940699099,5.10026299123663,1,2.83177533754522,2.74691722745684,2.92199211156797
-2,1,1,8,1293.92459993751,1336.61706777363,1249.49924965121,5.70535538500838,5.68940486001769,0.0159505249906859,0.521156799016073,5.27594128414886,5.45001862496894,5.09479816371545,1,3.40460443552809,3.32243935686296,3.49177168512771
-2,2,2,8,1309.86857129955,1317.67862875724,1302.47893568041,5.24083225936948,5.21492255304062,0.0259097063288582,0.846556437589304,5.34095238042631,5.37279767077367,5.31082134834009,1,3.06362645862572,3.04974330517882,3.07646215498181
-1,2,2,8,1292.59743030875,1311.31460460359,1274.24452265347,5.09914851857282,5.06992527972223,0.0292232388505874,0.954820585852036,5.27052978719165,5.34684854068741,5.19569632070733,1,2.9712069084291,2.93955325995925,3.00195765619397

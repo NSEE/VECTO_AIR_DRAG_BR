@@ -15,8 +15,8 @@ Public Module main_calculation_call
     Sub calculation(ByVal isCalibrate As Boolean)
         ' Declaration
         Dim i As Integer
-        Dim Starttime As Long() = New Long(2) {0, 0, 0}
-        Dim Endtime As Long() = New Long(2) {0, 0, 0}
+        Dim Starttime As Double() = New Double(2) {0.0, 0.0, 0.0}
+        Dim Endtime As Double() = New Double(2) {0.0, 0.0, 0.0}
 
         ' Initialisation
         InputData = Nothing
@@ -1048,7 +1048,7 @@ Public Module main_calculation_call
 
         ' Check the vehicle class
         Select Case vehicle.classCode
-            Case 1, 2, 3, 4, 5, 9, 10, 21, 22, 23, 24
+            Case tVehClass.Class1, tVehClass.Class2, tVehClass.Class3, tVehClass.Class4, tVehClass.Class5, tVehClass.Class9, tVehClass.Class10, tVehClass.Class53, tVehClass.Class54, tVehClass.Class31b2, tVehClass.Class32a, tVehClass.Class32b, tVehClass.Class32c, tVehClass.Class32d, tVehClass.Class32e, tVehClass.Class32f, tVehClass.Class33b2, tVehClass.Class34a, tVehClass.Class34b, tVehClass.Class34c, tVehClass.Class34d, tVehClass.Class34e, tVehClass.Class34f, tVehClass.Class35b2, tVehClass.Class36a, tVehClass.Class36b, tVehClass.Class36c, tVehClass.Class36d, tVehClass.Class36e, tVehClass.Class36f, tVehClass.Class37b2, tVehClass.Class38a, tVehClass.Class38b, tVehClass.Class38c, tVehClass.Class38d, tVehClass.Class38e, tVehClass.Class38f, tVehClass.Class39b2, tVehClass.Class40a, tVehClass.Class40b, tVehClass.Class40c, tVehClass.Class40d, tVehClass.Class40e, tVehClass.Class40f
                 ' Check the hight of the vehicle
                 If Job.mode = 1 Then
                     If (vehicle.vehHeight > GenShape.h_max) Then

@@ -226,8 +226,8 @@ Module output
 
             ' Filekopf
             FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
-            FileOut.WriteLine("# Datafile LS1: " & Prefs.listSep & coasting_fpaths(0))
-            FileOut.WriteLine("# Datafile HS: " & Prefs.listSep & coasting_fpaths(1))
+            FileOut.WriteLine("# Datafile LS1: " & Prefs.listSep & coasting_fpaths(1))
+            FileOut.WriteLine("# Datafile HS: " & Prefs.listSep & coasting_fpaths(0))
             FileOut.WriteLine("# Datafile LS2: " & Prefs.listSep & coasting_fpaths(2))
             FileOut.WriteLine("#")
             If Job.mode = 1 Then
