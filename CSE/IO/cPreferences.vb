@@ -59,7 +59,7 @@ Public Class cPreferences
                     "description": "Whether to write messages to log file.",
                 }, 
                 "logSize": {
-                    "title": "Log-file's limit",
+                    "title": "Log-file size limit [MiB]",
                     "type": "integer",
                     "minimum": 0,
                     "default": 2,

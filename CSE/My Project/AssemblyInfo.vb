@@ -8,10 +8,10 @@ Imports System.Runtime.InteropServices
 
 ' Die Werte der Assemblyattribute überprüfen
 
-<Assembly: AssemblyTitle("Air Drag")> 
+<Assembly: AssemblyTitle("Air Drag")>
 <Assembly: AssemblyDescription("Air Drag Tool for VECTO")> 
-<Assembly: AssemblyCompany("")> 
-<Assembly: AssemblyProduct("Air Drag")> 
+<Assembly: AssemblyCompany("")>
+<Assembly: AssemblyProduct("Air Drag")>
 <Assembly: AssemblyCopyright("Copyright ©  2014 European Commission")> 
 <Assembly: AssemblyTrademark("")> 
 
@@ -31,5 +31,5 @@ Imports System.Runtime.InteropServices
 ' übernehmen, indem Sie "*" eingeben:
 ' <Assembly: AssemblyVersion("1.0.*")> 
 
-<Assembly: AssemblyVersion("3.1.7.0")>
-<Assembly: AssemblyFileVersion("3.1.7.0")>
+<Assembly: AssemblyVersion("3.2.0.0")>
+<Assembly: AssemblyFileVersion("3.2.0.0")>

@@ -60,7 +60,11 @@ Module output
             FileOut.WriteLine("#")
 
             ' Write the head and units
-            FileOut.WriteLine(ErgHead("InputData") & Prefs.listSep & ErgHead("InputUndefData") & Prefs.listSep & ErgHead("CalcData"))
+            If ErgEntryListI.Count > 0 Then s.Append(ErgHead("InputData"))
+            If ErgEntryListIU.Count > 0 Then s.Append(Prefs.listSep & ErgHead("InputUndefData"))
+            If ErgEntryListC.Count > 0 Then s.Append(Prefs.listSep & ErgHead("CalcData"))
+            FileOut.WriteLine(s.ToString)
+            s.Clear()
 
             ' Write the data
             For i = 0 To InputData.Item(tComp.t).Count - 1
@@ -222,8 +226,8 @@ Module output
 
             ' Filekopf
             FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
-            FileOut.WriteLine("# Datafile LS1: " & Prefs.listSep & coasting_fpaths(0))
-            FileOut.WriteLine("# Datafile HS: " & Prefs.listSep & coasting_fpaths(1))
+            FileOut.WriteLine("# Datafile LS1: " & Prefs.listSep & coasting_fpaths(1))
+            FileOut.WriteLine("# Datafile HS: " & Prefs.listSep & coasting_fpaths(0))
             FileOut.WriteLine("# Datafile LS2: " & Prefs.listSep & coasting_fpaths(2))
             FileOut.WriteLine("#")
             If Job.mode = 1 Then
@@ -299,12 +303,10 @@ Module output
         AddToErg(tComp.v_veh_CAN, fCompName(tComp.v_veh_CAN), fCompUnit(tComp.v_veh_CAN), "InputData")
         AddToErg(tComp.vair_ic, fCompName(tComp.vair_ic), fCompUnit(tComp.vair_ic), "InputData")
         AddToErg(tComp.beta_ic, fCompName(tComp.beta_ic), fCompUnit(tComp.beta_ic), "InputData")
-        If MT_AMT Then
-            AddToErg(tComp.n_eng, fCompName(tComp.n_eng), fCompUnit(tComp.n_eng), "InputData")
-        ElseIf AT Then
-            If InputData.ContainsKey(tComp.n_eng) Then AddToErg(tComp.n_eng, fCompName(tComp.n_eng), fCompUnit(tComp.n_eng), "InputData")
-            AddToErg(tComp.n_card, fCompName(tComp.n_card), fCompUnit(tComp.n_card), "InputData")
-        End If
+        If InputData.ContainsKey(tComp.n_eng) Then AddToErg(tComp.n_eng, fCompName(tComp.n_eng), fCompUnit(tComp.n_eng), "InputData")
+        If InputData.ContainsKey(tComp.n_card) Then AddToErg(tComp.n_card, fCompName(tComp.n_card), fCompUnit(tComp.n_card), "InputData")
+        If InputData.ContainsKey(tComp.n_wheel_ave) Then AddToErg(tComp.n_wheel_ave, fCompName(tComp.n_wheel_ave), fCompUnit(tComp.n_wheel_ave), "InputData")
+        If InputData.ContainsKey(tComp.n_EM) Then AddToErg(tComp.n_EM, fCompName(tComp.n_EM), fCompUnit(tComp.n_EM), "InputData")
         AddToErg(tComp.tq_l, fCompName(tComp.tq_l), fCompUnit(tComp.tq_l), "InputData")
         AddToErg(tComp.tq_r, fCompName(tComp.tq_r), fCompUnit(tComp.tq_r), "InputData")
         If OptPar(1) Then AddToErg(tComp.t_ground, fCompName(tComp.t_ground), fCompUnit(tComp.t_ground), "InputData")
@@ -340,6 +342,8 @@ Module output
 
         If Not calibration Then
             AddToErg(tCompCali.omega_wh, fCompName(tCompCali.omega_wh), fCompUnit(tCompCali.omega_wh), "CalcData")
+            AddToErg(tCompCali.tq_l_c, fCompName(tCompCali.tq_l_c), fCompUnit(tCompCali.tq_l_c), "CalcData")
+            AddToErg(tCompCali.tq_r_c, fCompName(tCompCali.tq_r_c), fCompUnit(tCompCali.tq_r_c), "CalcData")
             AddToErg(tCompCali.tq_sum, fCompName(tCompCali.tq_sum), fCompUnit(tCompCali.tq_sum), "CalcData")
             AddToErg(tCompCali.tq_sum_1s, fCompName(tCompCali.tq_sum_1s), fCompUnit(tCompCali.tq_sum_1s), "CalcData")
             AddToErg(tCompCali.tq_sum_float, fCompName(tCompCali.tq_sum_float), fCompUnit(tCompCali.tq_sum_float), "CalcData")

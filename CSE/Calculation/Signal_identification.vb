@@ -836,7 +836,7 @@ Module Signal_identification
         anz = 0
         If coastingSeq = 1 Or coastingSeq = 2 Then
             ' Set the gearRatio
-            If MT_AMT Then
+            If SMT_AMT_DCT Then
                 igear = vehicleX.gearRatio_low
             Else
                 igear = 1
@@ -848,7 +848,7 @@ Module Signal_identification
             End If
         Else
             ' Set the gearRatio
-            If MT_AMT Then
+            If SMT_AMT_DCT Then
                 igear = vehicleX.gearRatio_high
             Else
                 igear = 1
@@ -856,13 +856,12 @@ Module Signal_identification
             RunIDx = IDHS
         End If
 
-        ' Calculate n_eng/n_card of the speed run
+        ' Calculate n_eng/n_card/n_wheel_ave/n_EM of the speed run
         For i = 0 To CalcData(tCompCali.SecID).Count - 1
-            If MT_AMT Then
-                CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_eng)(i)
-            Else
-                CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_card)(i)
-            End If
+            If InputData.ContainsKey(tComp.n_eng) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_eng)(i)
+            If InputData.ContainsKey(tComp.n_card) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_card)(i)
+            If InputData.ContainsKey(tComp.n_wheel_ave) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_wheel_ave)(i)
+            If InputData.ContainsKey(tComp.n_EM) Then CalcData(tCompCali.n_ec)(i) = InputData(tComp.n_EM)(i)
         Next i
 
         ' Calculate the other values of the speed run
@@ -871,7 +870,7 @@ Module Signal_identification
             CalcData(tCompCali.omega_wh)(i) = (CalcData(tCompCali.n_ec)(i) * Math.PI / (30 * vehicleX.axleRatio * igear))
 
             ' Torque sum
-            CalcData(tCompCali.tq_sum)(i) = InputData(tComp.tq_l)(i) + InputData(tComp.tq_r)(i)
+            CalcData(tCompCali.tq_sum)(i) = CalcData(tCompCali.tq_l_c)(i) + CalcData(tCompCali.tq_r_c)(i)
 
             ' Time
             If CalcData(tCompCali.v_veh_c)(i) < (2.5 * 3.6) Then
@@ -881,7 +880,7 @@ Module Signal_identification
             End If
 
             ' F trac raw
-            CalcData(tCompCali.F_trac)(i) = (InputData(tComp.tq_l)(i) + InputData(tComp.tq_r)(i)) * CalcData(tCompCali.omega_wh)(i) / (CalcData(tCompCali.v_veh_c)(i) / 3.6)
+            CalcData(tCompCali.F_trac)(i) = (CalcData(tCompCali.tq_l_c)(i) + CalcData(tCompCali.tq_r_c)(i)) * CalcData(tCompCali.omega_wh)(i) / (CalcData(tCompCali.v_veh_c)(i) / 3.6)
 
             If Crt.gradient_correction Then
                 If CalcData(tCompCali.SecID)(i) <> 0 Then

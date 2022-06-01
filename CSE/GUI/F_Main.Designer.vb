@@ -249,6 +249,8 @@ Partial Class F_Main
         Me.LAccCorrAve = New System.Windows.Forms.Label()
         Me.TB_acc_corr_avg = New System.Windows.Forms.TextBox()
         Me.LB_SelMode = New System.Windows.Forms.Label()
+        Me.LInfoDM = New System.Windows.Forms.Label()
+        Me.LStar = New System.Windows.Forms.Label()
         Me.MenuStrip1.SuspendLayout()
         Me.GroupBoxJob.SuspendLayout()
         Me.GB_hz_out.SuspendLayout()
@@ -342,26 +344,26 @@ Partial Class F_Main
         'MenuItemClearLog
         '
         Me.MenuItemClearLog.Name = "MenuItemClearLog"
-        Me.MenuItemClearLog.Size = New System.Drawing.Size(152, 22)
+        Me.MenuItemClearLog.Size = New System.Drawing.Size(144, 22)
         Me.MenuItemClearLog.Text = "Clear Log"
         '
         'ToolStripMenuItemLog
         '
         Me.ToolStripMenuItemLog.Image = Global.AirDrag.My.Resources.Resources.Log_File
         Me.ToolStripMenuItemLog.Name = "ToolStripMenuItemLog"
-        Me.ToolStripMenuItemLog.Size = New System.Drawing.Size(152, 22)
+        Me.ToolStripMenuItemLog.Size = New System.Drawing.Size(144, 22)
         Me.ToolStripMenuItemLog.Text = "Open LogFile"
         '
         'ToolStripMenuItem2
         '
         Me.ToolStripMenuItem2.Name = "ToolStripMenuItem2"
-        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(149, 6)
+        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(141, 6)
         '
         'ToolStripMenuItemOption
         '
         Me.ToolStripMenuItemOption.Image = Global.AirDrag.My.Resources.Resources.Optionen
         Me.ToolStripMenuItemOption.Name = "ToolStripMenuItemOption"
-        Me.ToolStripMenuItemOption.Size = New System.Drawing.Size(152, 22)
+        Me.ToolStripMenuItemOption.Size = New System.Drawing.Size(144, 22)
         Me.ToolStripMenuItemOption.Text = "Preferences"
         '
         'InfoToolStripMenuItem
@@ -729,11 +731,11 @@ Partial Class F_Main
         '
         'PictureBox2
         '
-        Me.PictureBox2.Image = Global.AirDrag.My.Resources.Resources.JRC_About
-        Me.PictureBox2.Location = New System.Drawing.Point(463, 26)
+        Me.PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), System.Drawing.Image)
+        Me.PictureBox2.Location = New System.Drawing.Point(491, 26)
         Me.PictureBox2.Margin = New System.Windows.Forms.Padding(2)
         Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(195, 40)
+        Me.PictureBox2.Size = New System.Drawing.Size(161, 40)
         Me.PictureBox2.TabIndex = 29
         Me.PictureBox2.TabStop = False
         '
@@ -1473,6 +1475,7 @@ Partial Class F_Main
         '
         'GroupBox9
         '
+        Me.GroupBox9.Controls.Add(Me.LInfoDM)
         Me.GroupBox9.Controls.Add(Me.GroupBox15)
         Me.GroupBox9.Controls.Add(Me.GroupBox13)
         Me.GroupBox9.Controls.Add(Me.TBInfoCrt)
@@ -1845,6 +1848,7 @@ Partial Class F_Main
         '
         'GroupBox11
         '
+        Me.GroupBox11.Controls.Add(Me.LStar)
         Me.GroupBox11.Controls.Add(Me.Label13)
         Me.GroupBox11.Controls.Add(Me.Label3)
         Me.GroupBox11.Controls.Add(Me.TB_delta_n_ec_LS)
@@ -1876,7 +1880,7 @@ Partial Class F_Main
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(168, 177)
+        Me.Label13.Location = New System.Drawing.Point(174, 177)
         Me.Label13.Name = "Label13"
         Me.Label13.Size = New System.Drawing.Size(16, 13)
         Me.Label13.TabIndex = 86
@@ -1885,7 +1889,7 @@ Partial Class F_Main
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(167, 125)
+        Me.Label3.Location = New System.Drawing.Point(173, 125)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(16, 13)
         Me.Label3.TabIndex = 85
@@ -1893,7 +1897,7 @@ Partial Class F_Main
         '
         'TB_delta_n_ec_LS
         '
-        Me.TB_delta_n_ec_LS.Location = New System.Drawing.Point(122, 122)
+        Me.TB_delta_n_ec_LS.Location = New System.Drawing.Point(128, 122)
         Me.TB_delta_n_ec_LS.Name = "TB_delta_n_ec_LS"
         Me.TB_delta_n_ec_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_delta_n_ec_LS.TabIndex = 84
@@ -1928,7 +1932,7 @@ Partial Class F_Main
         '
         'TB_segruns_min_LS
         '
-        Me.TB_segruns_min_LS.Location = New System.Drawing.Point(122, 174)
+        Me.TB_segruns_min_LS.Location = New System.Drawing.Point(128, 174)
         Me.TB_segruns_min_LS.Name = "TB_segruns_min_LS"
         Me.TB_segruns_min_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_segruns_min_LS.TabIndex = 44
@@ -1936,7 +1940,7 @@ Partial Class F_Main
         '
         'TB_dist_float
         '
-        Me.TB_dist_float.Location = New System.Drawing.Point(122, 148)
+        Me.TB_dist_float.Location = New System.Drawing.Point(128, 148)
         Me.TB_dist_float.Name = "TB_dist_float"
         Me.TB_dist_float.Size = New System.Drawing.Size(45, 20)
         Me.TB_dist_float.TabIndex = 82
@@ -1945,7 +1949,7 @@ Partial Class F_Main
         'Label72
         '
         Me.Label72.AutoSize = True
-        Me.Label72.Location = New System.Drawing.Point(167, 99)
+        Me.Label72.Location = New System.Drawing.Point(173, 99)
         Me.Label72.Name = "Label72"
         Me.Label72.Size = New System.Drawing.Size(16, 13)
         Me.Label72.TabIndex = 82
@@ -1954,7 +1958,7 @@ Partial Class F_Main
         'Label81
         '
         Me.Label81.AutoSize = True
-        Me.Label81.Location = New System.Drawing.Point(167, 151)
+        Me.Label81.Location = New System.Drawing.Point(173, 151)
         Me.Label81.Name = "Label81"
         Me.Label81.Size = New System.Drawing.Size(21, 13)
         Me.Label81.TabIndex = 84
@@ -1962,7 +1966,7 @@ Partial Class F_Main
         '
         'TB_tq_sum_float_delta_LS
         '
-        Me.TB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(122, 96)
+        Me.TB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(128, 96)
         Me.TB_tq_sum_float_delta_LS.Name = "TB_tq_sum_float_delta_LS"
         Me.TB_tq_sum_float_delta_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_tq_sum_float_delta_LS.TabIndex = 81
@@ -1980,7 +1984,7 @@ Partial Class F_Main
         'Label46
         '
         Me.Label46.AutoSize = True
-        Me.Label46.Location = New System.Drawing.Point(167, 73)
+        Me.Label46.Location = New System.Drawing.Point(173, 73)
         Me.Label46.Name = "Label46"
         Me.Label46.Size = New System.Drawing.Size(38, 13)
         Me.Label46.TabIndex = 79
@@ -1988,7 +1992,7 @@ Partial Class F_Main
         '
         'TB_v_veh_float_delta_LS
         '
-        Me.TB_v_veh_float_delta_LS.Location = New System.Drawing.Point(122, 70)
+        Me.TB_v_veh_float_delta_LS.Location = New System.Drawing.Point(128, 70)
         Me.TB_v_veh_float_delta_LS.Name = "TB_v_veh_float_delta_LS"
         Me.TB_v_veh_float_delta_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_v_veh_float_delta_LS.TabIndex = 78
@@ -2006,7 +2010,7 @@ Partial Class F_Main
         'Label48
         '
         Me.Label48.AutoSize = True
-        Me.Label48.Location = New System.Drawing.Point(167, 47)
+        Me.Label48.Location = New System.Drawing.Point(173, 47)
         Me.Label48.Name = "Label48"
         Me.Label48.Size = New System.Drawing.Size(38, 13)
         Me.Label48.TabIndex = 76
@@ -2023,7 +2027,7 @@ Partial Class F_Main
         '
         'TB_v_veh_avg_max_LS
         '
-        Me.TB_v_veh_avg_max_LS.Location = New System.Drawing.Point(122, 44)
+        Me.TB_v_veh_avg_max_LS.Location = New System.Drawing.Point(128, 44)
         Me.TB_v_veh_avg_max_LS.Name = "TB_v_veh_avg_max_LS"
         Me.TB_v_veh_avg_max_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_v_veh_avg_max_LS.TabIndex = 74
@@ -2032,7 +2036,7 @@ Partial Class F_Main
         'Label50
         '
         Me.Label50.AutoSize = True
-        Me.Label50.Location = New System.Drawing.Point(167, 21)
+        Me.Label50.Location = New System.Drawing.Point(173, 21)
         Me.Label50.Name = "Label50"
         Me.Label50.Size = New System.Drawing.Size(38, 13)
         Me.Label50.TabIndex = 73
@@ -2049,7 +2053,7 @@ Partial Class F_Main
         '
         'TB_v_veh_avg_min_LS
         '
-        Me.TB_v_veh_avg_min_LS.Location = New System.Drawing.Point(122, 18)
+        Me.TB_v_veh_avg_min_LS.Location = New System.Drawing.Point(128, 18)
         Me.TB_v_veh_avg_min_LS.Name = "TB_v_veh_avg_min_LS"
         Me.TB_v_veh_avg_min_LS.Size = New System.Drawing.Size(45, 20)
         Me.TB_v_veh_avg_min_LS.TabIndex = 71
@@ -2557,6 +2561,27 @@ Partial Class F_Main
         Me.LB_SelMode.TabIndex = 36
         Me.LB_SelMode.Text = "Engineering mode"
         '
+        'LInfoDM
+        '
+        Me.LInfoDM.AutoSize = True
+        Me.LInfoDM.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LInfoDM.ForeColor = System.Drawing.Color.Blue
+        Me.LInfoDM.Location = New System.Drawing.Point(223, 279)
+        Me.LInfoDM.Name = "LInfoDM"
+        Me.LInfoDM.Size = New System.Drawing.Size(328, 13)
+        Me.LInfoDM.TabIndex = 84
+        Me.LInfoDM.Text = "* Depend on vehicle class and might differ in calculation"
+        '
+        'LStar
+        '
+        Me.LStar.AutoSize = True
+        Me.LStar.ForeColor = System.Drawing.Color.Blue
+        Me.LStar.Location = New System.Drawing.Point(111, 98)
+        Me.LStar.Name = "LStar"
+        Me.LStar.Size = New System.Drawing.Size(11, 13)
+        Me.LStar.TabIndex = 85
+        Me.LStar.Text = "*"
+        '
         'F_Main
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -2852,4 +2877,6 @@ Partial Class F_Main
     Friend WithEvents TB_v_veh_1s_delta_CAL As System.Windows.Forms.TextBox
     Friend WithEvents Lv_veh_1s_delta_CAL As System.Windows.Forms.Label
     Friend WithEvents ButtonGenVECTO As Button
+    Friend WithEvents LInfoDM As Label
+    Friend WithEvents LStar As Label
 End Class

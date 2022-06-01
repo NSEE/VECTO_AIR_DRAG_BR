@@ -34,6 +34,8 @@ Public Class csKeyMeas
     Public beta As String = "<BETA>"
     Public n_eng As String = "<N_ENG>"
     Public n_card As String = "<N_CARD>"
+    Public n_wheel_ave As String = "<N_WHEEL_AVE>"
+    Public n_EM As String = "<N_EM>"
     Public tq_l As String = "<TQ_L>"
     Public tq_r As String = "<TQ_R>"
     Public t_ground As String = "<T_GROUND>"

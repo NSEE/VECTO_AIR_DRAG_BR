@@ -15,8 +15,8 @@ Public Module main_calculation_call
     Sub calculation(ByVal isCalibrate As Boolean)
         ' Declaration
         Dim i As Integer
-        Dim Starttime As Long() = New Long(2) {0, 0, 0}
-        Dim Endtime As Long() = New Long(2) {0, 0, 0}
+        Dim Starttime As Double() = New Double(2) {0.0, 0.0, 0.0}
+        Dim Endtime As Double() = New Double(2) {0.0, 0.0, 0.0}
 
         ' Initialisation
         InputData = Nothing
@@ -110,6 +110,12 @@ Public Module main_calculation_call
                 ReadDataFile(Job.coasting_fpaths(i), MSC, vehicle)
                 Starttime(i) = CalcData(tCompCali.t).First
                 Endtime(i) = CalcData(tCompCali.t).Last
+                If (i = 1 And Starttime(i) < vehicle.tDriftZero) Then
+                    logme(9, False, format("The Starttime of LS1 is shorter then tDriftZero in the vehicle file (Starttime: {0} < tDriftZero {1})!", Starttime(i), vehicle.tDriftZero))
+                End If
+                If (i = 2 And Starttime(i) > vehicle.tDriftCheck) Then
+                    logme(9, False, format("The Starttime of LS2 is greater then tDriftCheck in the vehicle file (Starttime: {0} > tDriftCheck {1})!", Starttime(i), vehicle.tDriftCheck))
+                End If
 
                 ' Exit function if error is detected
                 If BWorker.CancellationPending Then Return
@@ -835,7 +841,7 @@ Public Module main_calculation_call
         ' Evaluation
         Select Case coastingSeq
             Case 1, 2 ' Low speed test
-                If MT_AMT Then
+                If SMT_AMT_DCT Then
                     igear = vehicleX.gearRatio_low
                 Else
                     igear = 1
@@ -845,17 +851,17 @@ Public Module main_calculation_call
                 For i = 0 To ErgValues(tCompErg.SecID).Count - 1
                     ' Identify whitch criteria is not valid
                     If ErgValues(tCompErg.user_valid)(i) = 1 Then ErgValues(tCompErg.val_User)(i) = 1
-                    If ErgValues(tCompErg.v_veh)(i) < Crt.v_veh_avg_max_LS And _
+                    If ErgValues(tCompErg.v_veh)(i) < Crt.v_veh_avg_max_LS And
                        ErgValues(tCompErg.v_veh)(i) > Crt.v_veh_avg_min_LS Then ErgValues(tCompErg.val_vVeh_avg)(i) = 1
-                    If ErgValues(tCompErg.v_veh_float_max)(i) < (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) And _
+                    If ErgValues(tCompErg.v_veh_float_max)(i) < (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) And
                        ErgValues(tCompErg.v_veh_float_min)(i) > (ErgValues(tCompErg.v_veh)(i) - Crt.v_veh_float_delta_LS) Then ErgValues(tCompErg.val_vVeh_f)(i) = 1
-                    If (ErgValues(tCompErg.tq_sum_float_max)(i) - ErgValues(tCompErg.tq_grd)(i)) < ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 + Crt.tq_sum_float_delta_LS)) And _
+                    If (ErgValues(tCompErg.tq_sum_float_max)(i) - ErgValues(tCompErg.tq_grd)(i)) < ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 + Crt.tq_sum_float_delta_LS)) And
                        (ErgValues(tCompErg.tq_sum_float_min)(i) - ErgValues(tCompErg.tq_grd)(i)) > ((ErgValues(tCompErg.tq_sum)(i) - ErgValues(tCompErg.tq_grd)(i)) * (1 - Crt.tq_sum_float_delta_LS)) Then ErgValues(tCompErg.val_tq_f)(i) = 1
-                    If ErgValues(tCompErg.n_ec_float_max)(i) < ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 + Crt.delta_n_ec_LS) And _
+                    If ErgValues(tCompErg.n_ec_float_max)(i) < ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) + Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 + Crt.delta_n_ec_LS) And
                        ErgValues(tCompErg.n_ec_float_min)(i) > ((30 * igear * vehicleX.axleRatio * (ErgValues(tCompErg.v_veh)(i) - Crt.v_veh_float_delta_LS) / 3.6) / (r_dyn_ref * Math.PI)) * (1 - Crt.delta_n_ec_LS) Then ErgValues(tCompErg.val_n_eng)(i) = 1
-                    If ErgValues(tCompErg.dist)(i) < fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) + Crt.leng_crit And _
+                    If ErgValues(tCompErg.dist)(i) < fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) + Crt.leng_crit And
                        ErgValues(tCompErg.dist)(i) > fSecLen(MSCX, ErgValues(tCompErg.SecID)(i), ErgValues(tCompErg.DirID)(i)) - Crt.leng_crit Then ErgValues(tCompErg.val_dist)(i) = 1
-                    If ErgValues(tCompErg.t_amb_veh)(i) > Crt.t_amb_min And _
+                    If ErgValues(tCompErg.t_amb_veh)(i) > Crt.t_amb_min And
                        ErgValues(tCompErg.t_amb_veh)(i) < Crt.t_amb_max Then ErgValues(tCompErg.val_t_amb)(i) = 1
                     If ErgValues(tCompErg.t_ground)(i) < Crt.t_ground_max Then ErgValues(tCompErg.val_t_ground)(i) = 1
 
@@ -880,7 +886,7 @@ Public Module main_calculation_call
                     ErgValues(tCompErg.val_tq_1s)(i) = 1
                 Next i
             Case Else ' high speed test
-                If MT_AMT Then
+                If SMT_AMT_DCT Then
                     igear = vehicleX.gearRatio_high
                 Else
                     igear = 1
@@ -1042,7 +1048,7 @@ Public Module main_calculation_call
 
         ' Check the vehicle class
         Select Case vehicle.classCode
-            Case 1, 2, 3, 4, 5, 9, 10, 21, 22, 23
+            Case tVehClass.Class1, tVehClass.Class2, tVehClass.Class3, tVehClass.Class4, tVehClass.Class5, tVehClass.Class9, tVehClass.Class10, tVehClass.Class53, tVehClass.Class54, tVehClass.Class31b2, tVehClass.Class32a, tVehClass.Class32b, tVehClass.Class32c, tVehClass.Class32d, tVehClass.Class32e, tVehClass.Class32f, tVehClass.Class33b2, tVehClass.Class34a, tVehClass.Class34b, tVehClass.Class34c, tVehClass.Class34d, tVehClass.Class34e, tVehClass.Class34f, tVehClass.Class35b2, tVehClass.Class36a, tVehClass.Class36b, tVehClass.Class36c, tVehClass.Class36d, tVehClass.Class36e, tVehClass.Class36f, tVehClass.Class37b2, tVehClass.Class38a, tVehClass.Class38b, tVehClass.Class38c, tVehClass.Class38d, tVehClass.Class38e, tVehClass.Class38f, tVehClass.Class39b2, tVehClass.Class40a, tVehClass.Class40b, tVehClass.Class40c, tVehClass.Class40d, tVehClass.Class40e, tVehClass.Class40f
                 ' Check the hight of the vehicle
                 If Job.mode = 1 Then
                     If (vehicle.vehHeight > GenShape.h_max) Then
@@ -1056,7 +1062,7 @@ Public Module main_calculation_call
                 End If
             Case Else
                 Flag = False
-                logme(9, False, format("Vehicle class not supported ({0})! Supported classes are: 1 - 5, 9, 10, 21 - 23.", vehicle.classCode))
+                logme(9, False, format("Vehicle class not supported ({0})!", vehicle.classCode))
         End Select
 
         ' Check the configuration
@@ -1093,6 +1099,26 @@ Public Module main_calculation_call
             End If
         End If
 
+        'Check the left drift
+        If Not vehicle.OldVehicle Then
+            If Math.Abs(Convert.ToDouble(vehicle.tqDriftLeft)) > 25 Then
+                Flag = False
+                logme(9, False, format("The tqLeftDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+            End If
+            'Check the right drift
+            If Math.Abs(Convert.ToDouble(vehicle.tqDriftRight)) > 25 Then
+                Flag = False
+                logme(9, False, format("The tqRightDrift in the vehicle file ({0}) is greater then |25|!", Job.vehicle_fpath))
+            End If
+        Else
+            logme(8, False, format("Old vehicle file is used. CALCULATION WITHOUT DRIFT CORRECTION! ({0})", Job.vehicle_fpath))
+        End If
+
+        'Check the criteria parameter dependent of the vehicle class and calculation mode
+        If SetCritVeh(Job.mode, vehicle.classCode) Then
+            logme(7, False, format("Criteria parameter tq_sum_float_delta_LS set to new value ({0})", Crt.tq_sum_float_delta_LS))
+        End If
+
         Return Flag
     End Function
 
@@ -1106,6 +1132,21 @@ Public Module main_calculation_call
         End If
 
         Return True
+    End Function
+
+    ' Set the criteria parameters dependent of the vehicle class and mode
+    Private Function SetCritVeh(ByVal mode As Integer, ByVal vehicleclass As tVehClass) As Boolean
+        If mode = 1 Then
+            Select Case (vehicleclass)
+                Case 1, 2, 21, 22, 23
+                    Crt.tq_sum_float_delta_LS = 0.5
+                Case 3, 4, 5, 9, 10, 24
+                    Crt.tq_sum_float_delta_LS = 0.3
+            End Select
+            Return True
+        End If
+
+        Return False
     End Function
 
     ' Save the Dictionaries

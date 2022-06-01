@@ -22,7 +22,7 @@ Namespace My.Resources
     '''<summary>
     '''  Eine stark typisierte Ressourcenklasse zum Suchen von lokalisierten Zeichenfolgen usw.
     '''</summary>
-    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0"),  _
+    <Global.System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0"),  _
      Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
      Global.System.Runtime.CompilerServices.CompilerGeneratedAttribute(),  _
      Global.Microsoft.VisualBasic.HideModuleNameAttribute()>  _
@@ -93,9 +93,9 @@ Namespace My.Resources
         '''<summary>
         '''  Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property export_excel() As System.Drawing.Bitmap
+        Friend ReadOnly Property EuropeanCommission() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("export_excel", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("EuropeanCommission", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -103,9 +103,9 @@ Namespace My.Resources
         '''<summary>
         '''  Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
         '''</summary>
-        Friend ReadOnly Property FVT_91x39() As System.Drawing.Bitmap
+        Friend ReadOnly Property export_excel() As System.Drawing.Bitmap
             Get
-                Dim obj As Object = ResourceManager.GetObject("FVT_91x39", resourceCulture)
+                Dim obj As Object = ResourceManager.GetObject("export_excel", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -136,26 +136,6 @@ Namespace My.Resources
         Friend ReadOnly Property Info() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("Info", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property IVT_About() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("IVT_About", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property JRC_About() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("JRC_About", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property
@@ -286,16 +266,6 @@ Namespace My.Resources
         Friend ReadOnly Property Stop_calc() As System.Drawing.Bitmap
             Get
                 Dim obj As Object = ResourceManager.GetObject("Stop_calc", resourceCulture)
-                Return CType(obj,System.Drawing.Bitmap)
-            End Get
-        End Property
-        
-        '''<summary>
-        '''  Sucht eine lokalisierte Ressource vom Typ System.Drawing.Bitmap.
-        '''</summary>
-        Friend ReadOnly Property TUG_91x34() As System.Drawing.Bitmap
-            Get
-                Dim obj As Object = ResourceManager.GetObject("TUG_91x34", resourceCulture)
                 Return CType(obj,System.Drawing.Bitmap)
             End Get
         End Property

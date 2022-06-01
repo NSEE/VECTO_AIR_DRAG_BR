@@ -223,9 +223,15 @@ Public Class F_Main
                 logme(7, False, "Background operation ended with ERROR.")
             Else
                 logme(7, False, "Background operation ended OK.")
+                If RELEASE_CANDIDATE Then
+                    logme(7, False, "ATTENTION: RELEASE CANDIDATE, Not FOR CERTIFICATION!")
+                End If
+                If BETA_VERSION Then
+                    logme(7, False, "ATTENTION: BETA VERSION, Not FOR CERTIFICATION!")
+                End If
             End If
 
-            Dim asyncJob As cAsyncJob = e.Result
+                Dim asyncJob As cAsyncJob = e.Result
             If asyncJob.IsCalibration Then Me.ButtonEval.Enabled = True
             If asyncJob.IsEvaluation And SelMode = 1 Then Me.ButtonGenVECTO.Enabled = True
             doSaveJob(False)
@@ -1042,7 +1048,7 @@ Public Class F_Main
 
     ' Menu open the user manual
     Private Sub ToolStripMenuItemManu_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItemManu.Click
-        Dim manual_fname As String = (From fi As IO.FileInfo In (New IO.DirectoryInfo(joinPaths(MyPath, "Docs")).GetFiles("*VECTO_Air Drag-User Manual*.pdf", IO.SearchOption.TopDirectoryOnly)) Order By fi.LastAccessTime Select fi)(0).FullName
+        Dim manual_fname As String = (From fi As IO.FileInfo In (New IO.DirectoryInfo(joinPaths(MyPath, "Docs")).GetFiles("*VECTO_AirDrag_UserManual*.pdf", IO.SearchOption.TopDirectoryOnly)) Order By fi.LastAccessTime Select fi)(0).FullName
 
         Try
             System.Diagnostics.Process.Start(manual_fname)
@@ -1053,7 +1059,7 @@ Public Class F_Main
 
     ' Menu open the release notes
     Private Sub ReleaseNotesToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ReleaseNotesToolStripMenuItem.Click
-        Dim release_fname As String = (From fi As IO.FileInfo In (New IO.DirectoryInfo(joinPaths(MyPath, "Docs")).GetFiles("*VECTO-Air Drag_ReleaseNotes*.pdf", IO.SearchOption.TopDirectoryOnly)) Order By fi.LastAccessTime Select fi)(0).FullName
+        Dim release_fname As String = (From fi As IO.FileInfo In (New IO.DirectoryInfo(joinPaths(MyPath, "Docs")).GetFiles("*VECTO_AirDrag_ReleaseNotes*.pdf", IO.SearchOption.TopDirectoryOnly)) Order By fi.LastAccessTime Select fi)(0).FullName
 
         Try
             System.Diagnostics.Process.Start(release_fname)
@@ -1117,6 +1123,8 @@ Public Class F_Main
                 ButtonModeEng.ForeColor = Color.Black
                 ButtonModeDec.Font = New Font("Microsoft Sans Serif", 8.25, FontStyle.Bold)
                 ButtonModeDec.ForeColor = Color.Blue
+                LInfoDM.Visible = True
+                LStar.Visible = True
                 ' Set all values to default
                 Crt = New cCriteria
                 UI_PopulateFromCriteria()
@@ -1131,6 +1139,8 @@ Public Class F_Main
                 ButtonModeEng.ForeColor = Color.Red
                 ButtonModeDec.Font = New Font("Microsoft Sans Serif", 8.25, FontStyle.Regular)
                 ButtonModeDec.ForeColor = Color.Black
+                LInfoDM.Visible = False
+                LStar.Visible = False
                 ' Enable all criteria values
                 UI_SetCriteriaStatus()
         End Select
