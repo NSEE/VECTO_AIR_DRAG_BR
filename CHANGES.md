@@ -1,5 +1,23 @@
 VECTO-AirDrag: Changes
 ===================
+#### 2022-05-21: v3.2.0 ####
+TUG improvements:
+
+  * New version number
+  * DriftCheck implemented
+  * Drift corrected values in output files
+  * Adaption of gearbox types. Old gearbox types are also valid
+  * New vehicle classes added (MLr, MLvan, MB, HB)
+  * Change of criteria parameter tq_sum_float_delta_LS dependent of vehicle class
+  * Vehicle file corrected to new input data
+  * Info labels for tq_sum_float_delta_LS in declaration mode added
+  * New signal inputs <n_EM> and <n_wheel_ave>
+  * Bugfix output path in the result file. Now the correct file is written to the title
+  * Bugfix time sequence. Now the time is checked also with digits after the decimal separator
+  * Bugfix preferences. Now in the preference GUI the unit for Log-file size is written
+  * Update DemoData
+  * Update ReleaseNotes
+  
 #### 2019-01-31: v3.1.9 ####
 TUG improvements:
 
