@@ -12,10 +12,10 @@
 Module declaration_public
 
     ' Description of the form
-    Public Const AppName As String = "Air Drag - RC"            ' Name of the programm
+    Public Const AppName As String = "Air Drag"            ' Name of the programm
     Public AppVers As String = Reflection.Assembly.GetExecutingAssembly().GetName().Version.ToString() '"3.1.0"                    ' Version of the Programm
     Public AppDate As String                                    ' Date of the compilation of the programm
-    Public RELEASE_CANDIDATE As Boolean = True
+    Public RELEASE_CANDIDATE As Boolean = False
     Public BETA_VERSION As Boolean = False
 
     ' Control variables

@@ -42,7 +42,7 @@ Module Minor_routines_calculate
             QuadReq = 270 + Math.Abs(Math.Atan(Dy / DX) * 180 / Math.PI)
         ElseIf Dy = 0 And DX > 0 Then
             QuadReq = 90
-        ElseIf Dy > 0 And DX = 0 Then
+        ElseIf Dy >= 0 And DX = 0 Then
             QuadReq = 0
         ElseIf Dy < 0 And DX = 0 Then
             QuadReq = 180

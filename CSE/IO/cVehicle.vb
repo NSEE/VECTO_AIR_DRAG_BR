@@ -137,7 +137,7 @@ The generic parameters for classes are stored in the GenShape.shp",
                 "TPMLM": {
                     "title": "Technically permissible maximum laden mass [kg]", 
                     "type":"number",                     
-                    "required": true,
+                    "required": false,
                 },
                 "vVehMax": {
                     "title": "Vehicle maximum design speed [km/h]", 
@@ -417,7 +417,24 @@ The generic parameters for classes are stored in the GenShape.shp",
         End If
 
         ' Set Vehicle maximum speed
-        If IsNothing(Me.Body("vVehMax")) Then Me.Body("vVehMax") = 95
+        If IsNothing(Me.Body("vVehMax")) Then
+            Select Case Me.classCode
+                Case tVehClass.Class1, tVehClass.Class2, tVehClass.Class3, tVehClass.Class4, tVehClass.Class5, tVehClass.Class9, tVehClass.Class10, tVehClass.Class53, tVehClass.Class54
+                    Me.Body("vVehMax") = 95
+                Case Else
+                    Me.Body("vVehMax") = 103
+            End Select
+        End If
+
+        ' TPMLM check
+        If IsNothing(Me.Body("TPMLM")) Then
+            If Me.classCode = tVehClass.Class9 Then
+                validateMsgs.Add(format("TPMLM not given but needed vor class9!"))
+                Return
+            Else
+                Me.Body("TPMLM") = 0
+            End If
+        End If
 
         ' Check others
         ' Check if vehicle class with the given configuration class is available
