@@ -138,6 +138,7 @@ Partial Class F_Main
         Me.Label65 = New System.Windows.Forms.Label()
         Me.Label54 = New System.Windows.Forms.Label()
         Me.GroupBox9 = New System.Windows.Forms.GroupBox()
+        Me.LInfoDM = New System.Windows.Forms.Label()
         Me.GroupBox15 = New System.Windows.Forms.GroupBox()
         Me.LLengCrit = New System.Windows.Forms.Label()
         Me.TB_leng_crit = New System.Windows.Forms.TextBox()
@@ -176,6 +177,7 @@ Partial Class F_Main
         Me.LB_v_veh_avg_min_HS = New System.Windows.Forms.Label()
         Me.Label61 = New System.Windows.Forms.Label()
         Me.GroupBox11 = New System.Windows.Forms.GroupBox()
+        Me.LStar = New System.Windows.Forms.Label()
         Me.Label13 = New System.Windows.Forms.Label()
         Me.Label3 = New System.Windows.Forms.Label()
         Me.TB_delta_n_ec_LS = New System.Windows.Forms.TextBox()
@@ -249,8 +251,7 @@ Partial Class F_Main
         Me.LAccCorrAve = New System.Windows.Forms.Label()
         Me.TB_acc_corr_avg = New System.Windows.Forms.TextBox()
         Me.LB_SelMode = New System.Windows.Forms.Label()
-        Me.LInfoDM = New System.Windows.Forms.Label()
-        Me.LStar = New System.Windows.Forms.Label()
+        Me.Label25 = New System.Windows.Forms.Label()
         Me.MenuStrip1.SuspendLayout()
         Me.GroupBoxJob.SuspendLayout()
         Me.GB_hz_out.SuspendLayout()
@@ -296,7 +297,7 @@ Partial Class F_Main
         '
         Me.MenuItemExit.Image = Global.AirDrag.My.Resources.Resources.Beenden
         Me.MenuItemExit.Name = "MenuItemExit"
-        Me.MenuItemExit.Size = New System.Drawing.Size(53, 20)
+        Me.MenuItemExit.Size = New System.Drawing.Size(54, 20)
         Me.MenuItemExit.Text = "Exit"
         '
         'MenuItemNewJob
@@ -338,7 +339,7 @@ Partial Class F_Main
         '
         Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuItemClearLog, Me.ToolStripMenuItemLog, Me.ToolStripMenuItem2, Me.ToolStripMenuItemOption})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
-        Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(47, 20)
+        Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(46, 20)
         Me.ToolsToolStripMenuItem.Text = "Tools"
         '
         'MenuItemClearLog
@@ -378,37 +379,37 @@ Partial Class F_Main
         'ToolStripMenuItemManu
         '
         Me.ToolStripMenuItemManu.Name = "ToolStripMenuItemManu"
-        Me.ToolStripMenuItemManu.Size = New System.Drawing.Size(188, 22)
+        Me.ToolStripMenuItemManu.Size = New System.Drawing.Size(187, 22)
         Me.ToolStripMenuItemManu.Text = "User Manual"
         '
         'ReleaseNotesToolStripMenuItem
         '
         Me.ReleaseNotesToolStripMenuItem.Name = "ReleaseNotesToolStripMenuItem"
-        Me.ReleaseNotesToolStripMenuItem.Size = New System.Drawing.Size(188, 22)
+        Me.ReleaseNotesToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.ReleaseNotesToolStripMenuItem.Text = "Release Notes"
         '
         'ToolStripSeparator1
         '
         Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(185, 6)
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(184, 6)
         '
         'ReportBugToolStripMenuItem
         '
         Me.ReportBugToolStripMenuItem.Image = Global.AirDrag.My.Resources.Resources.bug_edit_icon
         Me.ReportBugToolStripMenuItem.Name = "ReportBugToolStripMenuItem"
-        Me.ReportBugToolStripMenuItem.Size = New System.Drawing.Size(188, 22)
+        Me.ReportBugToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
         Me.ReportBugToolStripMenuItem.Text = "Report Bug via CITnet"
         '
         'ToolStripMenuItem1
         '
         Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
-        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(185, 6)
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(184, 6)
         '
         'ToolStripMenuItemAbout
         '
         Me.ToolStripMenuItemAbout.Image = Global.AirDrag.My.Resources.Resources.Info
         Me.ToolStripMenuItemAbout.Name = "ToolStripMenuItemAbout"
-        Me.ToolStripMenuItemAbout.Size = New System.Drawing.Size(188, 22)
+        Me.ToolStripMenuItemAbout.Size = New System.Drawing.Size(187, 22)
         Me.ToolStripMenuItemAbout.Text = "About Air Drag"
         '
         'BackgroundWorkerVECTO
@@ -1487,6 +1488,17 @@ Partial Class F_Main
         Me.GroupBox9.TabStop = False
         Me.GroupBox9.Text = "Dataset validity criteria"
         '
+        'LInfoDM
+        '
+        Me.LInfoDM.AutoSize = True
+        Me.LInfoDM.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LInfoDM.ForeColor = System.Drawing.Color.Blue
+        Me.LInfoDM.Location = New System.Drawing.Point(223, 279)
+        Me.LInfoDM.Name = "LInfoDM"
+        Me.LInfoDM.Size = New System.Drawing.Size(328, 13)
+        Me.LInfoDM.TabIndex = 84
+        Me.LInfoDM.Text = "* Depend on vehicle class and might differ in calculation"
+        '
         'GroupBox15
         '
         Me.GroupBox15.Controls.Add(Me.LLengCrit)
@@ -1520,6 +1532,7 @@ Partial Class F_Main
         '
         'GroupBox12
         '
+        Me.GroupBox12.Controls.Add(Me.Label25)
         Me.GroupBox12.Controls.Add(Me.Label21)
         Me.GroupBox12.Controls.Add(Me.Label11)
         Me.GroupBox12.Controls.Add(Me.Label20)
@@ -1876,6 +1889,16 @@ Partial Class F_Main
         Me.GroupBox11.TabIndex = 77
         Me.GroupBox11.TabStop = False
         Me.GroupBox11.Text = "Low speed test"
+        '
+        'LStar
+        '
+        Me.LStar.AutoSize = True
+        Me.LStar.ForeColor = System.Drawing.Color.Blue
+        Me.LStar.Location = New System.Drawing.Point(111, 98)
+        Me.LStar.Name = "LStar"
+        Me.LStar.Size = New System.Drawing.Size(11, 13)
+        Me.LStar.TabIndex = 85
+        Me.LStar.Text = "*"
         '
         'Label13
         '
@@ -2561,26 +2584,15 @@ Partial Class F_Main
         Me.LB_SelMode.TabIndex = 36
         Me.LB_SelMode.Text = "Engineering mode"
         '
-        'LInfoDM
+        'Label25
         '
-        Me.LInfoDM.AutoSize = True
-        Me.LInfoDM.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.LInfoDM.ForeColor = System.Drawing.Color.Blue
-        Me.LInfoDM.Location = New System.Drawing.Point(223, 279)
-        Me.LInfoDM.Name = "LInfoDM"
-        Me.LInfoDM.Size = New System.Drawing.Size(328, 13)
-        Me.LInfoDM.TabIndex = 84
-        Me.LInfoDM.Text = "* Depend on vehicle class and might differ in calculation"
-        '
-        'LStar
-        '
-        Me.LStar.AutoSize = True
-        Me.LStar.ForeColor = System.Drawing.Color.Blue
-        Me.LStar.Location = New System.Drawing.Point(111, 98)
-        Me.LStar.Name = "LStar"
-        Me.LStar.Size = New System.Drawing.Size(11, 13)
-        Me.LStar.TabIndex = 85
-        Me.LStar.Text = "*"
+        Me.Label25.AutoSize = True
+        Me.Label25.ForeColor = System.Drawing.Color.Blue
+        Me.Label25.Location = New System.Drawing.Point(108, 98)
+        Me.Label25.Name = "Label25"
+        Me.Label25.Size = New System.Drawing.Size(11, 13)
+        Me.Label25.TabIndex = 104
+        Me.Label25.Text = "*"
         '
         'F_Main
         '
@@ -2879,4 +2891,5 @@ Partial Class F_Main
     Friend WithEvents ButtonGenVECTO As Button
     Friend WithEvents LInfoDM As Label
     Friend WithEvents LStar As Label
+    Friend WithEvents Label25 As Label
 End Class

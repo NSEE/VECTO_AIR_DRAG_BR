@@ -241,7 +241,7 @@ Public Class cCriteria
                             "units": "km/h", 
                         },
                         "v_veh_avg_max_HS": {"type": "number", "required": true, 
-                            "description": "Maximum average vehicle speed (high speed).", 
+                            "description": "Maximum average vehicle speed (high speed). Dependent of vehicle class in Declaration mode (set automatically)", 
                             "units": "km/h", 
                         },
                         "v_veh_1s_delta_HS": {"type": "number", "required": true, 

@@ -1117,6 +1117,7 @@ Public Module main_calculation_call
         'Check the criteria parameter dependent of the vehicle class and calculation mode
         If SetCritVeh(Job.mode, vehicle.classCode) Then
             logme(7, False, format("Criteria parameter tq_sum_float_delta_LS set to new value ({0})", Crt.tq_sum_float_delta_LS))
+            logme(7, False, format("Criteria parameter v_veh_avg_max_HS set to new value ({0})", Crt.v_veh_avg_max_HS))
         End If
 
         Return Flag
@@ -1138,10 +1139,47 @@ Public Module main_calculation_call
     Private Function SetCritVeh(ByVal mode As Integer, ByVal vehicleclass As tVehClass) As Boolean
         If mode = 1 Then
             Select Case (vehicleclass)
-                Case 1, 2, 21, 22, 23
+                Case tVehClass.Class1, tVehClass.Class2, tVehClass.Class53, tVehClass.Class54
                     Crt.tq_sum_float_delta_LS = 0.5
-                Case 3, 4, 5, 9, 10, 24
+                Case tVehClass.Class3, tVehClass.Class4, tVehClass.Class5, tVehClass.Class9, tVehClass.Class10
                     Crt.tq_sum_float_delta_LS = 0.3
+                Case tVehClass.Class31b2,
+                     tVehClass.Class32a,
+                     tVehClass.Class32b,
+                     tVehClass.Class32c,
+                     tVehClass.Class32d,
+                     tVehClass.Class32e,
+                     tVehClass.Class32f,
+                     tVehClass.Class33b2,
+                     tVehClass.Class34a,
+                     tVehClass.Class34b,
+                     tVehClass.Class34c,
+                     tVehClass.Class34d,
+                     tVehClass.Class34e,
+                     tVehClass.Class34f,
+                     tVehClass.Class35b2,
+                     tVehClass.Class36a,
+                     tVehClass.Class36b,
+                     tVehClass.Class36c,
+                     tVehClass.Class36d,
+                     tVehClass.Class36e,
+                     tVehClass.Class36f,
+                     tVehClass.Class37b2,
+                     tVehClass.Class38a,
+                     tVehClass.Class38b,
+                     tVehClass.Class38c,
+                     tVehClass.Class38d,
+                     tVehClass.Class38e,
+                     tVehClass.Class38f,
+                     tVehClass.Class39b2,
+                     tVehClass.Class40a,
+                     tVehClass.Class40b,
+                     tVehClass.Class40c,
+                     tVehClass.Class40d,
+                     tVehClass.Class40e,
+                     tVehClass.Class40f
+                    Crt.tq_sum_float_delta_LS = 0.3
+                    Crt.v_veh_avg_max_HS = 103
             End Select
             Return True
         End If
