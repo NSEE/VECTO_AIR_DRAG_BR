@@ -251,7 +251,7 @@ Partial Class F_Main
         Me.LAccCorrAve = New System.Windows.Forms.Label()
         Me.TB_acc_corr_avg = New System.Windows.Forms.TextBox()
         Me.LB_SelMode = New System.Windows.Forms.Label()
-        Me.Label25 = New System.Windows.Forms.Label()
+        Me.LStar2 = New System.Windows.Forms.Label()
         Me.MenuStrip1.SuspendLayout()
         Me.GroupBoxJob.SuspendLayout()
         Me.GB_hz_out.SuspendLayout()
@@ -1495,9 +1495,9 @@ Partial Class F_Main
         Me.LInfoDM.ForeColor = System.Drawing.Color.Blue
         Me.LInfoDM.Location = New System.Drawing.Point(223, 279)
         Me.LInfoDM.Name = "LInfoDM"
-        Me.LInfoDM.Size = New System.Drawing.Size(328, 13)
+        Me.LInfoDM.Size = New System.Drawing.Size(350, 13)
         Me.LInfoDM.TabIndex = 84
-        Me.LInfoDM.Text = "* Depend on vehicle class and might differ in calculation"
+        Me.LInfoDM.Text = "* Varies depending on vehicle group, see info box for details"
         '
         'GroupBox15
         '
@@ -1532,7 +1532,7 @@ Partial Class F_Main
         '
         'GroupBox12
         '
-        Me.GroupBox12.Controls.Add(Me.Label25)
+        Me.GroupBox12.Controls.Add(Me.LStar2)
         Me.GroupBox12.Controls.Add(Me.Label21)
         Me.GroupBox12.Controls.Add(Me.Label11)
         Me.GroupBox12.Controls.Add(Me.Label20)
@@ -2584,15 +2584,15 @@ Partial Class F_Main
         Me.LB_SelMode.TabIndex = 36
         Me.LB_SelMode.Text = "Engineering mode"
         '
-        'Label25
+        'LStar2
         '
-        Me.Label25.AutoSize = True
-        Me.Label25.ForeColor = System.Drawing.Color.Blue
-        Me.Label25.Location = New System.Drawing.Point(108, 98)
-        Me.Label25.Name = "Label25"
-        Me.Label25.Size = New System.Drawing.Size(11, 13)
-        Me.Label25.TabIndex = 104
-        Me.Label25.Text = "*"
+        Me.LStar2.AutoSize = True
+        Me.LStar2.ForeColor = System.Drawing.Color.Blue
+        Me.LStar2.Location = New System.Drawing.Point(108, 98)
+        Me.LStar2.Name = "LStar2"
+        Me.LStar2.Size = New System.Drawing.Size(11, 13)
+        Me.LStar2.TabIndex = 104
+        Me.LStar2.Text = "*"
         '
         'F_Main
         '
@@ -2891,5 +2891,5 @@ Partial Class F_Main
     Friend WithEvents ButtonGenVECTO As Button
     Friend WithEvents LInfoDM As Label
     Friend WithEvents LStar As Label
-    Friend WithEvents Label25 As Label
+    Friend WithEvents LStar2 As Label
 End Class

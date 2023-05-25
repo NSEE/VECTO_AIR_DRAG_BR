@@ -1125,6 +1125,7 @@ Public Class F_Main
                 ButtonModeDec.ForeColor = Color.Blue
                 LInfoDM.Visible = True
                 LStar.Visible = True
+                LStar2.Visible = True
                 ' Set all values to default
                 Crt = New cCriteria
                 UI_PopulateFromCriteria()
@@ -1141,6 +1142,7 @@ Public Class F_Main
                 ButtonModeDec.ForeColor = Color.Black
                 LInfoDM.Visible = False
                 LStar.Visible = False
+                LStar2.Visible = False
                 ' Enable all criteria values
                 UI_SetCriteriaStatus()
         End Select
