@@ -126,7 +126,7 @@ Public Class cVECTOconfig
 
         '' Check schema
         ''
-        Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+        Dim schema = JSchema.Parse(JSchemaStr(isStrictBody))
         ValidateJson(Me.Body, schema, validateMsgs)
     End Sub
 

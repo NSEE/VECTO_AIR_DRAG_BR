@@ -8,7 +8,7 @@ Public Class F_VECTOInput
     Dim componentNamespace As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationComponent:v1.0"
     Dim tns As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v1.0"
 
-    ' Load GUI
+    ' Load GUI 
     Private Sub F_VECTOInput_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ' Declarations
         Dim configL As Boolean = True

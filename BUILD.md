@@ -5,7 +5,14 @@ VECTO-CSE: Development
 Before compiling you need to add/check references to:
 
   * vectolic.dll
-  * Newtonsoft.Json.dll 
+
+In order to use the latest `Vecto Hashing` and `Vecto Common` packages add _vecto nuget registry_:
+
+```sh
+dotnet nuget add source "https://code.europa.eu/api/v4/projects/89/packages/nuget/index.json" --name "gitlab-registry" --username <USERNAME> --password <PERSONAL_ACCESS_TOKEN>
+```
+
+or for more details follow the [Vecto Wiki](https://code.europa.eu/vecto/vectoci/-/wikis/VECTO-CI/setup#vecto-users-setup).
 
 ### EXECUTE
 The following directories/files must be provided in the application folder (e.g. ..\bin\Debug):
@@ -29,7 +36,6 @@ Checklist to build a new release:
   4. Copy into it:
       * executable (`.EXE` and optionally `.PDB` when a prerelease)
       * vectolic.dll (check correct version)
-      * Newtonsoft.Json.dll 6.0.0
       * Declaration/ (With all its files marked as READONLY!!)
       * DemoData/
       * Docs/CSE-User Manual.pdf (*remember* to generate from Word-file and delete irrelevant files)
@@ -44,9 +50,9 @@ Checklist to build a new release:
   8. ZIP the original folder.
   9. Upload into CITNet's SVN:
       https://webgate.ec.europa.eu/CITnet/svn/VECTO/trunk/Share/
-    and link from: 
+    and link from:
       https://webgate.ec.europa.eu/CITnet/confluence/display/VECTO_CSE/Releases
   10. Make licenses and update private pages
   11. Tag repos in git.
-  12. Send announcment email through JIRA (ie see VECTO-28).
-	  * Linking any fixed ISSUES in the announcment and Wiki's release-page.
+  12. Send announcement email through JIRA (ie see VECTO-28).
+	  * Linking any fixed ISSUES in the announcement and Wiki's release-page.

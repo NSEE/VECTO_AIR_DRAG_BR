@@ -392,15 +392,15 @@ The generic parameters for classes are stored in the GenShape.shp",
 
         ' Check schema
         If (Me.FileVersion = "1.0.0") Then
-            Dim schema = JsonSchema.Parse(JSchemaStrV100(isStrictBody))
+            Dim schema = JSchema.Parse(JSchemaStrV100(isStrictBody))
             ValidateJson(Body, schema, validateMsgs)
             IsOldVeh = True
         ElseIf (Me.FileVersion = "1.0.1") Then
-            Dim schema = JsonSchema.Parse(JSchemaStrV101(isStrictBody))
+            Dim schema = JSchema.Parse(JSchemaStrV101(isStrictBody))
             ValidateJson(Body, schema, validateMsgs)
             IsOldVeh = False
         Else
-            Dim schema = JsonSchema.Parse(JSchemaStrV102(isStrictBody))
+            Dim schema = JSchema.Parse(JSchemaStrV102(isStrictBody))
             ValidateJson(Body, schema, validateMsgs)
             IsOldVeh = False
         End If

@@ -319,7 +319,7 @@ Public Class cCriteria
 
         '' Check schema
         ''
-        Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+        Dim schema = JSchema.Parse(JSchemaStr(isStrictBody))
         ValidateJson(Body, schema, validateMsgs)
 
         If validateMsgs.Any() Then Return
