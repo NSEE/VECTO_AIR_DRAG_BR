@@ -37,6 +37,8 @@ Public Class cVECTOconfig
         '        "CdxA":            0,
         '        "TransfR":         0,
         '        "WorstCase":       0,
+        '        "CdxACFD":         null,
+        '        "LicenseNumberMethodCFD":       "",
         '    }</json>.Value)
     End Function
 
@@ -91,6 +93,18 @@ Public Class cVECTOconfig
                     "maximum": 0.2,
                     "default": 0,
                     "description": "The Delta CdxA - worst case parent",
+                },  
+                "LicenseNumberMethodCFD": {
+                    "title": "License Number Method CFD",
+                    "type": ["string", "null"],
+                    "default": null,
+                    "description": "The License Number Method CFD.",
+                },
+                "CdxACFD": {
+                    "title": "Delta CdxA - CFD",
+                    "type": "number",
+                    "default": null,
+                    "description": "The Delta CdxA - CFD",
                 },
             }
         }</json>.Value
@@ -191,6 +205,24 @@ Public Class cVECTOconfig
         End Get
         Set(ByVal value As Double)
             Me.Body("WorstCase") = value
+        End Set
+    End Property
+
+    Public Property LicenseNumberMethodCFD As String
+        Get
+            Return PropOrDefault(".LicenseNumberMethodCFD")
+        End Get
+        Set(ByVal value As String)
+            Me.Body("LicenseNumberMethodCFD") = value
+        End Set
+    End Property
+
+    Public Property CdxACFD As Double?
+        Get
+            Return PropOrDefault(".CdxACFD")
+        End Get
+        Set(ByVal value As Double?)
+            Me.Body("CdxACFD") = value
         End Set
     End Property
 

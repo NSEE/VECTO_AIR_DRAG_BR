@@ -1,11 +1,11 @@
 ﻿Imports System.IO
 Imports System.Xml
 Imports TUGraz.VectoHashing
-Imports TUGraz.VectoCommon
 
 Public Class F_VECTOInput
     ' Declaration
     Dim componentNamespace As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationComponent:v1.0"
+    Dim componentNamespaceV22 As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2"
     Dim tns As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v1.0"
 
     ' Load GUI 
@@ -34,6 +34,9 @@ Public Class F_VECTOInput
         TBManufacturer.Text = VECTOconf.Manufacturer
         TBTransR.Text = 0
         TBWorstCase.Text = 0
+
+        CBCFD_Enabled.Checked = False
+        EnableCFDComponents(CBCFD_Enabled.Checked)
     End Sub
 
     ' Get values from GUI and put in config values
@@ -45,10 +48,20 @@ Public Class F_VECTOInput
         value.AppVers = AppName & " " & AppVers
         value.TransfR = Convert.ToDouble(Me.TBTransR.Text)
         value.WorstCase = Convert.ToDouble(Me.TBWorstCase.Text)
+        value.CdxACFD = If(String.IsNullOrEmpty(Me.TBCdACFD.Text), Nothing, Convert.ToDouble(Me.TBCdACFD.Text))
+        value.LicenseNumberMethodCFD = Me.TBLicenseCFDMethod.Text
+    End Sub
+
+    Private Sub EnableCFDComponents(enabled As Boolean)
+        Me.TBCdACFD.Enabled = enabled
+        Me.LBCdACFD.Enabled = enabled
+        Me.LBDeltaCFD_Unit.Enabled = enabled
+        Me.TBLicenseCFDMethod.Enabled = enabled
+        Me.LBLicenseCFDMethod.Enabled = enabled
     End Sub
 
 #Region "Buttons"
-    ' Cacnel
+    ' Cancel
     Private Sub ButtonCancel_Click(sender As Object, e As EventArgs) Handles ButtonCancel.Click
         Me.Close()
     End Sub
@@ -79,6 +92,7 @@ Public Class F_VECTOInput
         If check Then
             ' Write the xml file and Hashing
             Call AirDragDocument()
+            Call AirDragDocumentV26()
 
             ' Message
             logme(7, False, "Generation of the VECTO input file successful.")
@@ -135,6 +149,11 @@ Public Class F_VECTOInput
             TBWorstCase.Focus()
         End If
     End Sub
+
+    Private Sub CBCFD_Enabled_CheckedChanged(sender As Object, e As EventArgs) Handles CBCFD_Enabled.CheckedChanged
+        EnableCFDComponents(CBCFD_Enabled.Checked)
+    End Sub
+
 #End Region
 
 #Region "Hashing & xml File"
@@ -149,6 +168,21 @@ Public Class F_VECTOInput
         Dim h = VectoHash.Load(stream)
         Dim Report As XDocument = h.AddHash()
         Report.Save(OutFolder & fName(JobFile, False) & ".xml")
+
+        Return True
+    End Function
+
+    Private Function AirDragDocumentV26() As Boolean
+        Dim stream As MemoryStream = New MemoryStream()
+        Dim writer As StreamWriter = New StreamWriter(stream)
+
+        writer.Write(GenerateComponentDocumentV26(CreateAirdragV26(componentNamespaceV22)))
+        writer.Flush()
+        stream.Seek(0, SeekOrigin.Begin)
+
+        Dim h = VectoHash.Load(stream)
+        Dim Report As XDocument = h.AddHash()
+        Report.Save(OutFolder & fName(JobFile, False) & "_v26.xml")
 
         Return True
     End Function
@@ -192,5 +226,68 @@ Public Class F_VECTOInput
                     New XElement(tns + "TransferredCdxA", Math.Round(VECTOconf.CdxA + VECTOconf.TransfR, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     New XElement(tns + "DeclaredCdxA", Math.Round((VECTOconf.CdxA + VECTOconf.TransfR + VECTOconf.WorstCase), 2, MidpointRounding.AwayFromZero).ToString("0.00"))))
     End Function
+
+    Protected Function GenerateComponentDocumentV26(content As XElement) As XDocument
+        ' Declaration
+        Dim xsi = XNamespace.[Get]("http://www.w3.org/2001/XMLSchema-instance")
+        Dim SchemaVersion As String = "2.0"
+        Dim SchemaLocationBaseUrl As String = "https://webgate.ec.europa.eu/CITnet/svn/VECTO/trunk/Share/XML/XSD/"
+        Dim ns = "urn:tugraz:ivt:VectoAPI:DeclarationDefinitions"
+        Dim xmlnsComponent = "urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2"
+        Dim xmlns As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2"
+
+        Dim component = New XDocument()
+        component.Add(New XElement(componentNamespaceV22 + "VectoInputDeclaration",
+                      New XAttribute("schemaVersion", SchemaVersion),
+                      New XAttribute(XNamespace.Xmlns + "xsi", xsi.NamespaceName),
+                      New XAttribute("xmlns", xmlns),
+                      New XAttribute(XNamespace.Xmlns + "v2.0", $"{ns}:v2.0"),
+                      New XAttribute(XNamespace.Xmlns + "v2.3", $"{ns}:v2.3"),
+                      New XAttribute(XNamespace.Xmlns + "v2.6", $"{ns}:v2.6"),
+                      New XAttribute(XNamespace.Xmlns + "tns", componentNamespaceV22),
+                      New XAttribute(xsi + "schemaLocation", String.Format("{0} {1}VectoComponent.xsd", componentNamespaceV22, SchemaLocationBaseUrl)),
+            content))
+
+        Return component
+    End Function
+
+    Protected Function CreateAirdragV26(ns As XNamespace)
+        Dim AppVersx As String
+        Dim xsi = XNamespace.[Get]("http://www.w3.org/2001/XMLSchema-instance")
+        If RELEASE_CANDIDATE Then
+            AppVersx = AppVers + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
+        ElseIf BETA_VERSION Then
+            AppVersx = AppVers + " - BETA VERSION, NOT FOR CERTIFICATION!"
+        Else
+            AppVersx = AppVers
+        End If
+
+        Dim v26 = "v2.6"
+        Dim v20Namespace As XNamespace = "urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v2.0"
+        Dim v26Namespace As XNamespace = $"urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:{v26}"
+
+        Dim cfdXElements
+        If (VECTOconf.CdxACFD IsNot Nothing And Not String.IsNullOrEmpty(VECTOconf.LicenseNumberMethodCFD)) Then
+            cfdXElements = New XElement() {
+                    New XElement(v26Namespace + "DeltaCdxA_CFD", Math.Round((VECTOconf.CdxACFD.Value), 2, MidpointRounding.AwayFromZero).ToString("0.00")),
+                    New XElement(v26Namespace + "LicenseNumberCFDMethod", VECTOconf.LicenseNumberMethodCFD)}
+        Else
+            cfdXElements = New XElement() {}
+        End If
+
+        Return New XElement(ns + "AirDrag",
+                    New XElement(v20Namespace + "Data",
+                    New XAttribute(xsi + "type", $"{v26}:AirDragDataDeclarationType"),
+                    New XElement(v26Namespace + "Manufacturer", VECTOconf.Manufacturer),
+                    New XElement(v26Namespace + "Model", VECTOconf.Model),
+                    New XElement(v26Namespace + "CertificationNumber", VECTOconf.CertNum),
+                    New XElement(v26Namespace + "Date", XmlConvert.ToString(DateTime.Now, XmlDateTimeSerializationMode.Utc)),
+                    New XElement(v26Namespace + "AppVersion", "VECTOAirDrag_" + AppVersx),
+                    New XElement(v26Namespace + "CdxA_0", Math.Round(VECTOconf.CdxA, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
+                    cfdXElements,
+                    New XElement(v26Namespace + "DeltaCdxA_declared", Math.Round((VECTOconf.WorstCase), 2, MidpointRounding.AwayFromZero).ToString("0.00")),
+                    New XElement(v26Namespace + "DeltaTransferredCdxA", Math.Round(VECTOconf.TransfR, 2, MidpointRounding.AwayFromZero).ToString("0.00"))))
+    End Function
+
 #End Region
 End Class
