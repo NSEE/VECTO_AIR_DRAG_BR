@@ -104,6 +104,7 @@ Public Class cVECTOconfig
                     "title": "Delta CdxA - CFD",
                     "type": "number",
                     "default": null,
+                    "minimum": 0,
                     "description": "The Delta CdxA - CFD",
                 },
             }

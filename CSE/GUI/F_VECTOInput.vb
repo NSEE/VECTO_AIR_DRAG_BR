@@ -145,8 +145,24 @@ Public Class F_VECTOInput
 
         If input < 0 Or input > 0.2 Then
             TBWorstCase.Clear()
-            MessageBox.Show("only values between 0 and 0.2 are allowed. Please correct your input.")
+            MessageBox.Show(
+                "Only values between 0 and 0.2 are allowed. Please correct the input.",
+                "Incorrect input value",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning)
             TBWorstCase.Focus()
+        End If
+    End Sub
+
+    Private Sub TBCdACFD_Leave(sender As Object, e As EventArgs) Handles TBCdACFD.Leave
+        Dim inputValue As Double = TBCdACFD.Text
+        If inputValue < 0 Then
+            TBCdACFD.Clear()
+            MessageBox.Show(
+                "Only values greater than 0 are allowed. Please correct the input.",
+                "Incorrect input value",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning)
         End If
     End Sub
 

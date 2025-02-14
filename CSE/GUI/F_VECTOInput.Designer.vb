@@ -40,12 +40,12 @@ Partial Class F_VECTOInput
         Me.ButtonCancel = New System.Windows.Forms.Button()
         Me.ButtonOK = New System.Windows.Forms.Button()
         Me.GBCFD = New System.Windows.Forms.GroupBox()
+        Me.CBCFD_Enabled = New System.Windows.Forms.CheckBox()
         Me.LBDeltaCFD_Unit = New System.Windows.Forms.Label()
         Me.LBLicenseCFDMethod = New System.Windows.Forms.Label()
         Me.LBCdACFD = New System.Windows.Forms.Label()
         Me.TBCdACFD = New System.Windows.Forms.TextBox()
         Me.TBLicenseCFDMethod = New System.Windows.Forms.TextBox()
-        Me.CBCFD_Enabled = New System.Windows.Forms.CheckBox()
         Me.GBCFD.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -223,6 +223,16 @@ Partial Class F_VECTOInput
         Me.GBCFD.TabStop = False
         Me.GBCFD.Text = "CFD"
         '
+        'CBCFD_Enabled
+        '
+        Me.CBCFD_Enabled.AutoSize = True
+        Me.CBCFD_Enabled.Location = New System.Drawing.Point(22, 29)
+        Me.CBCFD_Enabled.Name = "CBCFD_Enabled"
+        Me.CBCFD_Enabled.Size = New System.Drawing.Size(94, 24)
+        Me.CBCFD_Enabled.TabIndex = 22
+        Me.CBCFD_Enabled.Text = "Enabled"
+        Me.CBCFD_Enabled.UseVisualStyleBackColor = True
+        '
         'LBDeltaCFD_Unit
         '
         Me.LBDeltaCFD_Unit.AutoSize = True
@@ -268,16 +278,6 @@ Partial Class F_VECTOInput
         Me.TBLicenseCFDMethod.Name = "TBLicenseCFDMethod"
         Me.TBLicenseCFDMethod.Size = New System.Drawing.Size(382, 26)
         Me.TBLicenseCFDMethod.TabIndex = 3
-        '
-        'CBCFD_Enabled
-        '
-        Me.CBCFD_Enabled.AutoSize = True
-        Me.CBCFD_Enabled.Location = New System.Drawing.Point(22, 29)
-        Me.CBCFD_Enabled.Name = "CBCFD_Enabled"
-        Me.CBCFD_Enabled.Size = New System.Drawing.Size(94, 24)
-        Me.CBCFD_Enabled.TabIndex = 22
-        Me.CBCFD_Enabled.Text = "Enabled"
-        Me.CBCFD_Enabled.UseVisualStyleBackColor = True
         '
         'F_VECTOInput
         '
