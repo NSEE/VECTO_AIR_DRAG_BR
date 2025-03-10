@@ -420,9 +420,9 @@ The generic parameters for classes are stored in the GenShape.shp",
         If IsNothing(Me.Body("vVehMax")) Then
             Select Case Me.classCode
                 Case tVehClass.Class1, tVehClass.Class2, tVehClass.Class3, tVehClass.Class4, tVehClass.Class5, tVehClass.Class9, tVehClass.Class10, tVehClass.Class53, tVehClass.Class54
-                    Me.Body("vVehMax") = 95
+                    Me.Body("vVehMax") = 92
                 Case Else
-                    Me.Body("vVehMax") = 103
+                    Me.Body("vVehMax") = 102
             End Select
         End If
 

@@ -30,6 +30,7 @@ Module AirDrag_Globals
         t_amb_veh
         trigger
         user_valid
+        s_brake
         Undefined
     End Enum
 
@@ -235,6 +236,8 @@ Module AirDrag_Globals
                 Return tComp.trigger
             Case sKey.Meas.valid
                 Return tComp.user_valid
+            Case sKey.Meas.s_brake
+                Return tComp.s_brake
             Case Else
                 Return tComp.Undefined
         End Select
@@ -314,6 +317,8 @@ Module AirDrag_Globals
                 Return "trigger"
             Case tComp.user_valid
                 Return "valid"
+            Case tComp.s_brake
+                Return "s_brake"
             Case tComp.Undefined
                 Return "Undefined"
             Case Else
@@ -362,6 +367,8 @@ Module AirDrag_Globals
             Case tComp.trigger
                 Return "[-]"
             Case tComp.user_valid
+                Return "[-]"
+            Case tComp.s_brake
                 Return "[-]"
             Case tComp.Undefined
                 Return "[-]"

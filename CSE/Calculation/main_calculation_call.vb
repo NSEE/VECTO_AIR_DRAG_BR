@@ -676,7 +676,7 @@ Public Module main_calculation_call
             End If
         Next i
 
-        ' Ceck if enough sections are detected
+        ' Check if enough sections are detected
         If SecCount.AnzSec.Count - 1 < 1 Then
             Throw New Exception(format("Insufficient numbers of valid measurement sections({0}) in the low speed test available!", SecCount.AnzSec.Count))
         End If
@@ -795,7 +795,7 @@ Public Module main_calculation_call
             End If
         Next i
 
-        ' Ceck if enough sections are detected
+        ' Check if enough sections are detected
         If SecCount.AnzSec.Count - 1 < 1 Then
             Throw New Exception(format("Insufficient numbers of valid measurement sections({0}) in the high speed test available!", SecCount.AnzSec.Count))
         End If
@@ -819,7 +819,7 @@ Public Module main_calculation_call
             End If
         Next i
 
-        ' Ceck if enough sections are detected
+        ' Check if enough sections are detected
         If anzHS1 < Crt.segruns_min_head_HS Or anzHS2 < Crt.segruns_min_head_HS Then
             Throw New Exception(format("Number of valid high speed datasets too low! HeadDir1: {0}; HeadDir2: {1}.", anzHS1, anzHS2))
         End If
@@ -834,7 +834,7 @@ Public Module main_calculation_call
         Dim igear As Double
         Dim allFalse As Boolean
 
-        ' Initialisation
+        ' Initialization
         Change = False
         allFalse = True
 
@@ -849,7 +849,7 @@ Public Module main_calculation_call
                 ' Reset the ErgValues for the criterias
                 ResetErgVal()
                 For i = 0 To ErgValues(tCompErg.SecID).Count - 1
-                    ' Identify whitch criteria is not valid
+                    ' Identify which criteria is not valid
                     If ErgValues(tCompErg.user_valid)(i) = 1 Then ErgValues(tCompErg.val_User)(i) = 1
                     If ErgValues(tCompErg.v_veh)(i) < Crt.v_veh_avg_max_LS And
                        ErgValues(tCompErg.v_veh)(i) > Crt.v_veh_avg_min_LS Then ErgValues(tCompErg.val_vVeh_avg)(i) = 1
@@ -1179,7 +1179,8 @@ Public Module main_calculation_call
                      tVehClass.Class40e,
                      tVehClass.Class40f
                     Crt.tq_sum_float_delta_LS = 0.3
-                    Crt.v_veh_avg_max_HS = 103
+                    Crt.v_veh_avg_max_HS = 102
+                    Crt.v_veh_avg_min_HS = 97
             End Select
             Return True
         End If

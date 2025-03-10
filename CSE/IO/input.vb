@@ -478,6 +478,7 @@ Public Module input
             MeasCheck.Add(tComp.t_amb_veh, False)
             MeasCheck.Add(tComp.trigger, False)
             MeasCheck.Add(tComp.user_valid, False)
+            MeasCheck.Add(tComp.s_brake, False)
 
             '*** Second row: Name/Identification of the Components
             Line = FileInMeasure.ReadLine
@@ -623,6 +624,10 @@ Public Module input
                             If Not KoordSys(0) And Not KoordSys(1) Then
                                 Throw New Exception("Only same coordinate system allowed for calculation. Please give the coordinates in one system [DD.DD] or [MM.MM].")
                             End If
+                        Case tComp.s_brake
+                            If (MeasCheck(tComp.s_brake) = False Or Not MeasCheck(tComp.s_brake)) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.s_brake))
+                            End If
                         Case Else
                             Throw New Exception("Missing signal for " & fCompName(sKVM.Key))
                     End Select
@@ -646,6 +651,12 @@ Public Module input
                                 End If
                             End If
                             CalcData(tCompCali.t).Add(CDbl(Line(sKV.Value) + nDay * DayTimeSec))
+                        ElseIf sKV.Key = tComp.s_brake Then
+                            Dim wasServiceBrakeUsed = CBool(Line(sKV.Value))
+                            If wasServiceBrakeUsed Then
+                                logme(9, False, "Service brake was activated during test. Usage of service brake is not permitted.")
+                                Throw New Exception("Service brake was activated during test. Usage of service brake is not permitted.")
+                            End If
                         ElseIf sKV.Key = tComp.lati Or sKV.Key = tComp.lati_D Then
                             If Line(sKV.Value).Substring(Line(sKV.Value).IndexOf(Prefs.decSep) + 1).Length < AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID) Then CounterLat += 1
                             If UTMcalc Then
@@ -734,16 +745,16 @@ Public Module input
             ' Check coordinate digits
             If CounterLat > 0 Then
                 If Job.mode = 1 Then
-                    Throw New Exception(format("The latitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
+                    Throw New Exception(format("The latitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
                 Else
-                    logme(8, False, format("The latitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
+                    logme(8, False, format("The latitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
                 End If
             End If
             If CounterLong > 0 Then
                 If Job.mode = 1 Then
-                    Throw New Exception(format("The longitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
+                    Throw New Exception(format("The longitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
                 Else
-                    logme(8, False, format("The longitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
+                    logme(8, False, format("The longitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
                 End If
             End If
 
@@ -768,7 +779,7 @@ Public Module input
                 End If
             Loop
 
-            ' Change the decimal seperator back
+            ' Change the decimal separator back
             If DemoDataF Then
                 System.Threading.Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator = Prefs.decSep
                 DemoDataF = False
