@@ -10,7 +10,9 @@
 ' See the LICENSE.txt for the specific language governing permissions and limitations.
 
 ' Read the input data
+
 Public Module input
+
     ' Read the measurement section config file
     Sub ReadInputMSC(ByRef MSCX As cMSC, ByVal MSCfile As String, Optional ByVal calibration As Boolean = True)
         ' Declarations
@@ -422,12 +424,13 @@ Public Module input
             Dim Comp As tComp
             Dim MeasCheck As New Dictionary(Of tComp, Boolean)
             Dim sKVM As New KeyValuePair(Of tComp, Boolean)
-            Dim Spalten As New Dictionary(Of tComp, Integer)
+            Dim Spalten As New Dictionary(Of tComp, Integer)    ' Spalten -> Columns
             Dim sKV As New KeyValuePair(Of tComp, Integer)
             Dim SpaltenUndef As New Dictionary(Of String, Integer)
             Dim sKVUndef As New KeyValuePair(Of String, Integer)
             Dim EnumStr As tCompCali
             Dim UTMCoord As New cUTMCoord
+            Dim LowSpeedTestMaxDuration As Double = 25 * 60     ' 25 minutes in seconds
 
             ' Initialise
             tDim = -1
@@ -642,6 +645,7 @@ Public Module input
                     tDim += 1
                     Line = FileInMeasure.ReadLine
 
+
                     For Each sKV In Spalten
                         InputData(sKV.Key).Add(CDbl(Line(sKV.Value)))
                         If sKV.Key = tComp.t Then
@@ -738,6 +742,15 @@ Public Module input
                         InputUndefData(sKVUndef.Key).Add(CDbl(Line(sKVUndef.Value)))
                     Next
                 Loop
+
+                If Datafile Is Job.low1_fpath Or Datafile Is Job.low2_fpath Then
+                    Dim initTimestamp = CalcData(tComp.t).First()
+                    Dim lastTimestamp = CalcData(tComp.t).Last()
+                    If (lastTimestamp - initTimestamp) > LowSpeedTestMaxDuration Then
+                        logme(9, False, "The maximum time for the low speed test shall not exceed 25 minutes.")
+                        Throw New Exception("Low speed test shall not exceed 25 minutes.")
+                    End If
+                End If
             Catch ex As Exception
                 Throw New Exception(format("Exception while reading file({0}), line({1}) due to: {2}!: ", Datafile, tDim + 1, ex.Message), ex)
             End Try

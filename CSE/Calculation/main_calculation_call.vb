@@ -77,7 +77,7 @@ Public Module main_calculation_call
             ' Read the input files
             logme(7, False, "Reading Input Files...")
             Dim vehicle As New cVehicle(Job.vehicle_fpath)
-            If Not fCheckVeh(3, vehicle) And Job.mode = 1 Then Throw New Exception("Accuraty of vehicle parameters not ensured!")
+            If Not fCheckVeh(3, vehicle) And Job.mode = 1 Then Throw New Exception("Accuracy of vehicle parameters not ensured!")
             ReadInputMSC(MSC, Job.coast_track_fpath, isCalibrate)
             If Crt.gradient_correction Then ReadAltitudeFiles(MSC, Altdata)
             ReadWeather(Job.ambient_fpath)
