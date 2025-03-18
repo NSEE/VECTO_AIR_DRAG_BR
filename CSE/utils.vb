@@ -208,7 +208,7 @@ Module utils
     End Function
 #End Region
 
-    ' Functions for the information depiction on the GUI with the backgroundworker (Info, Warning, Error)
+    ' Functions for the information depiction on the GUI with the background worker (Info, Warning, Error)
 #Region "Logging"
     ''' <summary>Output from Informations\Warnings\Errors on the GUI, even from within the Backgoundworker</summary>
     Sub logme(ByVal logLevel As Integer, ByVal asMsgBox As Boolean, _
@@ -442,9 +442,9 @@ Module utils
         End Using
     End Function
 
-    Function ReadAndValidateJsonFile(ByVal inFname As String, ByVal jschema As JsonSchema, ByVal validationMsgs As IList(Of String)) As JObject
+    Function ReadAndValidateJsonFile(ByVal inFname As String, ByVal jschema As JSchema, ByVal validationMsgs As IList(Of String)) As JObject
         Using reader As IO.TextReader = IO.File.OpenText(inFname)
-            Dim validator As New JsonValidatingReader(New JsonTextReader(reader))
+            Dim validator As New JSchemaValidatingReader(New JsonTextReader(reader))
 
             validator.Schema = jschema
             AddHandler validator.ValidationEventHandler, Sub(o, a) validationMsgs.Add(format("{0}-->{1}", a.Path, a.Message))
@@ -455,9 +455,9 @@ Module utils
         End Using
     End Function
 
-    Function ReadAndValidateJsonText(ByVal jsonText As String, ByVal jschema As JsonSchema, ByVal validationMsgs As IList(Of String)) As JObject
+    Function ReadAndValidateJsonText(ByVal jsonText As String, ByVal jschema As JSchema, ByVal validationMsgs As IList(Of String)) As JObject
         Using reader As IO.TextReader = New IO.StringReader(jsonText)
-            Dim validator As New JsonValidatingReader(New JsonTextReader(reader))
+            Dim validator As New JSchemaValidatingReader(New JsonTextReader(reader))
 
             validator.Schema = jschema
             AddHandler validator.ValidationEventHandler, Sub(o, a) validationMsgs.Add(format("{0}-->{1}", a.Path, a.Message))
@@ -468,7 +468,7 @@ Module utils
         End Using
     End Function
 
-    Sub ValidateJson(ByVal json As JObject, ByVal jschema As JsonSchema, ByVal validationMsgs As IList(Of String))
+    Sub ValidateJson(ByVal json As JObject, ByVal jschema As JSchema, ByVal validationMsgs As IList(Of String))
         json.Validate(jschema, Sub(o, a) validationMsgs.Add(format("{0}-->{1}", a.Path, a.Message)))
     End Sub
 

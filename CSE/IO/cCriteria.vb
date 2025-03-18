@@ -22,7 +22,7 @@ Public Class cCriteria
            }</json>.Value)
     End Function
 
-    '' Default values are Decleration
+    '' Default values are Declaration
     Private Shared Function BuildBody() As JObject
         Dim b, g As Object
         b = New JObject()
@@ -54,8 +54,8 @@ Public Class cCriteria
         g.delta_Hz_max = 1
         g.delta_parallel_max = 20
 
-        g.v_wind_avg_max_CAL = 5
-        g.v_wind_1s_max_CAL = 8
+        g.v_wind_avg_max_CAL = 4
+        g.v_wind_1s_max_CAL = 7
         g.beta_avg_max_CAL = 5
         g.v_veh_1s_delta_CAL = 1
         g.v_veh_ave_delta_CAL = 2
@@ -68,18 +68,18 @@ Public Class cCriteria
         g.tq_sum_float_delta_LS = 0.3
         g.delta_n_ec_LS = 0.02
 
-        g.v_wind_avg_max_HS = 5
-        g.v_wind_1s_max_HS = 8
+        g.v_wind_avg_max_HS = 4
+        g.v_wind_1s_max_HS = 7
         g.beta_avg_max_HS = 3
-        g.v_veh_avg_min_HS = 85
-        g.v_veh_avg_max_HS = 95
+        g.v_veh_avg_min_HS = 87
+        g.v_veh_avg_max_HS = 92
         g.tq_sum_1s_delta_HS = 0.2
         g.delta_n_ec_HS = 0.02
         g.v_veh_1s_delta_HS = 0.3
         g.delta_v_avg_min_HS = 3
 
         g.delta_rr_max = 0.4
-        g.t_amb_min = 0
+        g.t_amb_min = 5
         g.t_amb_max = 25
         g.t_ground_max = 40
 
@@ -241,7 +241,7 @@ Public Class cCriteria
                             "units": "km/h", 
                         },
                         "v_veh_avg_max_HS": {"type": "number", "required": true, 
-                            "description": "Maximum average vehicle speed (high speed). 103 km/h for buses", 
+                            "description": "Maximum average vehicle speed (high speed). 102 km/h for buses", 
                             "units": "km/h", 
                         },
                         "v_veh_1s_delta_HS": {"type": "number", "required": true, 
@@ -319,7 +319,7 @@ Public Class cCriteria
 
         '' Check schema
         ''
-        Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+        Dim schema = JSchema.Parse(JSchemaStr(isStrictBody))
         ValidateJson(Body, schema, validateMsgs)
 
         If validateMsgs.Any() Then Return

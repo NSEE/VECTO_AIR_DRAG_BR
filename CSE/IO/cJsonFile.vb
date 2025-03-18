@@ -263,7 +263,7 @@ When False, it overrides Application's choice and is not replaced ever.",
         If prefs Is Nothing Then prefs = AirDrag.Prefs
         Dim validateMsgs As IList(Of String) = New List(Of String)
 
-        Dim fileSchema = JsonSchema.Parse(JSchemaStr_Header(strictHeader))
+        Dim fileSchema = JSchema.Parse(JSchemaStr_Header(strictHeader))
 
         '' Validate Header
         ''

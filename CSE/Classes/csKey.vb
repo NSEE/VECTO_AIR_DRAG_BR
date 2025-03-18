@@ -42,4 +42,5 @@ Public Class csKeyMeas
     Public t_amb_veh As String = "<T_AMB_VEH>"
     Public trigger As String = "<TRIGGER>"
     Public valid As String = "<VALID>"
+    Public s_brake As String = "<S_BRAKE>"
 End Class

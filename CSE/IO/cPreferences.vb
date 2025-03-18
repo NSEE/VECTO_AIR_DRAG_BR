@@ -155,7 +155,7 @@ in the `/Header/CreatedBy` property of JSON-files, for protecting its privacy.",
 
         '' Check schema
         ''
-        Dim schema = JsonSchema.Parse(JSchemaStr(isStrictBody))
+        Dim schema = JSchema.Parse(JSchemaStr(isStrictBody))
         ValidateJson(Me.Body, schema, validateMsgs)
     End Sub
 

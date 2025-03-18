@@ -10,7 +10,9 @@
 ' See the LICENSE.txt for the specific language governing permissions and limitations.
 
 ' Read the input data
+
 Public Module input
+
     ' Read the measurement section config file
     Sub ReadInputMSC(ByRef MSCX As cMSC, ByVal MSCfile As String, Optional ByVal calibration As Boolean = True)
         ' Declarations
@@ -422,12 +424,13 @@ Public Module input
             Dim Comp As tComp
             Dim MeasCheck As New Dictionary(Of tComp, Boolean)
             Dim sKVM As New KeyValuePair(Of tComp, Boolean)
-            Dim Spalten As New Dictionary(Of tComp, Integer)
+            Dim Spalten As New Dictionary(Of tComp, Integer)    ' Spalten -> Columns
             Dim sKV As New KeyValuePair(Of tComp, Integer)
             Dim SpaltenUndef As New Dictionary(Of String, Integer)
             Dim sKVUndef As New KeyValuePair(Of String, Integer)
             Dim EnumStr As tCompCali
             Dim UTMCoord As New cUTMCoord
+            Dim LowSpeedTestMaxDuration As Double = 25 * 60     ' 25 minutes in seconds
 
             ' Initialise
             tDim = -1
@@ -478,6 +481,7 @@ Public Module input
             MeasCheck.Add(tComp.t_amb_veh, False)
             MeasCheck.Add(tComp.trigger, False)
             MeasCheck.Add(tComp.user_valid, False)
+            MeasCheck.Add(tComp.s_brake, False)
 
             '*** Second row: Name/Identification of the Components
             Line = FileInMeasure.ReadLine
@@ -623,6 +627,10 @@ Public Module input
                             If Not KoordSys(0) And Not KoordSys(1) Then
                                 Throw New Exception("Only same coordinate system allowed for calculation. Please give the coordinates in one system [DD.DD] or [MM.MM].")
                             End If
+                        Case tComp.s_brake
+                            If (MeasCheck(tComp.s_brake) = False Or Not MeasCheck(tComp.s_brake)) Then
+                                Throw New Exception("Missing signal for " & fCompName(tComp.s_brake))
+                            End If
                         Case Else
                             Throw New Exception("Missing signal for " & fCompName(sKVM.Key))
                     End Select
@@ -637,6 +645,7 @@ Public Module input
                     tDim += 1
                     Line = FileInMeasure.ReadLine
 
+
                     For Each sKV In Spalten
                         InputData(sKV.Key).Add(CDbl(Line(sKV.Value)))
                         If sKV.Key = tComp.t Then
@@ -646,6 +655,12 @@ Public Module input
                                 End If
                             End If
                             CalcData(tCompCali.t).Add(CDbl(Line(sKV.Value) + nDay * DayTimeSec))
+                        ElseIf sKV.Key = tComp.s_brake Then
+                            Dim wasServiceBrakeUsed = CBool(Line(sKV.Value))
+                            If wasServiceBrakeUsed Then
+                                logme(9, False, "Service brake was activated during test. Usage of service brake is not permitted.")
+                                Throw New Exception("Service brake was activated during test. Usage of service brake is not permitted.")
+                            End If
                         ElseIf sKV.Key = tComp.lati Or sKV.Key = tComp.lati_D Then
                             If Line(sKV.Value).Substring(Line(sKV.Value).IndexOf(Prefs.decSep) + 1).Length < AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID) Then CounterLat += 1
                             If UTMcalc Then
@@ -727,6 +742,15 @@ Public Module input
                         InputUndefData(sKVUndef.Key).Add(CDbl(Line(sKVUndef.Value)))
                     Next
                 Loop
+
+                If Datafile Is Job.low1_fpath Or Datafile Is Job.low2_fpath Then
+                    Dim initTimestamp = CalcData(tComp.t).First()
+                    Dim lastTimestamp = CalcData(tComp.t).Last()
+                    If (lastTimestamp - initTimestamp) > LowSpeedTestMaxDuration Then
+                        logme(9, False, "The maximum time for the low speed test shall not exceed 25 minutes.")
+                        Throw New Exception("Low speed test shall not exceed 25 minutes.")
+                    End If
+                End If
             Catch ex As Exception
                 Throw New Exception(format("Exception while reading file({0}), line({1}) due to: {2}!: ", Datafile, tDim + 1, ex.Message), ex)
             End Try
@@ -734,16 +758,16 @@ Public Module input
             ' Check coordinate digits
             If CounterLat > 0 Then
                 If Job.mode = 1 Then
-                    Throw New Exception(format("The latitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
+                    Throw New Exception(format("The latitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
                 Else
-                    logme(8, False, format("The latitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
+                    logme(8, False, format("The latitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLat))
                 End If
             End If
             If CounterLong > 0 Then
                 If Job.mode = 1 Then
-                    Throw New Exception(format("The longitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
+                    Throw New Exception(format("The longitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
                 Else
-                    logme(8, False, format("The longitude coordinates from file ({0}) have not enough digits after the decimal seperator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
+                    logme(8, False, format("The longitude coordinates from file ({0}) have not enough digits after the decimal separator (minimum digits are ({1})). Number of fails: ({2})!", Datafile, AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID), CounterLong))
                 End If
             End If
 
@@ -768,7 +792,7 @@ Public Module input
                 End If
             Loop
 
-            ' Change the decimal seperator back
+            ' Change the decimal separator back
             If DemoDataF Then
                 System.Threading.Thread.CurrentThread.CurrentCulture.NumberFormat.NumberDecimalSeparator = Prefs.decSep
                 DemoDataF = False
