@@ -3,7 +3,7 @@
 	<Target Name="Packaging" AfterTargets="Build" Condition="('$(Configuration)'=='Release')">
 		<Message Text="Packaging in $(Configuration) Configuration $(VersionPrefix)" Importance="high" />
 		<PropertyGroup>
-			<Version>3.3.0</Version>
+			<Version>3.3.1</Version>
 			<CurrentDate>$([System.DateTime]::Now.ToString(yyy_MM_dd))</CurrentDate>
 			<DeployPath>$(SolutionDir)Deploy\$(CurrentDate)_VECTO-AirDrag-$(Version)\</DeployPath>
 			<PackagePath>$(SolutionDir)Package</PackagePath>

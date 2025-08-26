@@ -1,5 +1,10 @@
 VECTO-AirDrag: Changelog
 ===================
+## v3.3.1 (2025-08-26) ##
+
+### Bug Fixes ###
+- Fix tool version usage to 3.3.1
+
 ## v3.3.0 (2025-03-14) ##
 
 Release of the VECTO Air Drag tool adhering to the certification regulation EU 2017/1400 as amended by (EU) 2025/258 of 7 February 2025. The tool has been updated to export new XML files and new measurement segment validity criteria. More specifically:

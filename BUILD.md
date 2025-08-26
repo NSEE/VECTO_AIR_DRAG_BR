@@ -29,7 +29,7 @@ The following directories/files must be provided in the application folder (e.g.
 For releasing follow the steps:
 1. Update CHANGES.md with latest modifications
 2. Run `Docs/convert_release_notes.ps1` in its containing folder.
-3. Update Directory.Build.props property `<Version>` accordingly, *i.e.* `3.3.0`.
+3. Update Directory.Build.targets property `<Version>` accordingly, *i.e.* `3.3.0`.
 4. Build the solution in Release mode.
 5. Publish the created package located under *Package* folder.
 6.  Update GitLab tags.
