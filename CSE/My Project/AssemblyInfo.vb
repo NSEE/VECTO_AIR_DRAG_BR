@@ -2,18 +2,18 @@
 Imports System.Reflection
 Imports System.Runtime.InteropServices
 
-' Allgemeine Informationen über eine Assembly werden über die folgenden 
+' Allgemeine Informationen über eine Assembly werden über die folgenden
 ' Attribute gesteuert. Ändern Sie diese Attributwerte, um die Informationen zu ändern,
 ' die mit einer Assembly verknüpft sind.
 
 ' Die Werte der Assemblyattribute überprüfen
 
 <Assembly: AssemblyTitle("Air Drag")>
-<Assembly: AssemblyDescription("Air Drag Tool for VECTO")> 
+<Assembly: AssemblyDescription("Air Drag Tool for VECTO")>
 <Assembly: AssemblyCompany("")>
 <Assembly: AssemblyProduct("Air Drag")>
-<Assembly: AssemblyCopyright("Copyright ©  2014 European Commission")> 
-<Assembly: AssemblyTrademark("")> 
+<Assembly: AssemblyCopyright("Copyright ©  2014 European Commission")>
+<Assembly: AssemblyTrademark("")>
 
 <Assembly: ComVisible(False)>
 
@@ -23,13 +23,13 @@ Imports System.Runtime.InteropServices
 ' Versionsinformationen für eine Assembly bestehen aus den folgenden vier Werten:
 '
 '      Hauptversion
-'      Nebenversion 
+'      Nebenversion
 '      Buildnummer
 '      Revision
 '
-' Sie können alle Werte angeben oder die standardmäßigen Build- und Revisionsnummern 
+' Sie können alle Werte angeben oder die standardmäßigen Build- und Revisionsnummern
 ' übernehmen, indem Sie "*" eingeben:
-' <Assembly: AssemblyVersion("1.0.*")> 
+' <Assembly: AssemblyVersion("1.0.*")>
 
-<Assembly: AssemblyVersion("3.2.1.0")>
-<Assembly: AssemblyFileVersion("3.2.0.0")>
+<Assembly: AssemblyVersion("3.3.1.0")>
+<Assembly: AssemblyFileVersion("3.3.1.0")>
