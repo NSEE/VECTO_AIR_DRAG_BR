@@ -1130,7 +1130,11 @@ Public Class F_Main
                 Crt = New cCriteria
                 UI_PopulateFromCriteria()
                 ' Disable all criteria values
+#If DEBUG Then
+                UI_SetCriteriaStatus(True)
+#Else
                 UI_SetCriteriaStatus(False)
+#End If
             Case 1 ' Set the programm to engeneering mode
                 SelMode = 0
                 ' Set names and colors
