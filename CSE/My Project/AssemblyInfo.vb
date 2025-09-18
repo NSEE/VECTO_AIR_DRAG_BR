@@ -30,6 +30,3 @@ Imports System.Runtime.InteropServices
 ' Sie können alle Werte angeben oder die standardmäßigen Build- und Revisionsnummern
 ' übernehmen, indem Sie "*" eingeben:
 ' <Assembly: AssemblyVersion("1.0.*")>
-
-<Assembly: AssemblyVersion("3.3.1.0")>
-<Assembly: AssemblyFileVersion("3.3.1.0")>
