@@ -18,6 +18,7 @@ Public Class F_Main
     Private firstrun As Boolean = False
     Private Formname As String = "Job configurations"
     Private SelMode As Integer = 0
+    Public Use2ndAmdm As Boolean = False
 
     ' Load the GUI
     Private Sub FormLoadHandler(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Me.Load
@@ -1286,6 +1287,12 @@ Public Class F_Main
     Private Sub hideInfoBox_crt(ByVal sender As Object, ByVal e As System.EventArgs)
         TBInfoCrt.Visible = False
         PBInfoIconCrt.Visible = False
+    End Sub
+
+    Private Sub cbUse2ndAmdm_CheckedChanged(sender As Object, e As EventArgs) Handles cbUse2ndAmdm.CheckedChanged
+        TransitionalService.Use2ndAmendment = cbUse2ndAmdm.Checked
+        Crt = New cCriteria
+        UI_PopulateFromCriteria()
     End Sub
 #End Region
 End Class

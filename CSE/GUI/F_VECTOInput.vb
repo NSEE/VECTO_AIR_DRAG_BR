@@ -91,8 +91,11 @@ Public Class F_VECTOInput
         ' Write the config file
         If check Then
             ' Write the xml file and Hashing
-            Call AirDragDocument()
-            Call AirDragDocumentV26()
+            If (TransitionalService.Use2ndAmendment) Then
+                Call AirDragDocument()
+            Else
+                Call AirDragDocumentV26()
+            End If
 
             ' Message
             logme(7, False, "Generation of the VECTO input file successful.")

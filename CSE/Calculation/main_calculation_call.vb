@@ -960,7 +960,7 @@ Public Module main_calculation_call
 
     ' Get the maximum allowed speed limit
     Private Function fgetSpeedLim(ByVal vehicle As cVehicle, ByRef lim_v_veh_avg_max_HS As Single, ByRef lim_v_veh_avg_min_HS As Single) As Boolean
-        ' Get the limits dependend of maximum vehicle speed
+        ' Get the limits dependent of maximum vehicle speed
         lim_v_veh_avg_max_HS = Crt.v_veh_avg_max_HS
         If vehicle.vVehMax < (Crt.v_veh_avg_min_HS + Crt.delta_v_avg_min_HS) Then
             lim_v_veh_avg_min_HS = vehicle.vVehMax - Crt.delta_v_avg_min_HS
@@ -1179,8 +1179,10 @@ Public Module main_calculation_call
                      tVehClass.Class40e,
                      tVehClass.Class40f
                     Crt.tq_sum_float_delta_LS = 0.3
-                    Crt.v_veh_avg_max_HS = 102
-                    Crt.v_veh_avg_min_HS = 97
+                    Crt.v_veh_avg_max_HS = If(TransitionalService.Use2ndAmendment, 103, 102)
+                    If (Not TransitionalService.Use2ndAmendment) Then
+                        Crt.v_veh_avg_min_HS = 97
+                    End If
             End Select
             Return True
         End If

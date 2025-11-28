@@ -143,6 +143,7 @@ Partial Class F_Main
         Me.LLengCrit = New System.Windows.Forms.Label()
         Me.TB_leng_crit = New System.Windows.Forms.TextBox()
         Me.GroupBox12 = New System.Windows.Forms.GroupBox()
+        Me.LStar2 = New System.Windows.Forms.Label()
         Me.Label21 = New System.Windows.Forms.Label()
         Me.Label11 = New System.Windows.Forms.Label()
         Me.Label20 = New System.Windows.Forms.Label()
@@ -251,7 +252,7 @@ Partial Class F_Main
         Me.LAccCorrAve = New System.Windows.Forms.Label()
         Me.TB_acc_corr_avg = New System.Windows.Forms.TextBox()
         Me.LB_SelMode = New System.Windows.Forms.Label()
-        Me.LStar2 = New System.Windows.Forms.Label()
+        Me.cbUse2ndAmdm = New System.Windows.Forms.CheckBox()
         Me.MenuStrip1.SuspendLayout()
         Me.GroupBoxJob.SuspendLayout()
         Me.GB_hz_out.SuspendLayout()
@@ -286,10 +287,12 @@ Partial Class F_Main
         '
         'MenuStrip1
         '
+        Me.MenuStrip1.GripMargin = New System.Windows.Forms.Padding(2, 2, 0, 2)
+        Me.MenuStrip1.ImageScalingSize = New System.Drawing.Size(24, 24)
         Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuItemExit, Me.MenuItemNewJob, Me.MenuItemLoadJob, Me.MenuItemSaveAsJob, Me.MenuItemReloadJob, Me.MenuItemSaveJob, Me.ToolsToolStripMenuItem, Me.InfoToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(932, 24)
+        Me.MenuStrip1.Size = New System.Drawing.Size(1398, 35)
         Me.MenuStrip1.TabIndex = 0
         Me.MenuStrip1.Text = "MenuStrip1"
         '
@@ -297,74 +300,74 @@ Partial Class F_Main
         '
         Me.MenuItemExit.Image = Global.AirDrag.My.Resources.Resources.Beenden
         Me.MenuItemExit.Name = "MenuItemExit"
-        Me.MenuItemExit.Size = New System.Drawing.Size(54, 20)
+        Me.MenuItemExit.Size = New System.Drawing.Size(79, 29)
         Me.MenuItemExit.Text = "Exit"
         '
         'MenuItemNewJob
         '
         Me.MenuItemNewJob.Image = Global.AirDrag.My.Resources.Resources.Neu
         Me.MenuItemNewJob.Name = "MenuItemNewJob"
-        Me.MenuItemNewJob.Size = New System.Drawing.Size(80, 20)
+        Me.MenuItemNewJob.Size = New System.Drawing.Size(120, 29)
         Me.MenuItemNewJob.Text = "New Job"
         '
         'MenuItemLoadJob
         '
         Me.MenuItemLoadJob.Image = Global.AirDrag.My.Resources.Resources.Öffnen
         Me.MenuItemLoadJob.Name = "MenuItemLoadJob"
-        Me.MenuItemLoadJob.Size = New System.Drawing.Size(82, 20)
+        Me.MenuItemLoadJob.Size = New System.Drawing.Size(124, 29)
         Me.MenuItemLoadJob.Text = "Load Job"
         '
         'MenuItemSaveAsJob
         '
         Me.MenuItemSaveAsJob.Image = Global.AirDrag.My.Resources.Resources.Speichern_unter
         Me.MenuItemSaveAsJob.Name = "MenuItemSaveAsJob"
-        Me.MenuItemSaveAsJob.Size = New System.Drawing.Size(75, 20)
+        Me.MenuItemSaveAsJob.Size = New System.Drawing.Size(114, 29)
         Me.MenuItemSaveAsJob.Text = "Save As"
         '
         'MenuItemReloadJob
         '
         Me.MenuItemReloadJob.Image = Global.AirDrag.My.Resources.Resources.Refresh
         Me.MenuItemReloadJob.Name = "MenuItemReloadJob"
-        Me.MenuItemReloadJob.Size = New System.Drawing.Size(92, 20)
+        Me.MenuItemReloadJob.Size = New System.Drawing.Size(139, 29)
         Me.MenuItemReloadJob.Text = "Reload Job"
         '
         'MenuItemSaveJob
         '
         Me.MenuItemSaveJob.Image = Global.AirDrag.My.Resources.Resources.Speichern
         Me.MenuItemSaveJob.Name = "MenuItemSaveJob"
-        Me.MenuItemSaveJob.Size = New System.Drawing.Size(80, 20)
+        Me.MenuItemSaveJob.Size = New System.Drawing.Size(122, 29)
         Me.MenuItemSaveJob.Text = "Save Job"
         '
         'ToolsToolStripMenuItem
         '
         Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MenuItemClearLog, Me.ToolStripMenuItemLog, Me.ToolStripMenuItem2, Me.ToolStripMenuItemOption})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
-        Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(46, 20)
+        Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(69, 29)
         Me.ToolsToolStripMenuItem.Text = "Tools"
         '
         'MenuItemClearLog
         '
         Me.MenuItemClearLog.Name = "MenuItemClearLog"
-        Me.MenuItemClearLog.Size = New System.Drawing.Size(144, 22)
+        Me.MenuItemClearLog.Size = New System.Drawing.Size(219, 34)
         Me.MenuItemClearLog.Text = "Clear Log"
         '
         'ToolStripMenuItemLog
         '
         Me.ToolStripMenuItemLog.Image = Global.AirDrag.My.Resources.Resources.Log_File
         Me.ToolStripMenuItemLog.Name = "ToolStripMenuItemLog"
-        Me.ToolStripMenuItemLog.Size = New System.Drawing.Size(144, 22)
+        Me.ToolStripMenuItemLog.Size = New System.Drawing.Size(219, 34)
         Me.ToolStripMenuItemLog.Text = "Open LogFile"
         '
         'ToolStripMenuItem2
         '
         Me.ToolStripMenuItem2.Name = "ToolStripMenuItem2"
-        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(141, 6)
+        Me.ToolStripMenuItem2.Size = New System.Drawing.Size(216, 6)
         '
         'ToolStripMenuItemOption
         '
         Me.ToolStripMenuItemOption.Image = Global.AirDrag.My.Resources.Resources.Optionen
         Me.ToolStripMenuItemOption.Name = "ToolStripMenuItemOption"
-        Me.ToolStripMenuItemOption.Size = New System.Drawing.Size(144, 22)
+        Me.ToolStripMenuItemOption.Size = New System.Drawing.Size(219, 34)
         Me.ToolStripMenuItemOption.Text = "Preferences"
         '
         'InfoToolStripMenuItem
@@ -373,43 +376,43 @@ Partial Class F_Main
         Me.InfoToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItemManu, Me.ReleaseNotesToolStripMenuItem, Me.ToolStripSeparator1, Me.ReportBugToolStripMenuItem, Me.ToolStripMenuItem1, Me.ToolStripMenuItemAbout})
         Me.InfoToolStripMenuItem.Image = Global.AirDrag.My.Resources.Resources.Help
         Me.InfoToolStripMenuItem.Name = "InfoToolStripMenuItem"
-        Me.InfoToolStripMenuItem.Size = New System.Drawing.Size(60, 20)
+        Me.InfoToolStripMenuItem.Size = New System.Drawing.Size(89, 29)
         Me.InfoToolStripMenuItem.Text = "Help"
         '
         'ToolStripMenuItemManu
         '
         Me.ToolStripMenuItemManu.Name = "ToolStripMenuItemManu"
-        Me.ToolStripMenuItemManu.Size = New System.Drawing.Size(187, 22)
+        Me.ToolStripMenuItemManu.Size = New System.Drawing.Size(283, 34)
         Me.ToolStripMenuItemManu.Text = "User Manual"
         '
         'ReleaseNotesToolStripMenuItem
         '
         Me.ReleaseNotesToolStripMenuItem.Name = "ReleaseNotesToolStripMenuItem"
-        Me.ReleaseNotesToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.ReleaseNotesToolStripMenuItem.Size = New System.Drawing.Size(283, 34)
         Me.ReleaseNotesToolStripMenuItem.Text = "Release Notes"
         '
         'ToolStripSeparator1
         '
         Me.ToolStripSeparator1.Name = "ToolStripSeparator1"
-        Me.ToolStripSeparator1.Size = New System.Drawing.Size(184, 6)
+        Me.ToolStripSeparator1.Size = New System.Drawing.Size(280, 6)
         '
         'ReportBugToolStripMenuItem
         '
         Me.ReportBugToolStripMenuItem.Image = Global.AirDrag.My.Resources.Resources.bug_edit_icon
         Me.ReportBugToolStripMenuItem.Name = "ReportBugToolStripMenuItem"
-        Me.ReportBugToolStripMenuItem.Size = New System.Drawing.Size(187, 22)
+        Me.ReportBugToolStripMenuItem.Size = New System.Drawing.Size(283, 34)
         Me.ReportBugToolStripMenuItem.Text = "Report Bug via CITnet"
         '
         'ToolStripMenuItem1
         '
         Me.ToolStripMenuItem1.Name = "ToolStripMenuItem1"
-        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(184, 6)
+        Me.ToolStripMenuItem1.Size = New System.Drawing.Size(280, 6)
         '
         'ToolStripMenuItemAbout
         '
         Me.ToolStripMenuItemAbout.Image = Global.AirDrag.My.Resources.Resources.Info
         Me.ToolStripMenuItemAbout.Name = "ToolStripMenuItemAbout"
-        Me.ToolStripMenuItemAbout.Size = New System.Drawing.Size(187, 22)
+        Me.ToolStripMenuItemAbout.Size = New System.Drawing.Size(283, 34)
         Me.ToolStripMenuItemAbout.Text = "About Air Drag"
         '
         'BackgroundWorkerVECTO
@@ -424,11 +427,9 @@ Partial Class F_Main
         Me.GroupBoxJob.Controls.Add(Me.TextBoxVeh1)
         Me.GroupBoxJob.Controls.Add(Me.ButtonVeh)
         Me.GroupBoxJob.Controls.Add(Me.ButtonSelectVeh)
-        Me.GroupBoxJob.Location = New System.Drawing.Point(5, 5)
-        Me.GroupBoxJob.Margin = New System.Windows.Forms.Padding(2)
+        Me.GroupBoxJob.Location = New System.Drawing.Point(8, 8)
         Me.GroupBoxJob.Name = "GroupBoxJob"
-        Me.GroupBoxJob.Padding = New System.Windows.Forms.Padding(2)
-        Me.GroupBoxJob.Size = New System.Drawing.Size(894, 47)
+        Me.GroupBoxJob.Size = New System.Drawing.Size(1341, 72)
         Me.GroupBoxJob.TabIndex = 21
         Me.GroupBoxJob.TabStop = False
         Me.GroupBoxJob.Text = "General"
@@ -437,19 +438,17 @@ Partial Class F_Main
         '
         Me.TextBoxVeh1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxVeh1.Location = New System.Drawing.Point(145, 15)
-        Me.TextBoxVeh1.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxVeh1.Location = New System.Drawing.Point(218, 23)
         Me.TextBoxVeh1.Name = "TextBoxVeh1"
-        Me.TextBoxVeh1.Size = New System.Drawing.Size(706, 20)
+        Me.TextBoxVeh1.Size = New System.Drawing.Size(1057, 26)
         Me.TextBoxVeh1.TabIndex = 0
         '
         'ButtonVeh
         '
         Me.ButtonVeh.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonVeh.Location = New System.Drawing.Point(6, 14)
-        Me.ButtonVeh.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonVeh.Location = New System.Drawing.Point(9, 22)
         Me.ButtonVeh.Name = "ButtonVeh"
-        Me.ButtonVeh.Size = New System.Drawing.Size(135, 23)
+        Me.ButtonVeh.Size = New System.Drawing.Size(202, 35)
         Me.ButtonVeh.TabIndex = 15
         Me.ButtonVeh.Text = "Vehicle file"
         Me.ButtonVeh.UseVisualStyleBackColor = True
@@ -458,10 +457,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectVeh.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectVeh.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectVeh.Location = New System.Drawing.Point(855, 12)
-        Me.ButtonSelectVeh.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectVeh.Location = New System.Drawing.Point(1282, 18)
         Me.ButtonSelectVeh.Name = "ButtonSelectVeh"
-        Me.ButtonSelectVeh.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectVeh.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectVeh.TabIndex = 1
         Me.ButtonSelectVeh.Text = "..."
         Me.ButtonSelectVeh.UseVisualStyleBackColor = True
@@ -470,19 +468,17 @@ Partial Class F_Main
         '
         Me.TextBoxWeather.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxWeather.Location = New System.Drawing.Point(144, 18)
-        Me.TextBoxWeather.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxWeather.Location = New System.Drawing.Point(216, 28)
         Me.TextBoxWeather.Name = "TextBoxWeather"
-        Me.TextBoxWeather.Size = New System.Drawing.Size(644, 20)
+        Me.TextBoxWeather.Size = New System.Drawing.Size(964, 26)
         Me.TextBoxWeather.TabIndex = 2
         '
         'ButtonWeather
         '
         Me.ButtonWeather.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonWeather.Location = New System.Drawing.Point(6, 17)
-        Me.ButtonWeather.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonWeather.Location = New System.Drawing.Point(9, 26)
         Me.ButtonWeather.Name = "ButtonWeather"
-        Me.ButtonWeather.Size = New System.Drawing.Size(135, 23)
+        Me.ButtonWeather.Size = New System.Drawing.Size(202, 35)
         Me.ButtonWeather.TabIndex = 37
         Me.ButtonWeather.Text = "Ambient cond."
         Me.ButtonWeather.UseVisualStyleBackColor = True
@@ -491,10 +487,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectWeather.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectWeather.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectWeather.Location = New System.Drawing.Point(792, 16)
-        Me.ButtonSelectWeather.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectWeather.Location = New System.Drawing.Point(1188, 25)
         Me.ButtonSelectWeather.Name = "ButtonSelectWeather"
-        Me.ButtonSelectWeather.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectWeather.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectWeather.TabIndex = 3
         Me.ButtonSelectWeather.Text = "..."
         Me.ButtonSelectWeather.UseVisualStyleBackColor = True
@@ -503,9 +498,11 @@ Partial Class F_Main
         '
         Me.GB_hz_out.Controls.Add(Me.RB100Hz)
         Me.GB_hz_out.Controls.Add(Me.RB1Hz)
-        Me.GB_hz_out.Location = New System.Drawing.Point(6, 140)
+        Me.GB_hz_out.Location = New System.Drawing.Point(9, 241)
+        Me.GB_hz_out.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GB_hz_out.Name = "GB_hz_out"
-        Me.GB_hz_out.Size = New System.Drawing.Size(219, 38)
+        Me.GB_hz_out.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GB_hz_out.Size = New System.Drawing.Size(328, 58)
         Me.GB_hz_out.TabIndex = 6
         Me.GB_hz_out.TabStop = False
         Me.GB_hz_out.Text = "Output"
@@ -513,9 +510,10 @@ Partial Class F_Main
         'RB100Hz
         '
         Me.RB100Hz.AutoSize = True
-        Me.RB100Hz.Location = New System.Drawing.Point(80, 14)
+        Me.RB100Hz.Location = New System.Drawing.Point(120, 22)
+        Me.RB100Hz.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.RB100Hz.Name = "RB100Hz"
-        Me.RB100Hz.Size = New System.Drawing.Size(56, 17)
+        Me.RB100Hz.Size = New System.Drawing.Size(81, 24)
         Me.RB100Hz.TabIndex = 1
         Me.RB100Hz.Text = "100Hz"
         Me.RB100Hz.UseVisualStyleBackColor = True
@@ -524,9 +522,10 @@ Partial Class F_Main
         '
         Me.RB1Hz.AutoSize = True
         Me.RB1Hz.Checked = True
-        Me.RB1Hz.Location = New System.Drawing.Point(6, 14)
+        Me.RB1Hz.Location = New System.Drawing.Point(9, 22)
+        Me.RB1Hz.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.RB1Hz.Name = "RB1Hz"
-        Me.RB1Hz.Size = New System.Drawing.Size(44, 17)
+        Me.RB1Hz.Size = New System.Drawing.Size(63, 24)
         Me.RB1Hz.TabIndex = 0
         Me.RB1Hz.TabStop = True
         Me.RB1Hz.Text = "1Hz"
@@ -535,9 +534,10 @@ Partial Class F_Main
         'CB_gradient_correction
         '
         Me.CB_gradient_correction.AutoSize = True
-        Me.CB_gradient_correction.Location = New System.Drawing.Point(6, 62)
+        Me.CB_gradient_correction.Location = New System.Drawing.Point(9, 95)
+        Me.CB_gradient_correction.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.CB_gradient_correction.Name = "CB_gradient_correction"
-        Me.CB_gradient_correction.Size = New System.Drawing.Size(114, 17)
+        Me.CB_gradient_correction.Size = New System.Drawing.Size(167, 24)
         Me.CB_gradient_correction.TabIndex = 5
         Me.CB_gradient_correction.Text = "gradient correction"
         Me.CB_gradient_correction.UseVisualStyleBackColor = True
@@ -545,9 +545,10 @@ Partial Class F_Main
         'CB_accel_correction
         '
         Me.CB_accel_correction.AutoSize = True
-        Me.CB_accel_correction.Location = New System.Drawing.Point(6, 16)
+        Me.CB_accel_correction.Location = New System.Drawing.Point(9, 25)
+        Me.CB_accel_correction.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.CB_accel_correction.Name = "CB_accel_correction"
-        Me.CB_accel_correction.Size = New System.Drawing.Size(102, 17)
+        Me.CB_accel_correction.Size = New System.Drawing.Size(146, 24)
         Me.CB_accel_correction.TabIndex = 4
         Me.CB_accel_correction.Text = "accel correction"
         Me.CB_accel_correction.UseVisualStyleBackColor = True
@@ -573,11 +574,9 @@ Partial Class F_Main
         Me.GroupBoxInput.Controls.Add(Me.ButtonMSCT)
         Me.GroupBoxInput.Controls.Add(Me.ButtonSelectMSCT)
         Me.GroupBoxInput.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBoxInput.Location = New System.Drawing.Point(5, 247)
-        Me.GroupBoxInput.Margin = New System.Windows.Forms.Padding(2)
+        Me.GroupBoxInput.Location = New System.Drawing.Point(8, 380)
         Me.GroupBoxInput.Name = "GroupBoxInput"
-        Me.GroupBoxInput.Padding = New System.Windows.Forms.Padding(2)
-        Me.GroupBoxInput.Size = New System.Drawing.Size(895, 167)
+        Me.GroupBoxInput.Size = New System.Drawing.Size(1342, 257)
         Me.GroupBoxInput.TabIndex = 23
         Me.GroupBoxInput.TabStop = False
         Me.GroupBoxInput.Text = "Constant speed test"
@@ -585,10 +584,9 @@ Partial Class F_Main
         'ButtonDataLS1
         '
         Me.ButtonDataLS1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonDataLS1.Location = New System.Drawing.Point(7, 81)
-        Me.ButtonDataLS1.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonDataLS1.Location = New System.Drawing.Point(10, 125)
         Me.ButtonDataLS1.Name = "ButtonDataLS1"
-        Me.ButtonDataLS1.Size = New System.Drawing.Size(134, 23)
+        Me.ButtonDataLS1.Size = New System.Drawing.Size(201, 35)
         Me.ButtonDataLS1.TabIndex = 37
         Me.ButtonDataLS1.Text = "Low-speed 1 data"
         Me.ButtonDataLS1.UseVisualStyleBackColor = True
@@ -597,20 +595,18 @@ Partial Class F_Main
         '
         Me.TextBoxDataLS2.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxDataLS2.Location = New System.Drawing.Point(146, 137)
-        Me.TextBoxDataLS2.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxDataLS2.Location = New System.Drawing.Point(219, 211)
         Me.TextBoxDataLS2.Name = "TextBoxDataLS2"
-        Me.TextBoxDataLS2.Size = New System.Drawing.Size(642, 20)
+        Me.TextBoxDataLS2.Size = New System.Drawing.Size(961, 26)
         Me.TextBoxDataLS2.TabIndex = 19
         '
         'ButtonSelectDataLS1
         '
         Me.ButtonSelectDataLS1.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectDataLS1.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectDataLS1.Location = New System.Drawing.Point(792, 80)
-        Me.ButtonSelectDataLS1.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectDataLS1.Location = New System.Drawing.Point(1188, 123)
         Me.ButtonSelectDataLS1.Name = "ButtonSelectDataLS1"
-        Me.ButtonSelectDataLS1.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectDataLS1.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectDataLS1.TabIndex = 16
         Me.ButtonSelectDataLS1.Text = "..."
         Me.ButtonSelectDataLS1.UseVisualStyleBackColor = True
@@ -618,10 +614,9 @@ Partial Class F_Main
         'ButtonDataLS2
         '
         Me.ButtonDataLS2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonDataLS2.Location = New System.Drawing.Point(7, 135)
-        Me.ButtonDataLS2.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonDataLS2.Location = New System.Drawing.Point(10, 208)
         Me.ButtonDataLS2.Name = "ButtonDataLS2"
-        Me.ButtonDataLS2.Size = New System.Drawing.Size(134, 23)
+        Me.ButtonDataLS2.Size = New System.Drawing.Size(201, 35)
         Me.ButtonDataLS2.TabIndex = 43
         Me.ButtonDataLS2.Text = "Low-speed 2 data"
         Me.ButtonDataLS2.UseVisualStyleBackColor = True
@@ -630,20 +625,18 @@ Partial Class F_Main
         '
         Me.TextBoxDataLS1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxDataLS1.Location = New System.Drawing.Point(146, 83)
-        Me.TextBoxDataLS1.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxDataLS1.Location = New System.Drawing.Point(219, 128)
         Me.TextBoxDataLS1.Name = "TextBoxDataLS1"
-        Me.TextBoxDataLS1.Size = New System.Drawing.Size(642, 20)
+        Me.TextBoxDataLS1.Size = New System.Drawing.Size(961, 26)
         Me.TextBoxDataLS1.TabIndex = 15
         '
         'ButtonSelectDataLS2
         '
         Me.ButtonSelectDataLS2.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectDataLS2.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectDataLS2.Location = New System.Drawing.Point(792, 134)
-        Me.ButtonSelectDataLS2.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectDataLS2.Location = New System.Drawing.Point(1188, 206)
         Me.ButtonSelectDataLS2.Name = "ButtonSelectDataLS2"
-        Me.ButtonSelectDataLS2.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectDataLS2.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectDataLS2.TabIndex = 20
         Me.ButtonSelectDataLS2.Text = "..."
         Me.ButtonSelectDataLS2.UseVisualStyleBackColor = True
@@ -652,10 +645,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectDataHS.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectDataHS.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectDataHS.Location = New System.Drawing.Point(792, 107)
-        Me.ButtonSelectDataHS.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectDataHS.Location = New System.Drawing.Point(1188, 165)
         Me.ButtonSelectDataHS.Name = "ButtonSelectDataHS"
-        Me.ButtonSelectDataHS.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectDataHS.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectDataHS.TabIndex = 18
         Me.ButtonSelectDataHS.Text = "..."
         Me.ButtonSelectDataHS.UseVisualStyleBackColor = True
@@ -664,19 +656,17 @@ Partial Class F_Main
         '
         Me.TextBoxDataHS.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxDataHS.Location = New System.Drawing.Point(145, 110)
-        Me.TextBoxDataHS.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxDataHS.Location = New System.Drawing.Point(218, 169)
         Me.TextBoxDataHS.Name = "TextBoxDataHS"
-        Me.TextBoxDataHS.Size = New System.Drawing.Size(643, 20)
+        Me.TextBoxDataHS.Size = New System.Drawing.Size(962, 26)
         Me.TextBoxDataHS.TabIndex = 17
         '
         'ButtonDataHS
         '
         Me.ButtonDataHS.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonDataHS.Location = New System.Drawing.Point(7, 108)
-        Me.ButtonDataHS.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonDataHS.Location = New System.Drawing.Point(10, 166)
         Me.ButtonDataHS.Name = "ButtonDataHS"
-        Me.ButtonDataHS.Size = New System.Drawing.Size(134, 23)
+        Me.ButtonDataHS.Size = New System.Drawing.Size(201, 35)
         Me.ButtonDataHS.TabIndex = 40
         Me.ButtonDataHS.Text = "High-speed data"
         Me.ButtonDataHS.UseVisualStyleBackColor = True
@@ -687,10 +677,9 @@ Partial Class F_Main
         Me.ButtonEval.Enabled = False
         Me.ButtonEval.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ButtonEval.Image = Global.AirDrag.My.Resources.Resources.Play
-        Me.ButtonEval.Location = New System.Drawing.Point(826, 16)
-        Me.ButtonEval.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonEval.Location = New System.Drawing.Point(1239, 25)
         Me.ButtonEval.Name = "ButtonEval"
-        Me.ButtonEval.Size = New System.Drawing.Size(60, 140)
+        Me.ButtonEval.Size = New System.Drawing.Size(90, 215)
         Me.ButtonEval.TabIndex = 21
         Me.ButtonEval.Text = "Evaluate"
         Me.ButtonEval.TextAlign = System.Drawing.ContentAlignment.BottomCenter
@@ -701,19 +690,17 @@ Partial Class F_Main
         '
         Me.TextBoxMSCT.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxMSCT.Location = New System.Drawing.Point(145, 46)
-        Me.TextBoxMSCT.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxMSCT.Location = New System.Drawing.Point(218, 71)
         Me.TextBoxMSCT.Name = "TextBoxMSCT"
-        Me.TextBoxMSCT.Size = New System.Drawing.Size(643, 20)
+        Me.TextBoxMSCT.Size = New System.Drawing.Size(962, 26)
         Me.TextBoxMSCT.TabIndex = 13
         '
         'ButtonMSCT
         '
         Me.ButtonMSCT.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonMSCT.Location = New System.Drawing.Point(5, 44)
-        Me.ButtonMSCT.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonMSCT.Location = New System.Drawing.Point(8, 68)
         Me.ButtonMSCT.Name = "ButtonMSCT"
-        Me.ButtonMSCT.Size = New System.Drawing.Size(136, 23)
+        Me.ButtonMSCT.Size = New System.Drawing.Size(204, 35)
         Me.ButtonMSCT.TabIndex = 24
         Me.ButtonMSCT.Text = "Meas. sec. config"
         Me.ButtonMSCT.UseVisualStyleBackColor = True
@@ -722,10 +709,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectMSCT.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectMSCT.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectMSCT.Location = New System.Drawing.Point(792, 44)
-        Me.ButtonSelectMSCT.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectMSCT.Location = New System.Drawing.Point(1188, 68)
         Me.ButtonSelectMSCT.Name = "ButtonSelectMSCT"
-        Me.ButtonSelectMSCT.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectMSCT.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectMSCT.TabIndex = 14
         Me.ButtonSelectMSCT.Text = "..."
         Me.ButtonSelectMSCT.UseVisualStyleBackColor = True
@@ -733,10 +719,9 @@ Partial Class F_Main
         'PictureBox2
         '
         Me.PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), System.Drawing.Image)
-        Me.PictureBox2.Location = New System.Drawing.Point(491, 26)
-        Me.PictureBox2.Margin = New System.Windows.Forms.Padding(2)
+        Me.PictureBox2.Location = New System.Drawing.Point(736, 40)
         Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(161, 40)
+        Me.PictureBox2.Size = New System.Drawing.Size(242, 62)
         Me.PictureBox2.TabIndex = 29
         Me.PictureBox2.TabStop = False
         '
@@ -744,20 +729,18 @@ Partial Class F_Main
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 15.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(156, 26)
-        Me.Label1.Margin = New System.Windows.Forms.Padding(2, 0, 2, 0)
+        Me.Label1.Location = New System.Drawing.Point(234, 40)
         Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(98, 25)
+        Me.Label1.Size = New System.Drawing.Size(144, 37)
         Me.Label1.TabIndex = 28
         Me.Label1.Text = "Air Drag"
         '
         'PictureBox1
         '
         Me.PictureBox1.Image = Global.AirDrag.My.Resources.Resources.VECTO_LOGO
-        Me.PictureBox1.Location = New System.Drawing.Point(8, 26)
-        Me.PictureBox1.Margin = New System.Windows.Forms.Padding(2)
+        Me.PictureBox1.Location = New System.Drawing.Point(12, 40)
         Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(125, 41)
+        Me.PictureBox1.Size = New System.Drawing.Size(188, 63)
         Me.PictureBox1.TabIndex = 27
         Me.PictureBox1.TabStop = False
         '
@@ -766,10 +749,9 @@ Partial Class F_Main
         Me.ButtonCalC.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonCalC.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ButtonCalC.Image = Global.AirDrag.My.Resources.Resources.Play
-        Me.ButtonCalC.Location = New System.Drawing.Point(825, 17)
-        Me.ButtonCalC.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonCalC.Location = New System.Drawing.Point(1238, 26)
         Me.ButtonCalC.Name = "ButtonCalC"
-        Me.ButtonCalC.Size = New System.Drawing.Size(60, 50)
+        Me.ButtonCalC.Size = New System.Drawing.Size(90, 77)
         Me.ButtonCalC.TabIndex = 12
         Me.ButtonCalC.Text = "Calibrate"
         Me.ButtonCalC.TextAlign = System.Drawing.ContentAlignment.BottomCenter
@@ -787,9 +769,11 @@ Partial Class F_Main
         Me.GroupBox1.Controls.Add(Me.ButtonMSCC)
         Me.GroupBox1.Controls.Add(Me.ButtonSelectMSCC)
         Me.GroupBox1.Controls.Add(Me.ButtonCalC)
-        Me.GroupBox1.Location = New System.Drawing.Point(5, 57)
+        Me.GroupBox1.Location = New System.Drawing.Point(8, 88)
+        Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox1.Name = "GroupBox1"
-        Me.GroupBox1.Size = New System.Drawing.Size(894, 79)
+        Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox1.Size = New System.Drawing.Size(1341, 122)
         Me.GroupBox1.TabIndex = 33
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Misalignment test"
@@ -798,19 +782,17 @@ Partial Class F_Main
         '
         Me.TextBoxDataC.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxDataC.Location = New System.Drawing.Point(144, 47)
-        Me.TextBoxDataC.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxDataC.Location = New System.Drawing.Point(216, 72)
         Me.TextBoxDataC.Name = "TextBoxDataC"
-        Me.TextBoxDataC.Size = New System.Drawing.Size(642, 20)
+        Me.TextBoxDataC.Size = New System.Drawing.Size(961, 26)
         Me.TextBoxDataC.TabIndex = 6
         '
         'ButtonDataC
         '
         Me.ButtonDataC.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonDataC.Location = New System.Drawing.Point(5, 45)
-        Me.ButtonDataC.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonDataC.Location = New System.Drawing.Point(8, 69)
         Me.ButtonDataC.Name = "ButtonDataC"
-        Me.ButtonDataC.Size = New System.Drawing.Size(135, 23)
+        Me.ButtonDataC.Size = New System.Drawing.Size(202, 35)
         Me.ButtonDataC.TabIndex = 34
         Me.ButtonDataC.Text = "Misaligment data"
         Me.ButtonDataC.UseVisualStyleBackColor = True
@@ -819,10 +801,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectDataC.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectDataC.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectDataC.Location = New System.Drawing.Point(790, 45)
-        Me.ButtonSelectDataC.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectDataC.Location = New System.Drawing.Point(1185, 69)
         Me.ButtonSelectDataC.Name = "ButtonSelectDataC"
-        Me.ButtonSelectDataC.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectDataC.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectDataC.TabIndex = 7
         Me.ButtonSelectDataC.Text = "..."
         Me.ButtonSelectDataC.UseVisualStyleBackColor = True
@@ -831,19 +812,17 @@ Partial Class F_Main
         '
         Me.TextBoxMSCC.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.TextBoxMSCC.Location = New System.Drawing.Point(144, 20)
-        Me.TextBoxMSCC.Margin = New System.Windows.Forms.Padding(2)
+        Me.TextBoxMSCC.Location = New System.Drawing.Point(216, 31)
         Me.TextBoxMSCC.Name = "TextBoxMSCC"
-        Me.TextBoxMSCC.Size = New System.Drawing.Size(642, 20)
+        Me.TextBoxMSCC.Size = New System.Drawing.Size(961, 26)
         Me.TextBoxMSCC.TabIndex = 4
         '
         'ButtonMSCC
         '
         Me.ButtonMSCC.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonMSCC.Location = New System.Drawing.Point(5, 18)
-        Me.ButtonMSCC.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonMSCC.Location = New System.Drawing.Point(8, 28)
         Me.ButtonMSCC.Name = "ButtonMSCC"
-        Me.ButtonMSCC.Size = New System.Drawing.Size(135, 23)
+        Me.ButtonMSCC.Size = New System.Drawing.Size(202, 35)
         Me.ButtonMSCC.TabIndex = 18
         Me.ButtonMSCC.Text = "Meas. sec. config"
         Me.ButtonMSCC.UseVisualStyleBackColor = True
@@ -852,10 +831,9 @@ Partial Class F_Main
         '
         Me.ButtonSelectMSCC.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.ButtonSelectMSCC.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonSelectMSCC.Location = New System.Drawing.Point(790, 18)
-        Me.ButtonSelectMSCC.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonSelectMSCC.Location = New System.Drawing.Point(1185, 28)
         Me.ButtonSelectMSCC.Name = "ButtonSelectMSCC"
-        Me.ButtonSelectMSCC.Size = New System.Drawing.Size(31, 23)
+        Me.ButtonSelectMSCC.Size = New System.Drawing.Size(46, 35)
         Me.ButtonSelectMSCC.TabIndex = 5
         Me.ButtonSelectMSCC.Text = "..."
         Me.ButtonSelectMSCC.UseVisualStyleBackColor = True
@@ -865,9 +843,11 @@ Partial Class F_Main
         Me.GroupBox3.Controls.Add(Me.Label16)
         Me.GroupBox3.Controls.Add(Me.Label9)
         Me.GroupBox3.Controls.Add(Me.TextBoxRBetaMis)
-        Me.GroupBox3.Location = New System.Drawing.Point(6, 18)
+        Me.GroupBox3.Location = New System.Drawing.Point(9, 28)
+        Me.GroupBox3.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox3.Name = "GroupBox3"
-        Me.GroupBox3.Size = New System.Drawing.Size(135, 46)
+        Me.GroupBox3.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox3.Size = New System.Drawing.Size(202, 71)
         Me.GroupBox3.TabIndex = 31
         Me.GroupBox3.TabStop = False
         Me.GroupBox3.Text = "From misalignment test"
@@ -875,84 +855,93 @@ Partial Class F_Main
         'Label16
         '
         Me.Label16.AutoSize = True
-        Me.Label16.Location = New System.Drawing.Point(111, 19)
+        Me.Label16.Location = New System.Drawing.Point(166, 29)
+        Me.Label16.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label16.Name = "Label16"
-        Me.Label16.Size = New System.Drawing.Size(17, 13)
+        Me.Label16.Size = New System.Drawing.Size(22, 20)
         Me.Label16.TabIndex = 34
         Me.Label16.Text = "[°]"
         '
         'Label9
         '
         Me.Label9.AutoSize = True
-        Me.Label9.Location = New System.Drawing.Point(6, 16)
+        Me.Label9.Location = New System.Drawing.Point(9, 25)
+        Me.Label9.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label9.Name = "Label9"
-        Me.Label9.Size = New System.Drawing.Size(44, 26)
+        Me.Label9.Size = New System.Drawing.Size(66, 40)
         Me.Label9.TabIndex = 32
         Me.Label9.Text = "beta" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "misalign"
         '
         'TextBoxRBetaMis
         '
         Me.TextBoxRBetaMis.Enabled = False
-        Me.TextBoxRBetaMis.Location = New System.Drawing.Point(56, 16)
+        Me.TextBoxRBetaMis.Location = New System.Drawing.Point(84, 25)
+        Me.TextBoxRBetaMis.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TextBoxRBetaMis.Name = "TextBoxRBetaMis"
         Me.TextBoxRBetaMis.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.TextBoxRBetaMis.Size = New System.Drawing.Size(55, 20)
+        Me.TextBoxRBetaMis.Size = New System.Drawing.Size(80, 26)
         Me.TextBoxRBetaMis.TabIndex = 31
         Me.TextBoxRBetaMis.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label17
         '
         Me.Label17.AutoSize = True
-        Me.Label17.Location = New System.Drawing.Point(150, 19)
+        Me.Label17.Location = New System.Drawing.Point(225, 29)
+        Me.Label17.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label17.Name = "Label17"
-        Me.Label17.Size = New System.Drawing.Size(16, 13)
+        Me.Label17.Size = New System.Drawing.Size(22, 20)
         Me.Label17.TabIndex = 35
         Me.Label17.Text = "[-]"
         '
         'Label15
         '
         Me.Label15.AutoSize = True
-        Me.Label15.Location = New System.Drawing.Point(382, 19)
+        Me.Label15.Location = New System.Drawing.Point(573, 29)
+        Me.Label15.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label15.Name = "Label15"
-        Me.Label15.Size = New System.Drawing.Size(16, 13)
+        Me.Label15.Size = New System.Drawing.Size(22, 20)
         Me.Label15.TabIndex = 33
         Me.Label15.Text = "[-]"
         '
         'Label8
         '
         Me.Label8.AutoSize = True
-        Me.Label8.Location = New System.Drawing.Point(192, 13)
+        Me.Label8.Location = New System.Drawing.Point(288, 20)
+        Me.Label8.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label8.Name = "Label8"
-        Me.Label8.Size = New System.Drawing.Size(119, 26)
+        Me.Label8.Size = New System.Drawing.Size(180, 40)
         Me.Label8.TabIndex = 30
         Me.Label8.Text = "              fv_pe" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(air speed position error)"
         '
         'TextBoxRAirPos
         '
         Me.TextBoxRAirPos.Enabled = False
-        Me.TextBoxRAirPos.Location = New System.Drawing.Point(317, 16)
+        Me.TextBoxRAirPos.Location = New System.Drawing.Point(476, 25)
+        Me.TextBoxRAirPos.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TextBoxRAirPos.Name = "TextBoxRAirPos"
         Me.TextBoxRAirPos.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.TextBoxRAirPos.Size = New System.Drawing.Size(59, 20)
+        Me.TextBoxRAirPos.Size = New System.Drawing.Size(86, 26)
         Me.TextBoxRAirPos.TabIndex = 29
         Me.TextBoxRAirPos.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label7
         '
         Me.Label7.AutoSize = True
-        Me.Label7.Location = New System.Drawing.Point(6, 13)
+        Me.Label7.Location = New System.Drawing.Point(9, 20)
+        Me.Label7.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label7.Name = "Label7"
-        Me.Label7.Size = New System.Drawing.Size(79, 26)
+        Me.Label7.Size = New System.Drawing.Size(115, 40)
         Me.Label7.TabIndex = 28
         Me.Label7.Text = "      fv_veh" & Global.Microsoft.VisualBasic.ChrW(13) & Global.Microsoft.VisualBasic.ChrW(10) & "(vehicle speed)"
         '
         'TextBoxRVeh
         '
         Me.TextBoxRVeh.Enabled = False
-        Me.TextBoxRVeh.Location = New System.Drawing.Point(91, 16)
+        Me.TextBoxRVeh.Location = New System.Drawing.Point(136, 25)
+        Me.TextBoxRVeh.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TextBoxRVeh.Name = "TextBoxRVeh"
         Me.TextBoxRVeh.RightToLeft = System.Windows.Forms.RightToLeft.No
-        Me.TextBoxRVeh.Size = New System.Drawing.Size(59, 20)
+        Me.TextBoxRVeh.Size = New System.Drawing.Size(86, 26)
         Me.TextBoxRVeh.TabIndex = 0
         Me.TextBoxRVeh.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -965,12 +954,11 @@ Partial Class F_Main
         Me.TabControlOutMsg.Controls.Add(Me.TabPageWar)
         Me.TabControlOutMsg.Controls.Add(Me.TabPageErr)
         Me.TabControlOutMsg.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TabControlOutMsg.Location = New System.Drawing.Point(8, 606)
-        Me.TabControlOutMsg.Margin = New System.Windows.Forms.Padding(2)
+        Me.TabControlOutMsg.Location = New System.Drawing.Point(12, 932)
         Me.TabControlOutMsg.Multiline = True
         Me.TabControlOutMsg.Name = "TabControlOutMsg"
         Me.TabControlOutMsg.SelectedIndex = 0
-        Me.TabControlOutMsg.Size = New System.Drawing.Size(913, 156)
+        Me.TabControlOutMsg.Size = New System.Drawing.Size(1370, 240)
         Me.TabControlOutMsg.TabIndex = 34
         '
         'TabPageMSG
@@ -978,10 +966,9 @@ Partial Class F_Main
         Me.TabPageMSG.Controls.Add(Me.ListBoxMSG)
         Me.TabPageMSG.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.TabPageMSG.Location = New System.Drawing.Point(4, 4)
-        Me.TabPageMSG.Margin = New System.Windows.Forms.Padding(2)
         Me.TabPageMSG.Name = "TabPageMSG"
-        Me.TabPageMSG.Padding = New System.Windows.Forms.Padding(2)
-        Me.TabPageMSG.Size = New System.Drawing.Size(905, 130)
+        Me.TabPageMSG.Padding = New System.Windows.Forms.Padding(3, 3, 3, 3)
+        Me.TabPageMSG.Size = New System.Drawing.Size(1362, 207)
         Me.TabPageMSG.TabIndex = 0
         Me.TabPageMSG.Text = "Messages(0)"
         Me.TabPageMSG.UseVisualStyleBackColor = True
@@ -994,21 +981,20 @@ Partial Class F_Main
         Me.ListBoxMSG.Font = New System.Drawing.Font("Consolas", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ListBoxMSG.FormattingEnabled = True
         Me.ListBoxMSG.HorizontalScrollbar = True
-        Me.ListBoxMSG.Location = New System.Drawing.Point(2, 4)
-        Me.ListBoxMSG.Margin = New System.Windows.Forms.Padding(2)
+        Me.ListBoxMSG.ItemHeight = 20
+        Me.ListBoxMSG.Location = New System.Drawing.Point(3, 6)
         Me.ListBoxMSG.Name = "ListBoxMSG"
         Me.ListBoxMSG.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple
-        Me.ListBoxMSG.Size = New System.Drawing.Size(901, 121)
+        Me.ListBoxMSG.Size = New System.Drawing.Size(1350, 184)
         Me.ListBoxMSG.TabIndex = 23
         '
         'TabPageWar
         '
         Me.TabPageWar.Controls.Add(Me.ListBoxWar)
         Me.TabPageWar.Location = New System.Drawing.Point(4, 4)
-        Me.TabPageWar.Margin = New System.Windows.Forms.Padding(2)
         Me.TabPageWar.Name = "TabPageWar"
-        Me.TabPageWar.Padding = New System.Windows.Forms.Padding(2)
-        Me.TabPageWar.Size = New System.Drawing.Size(905, 130)
+        Me.TabPageWar.Padding = New System.Windows.Forms.Padding(3, 3, 3, 3)
+        Me.TabPageWar.Size = New System.Drawing.Size(1362, 207)
         Me.TabPageWar.TabIndex = 1
         Me.TabPageWar.Text = "Warnings (0)"
         Me.TabPageWar.UseVisualStyleBackColor = True
@@ -1021,20 +1007,19 @@ Partial Class F_Main
         Me.ListBoxWar.Font = New System.Drawing.Font("Consolas", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ListBoxWar.FormattingEnabled = True
         Me.ListBoxWar.HorizontalScrollbar = True
-        Me.ListBoxWar.Location = New System.Drawing.Point(2, 4)
-        Me.ListBoxWar.Margin = New System.Windows.Forms.Padding(2)
+        Me.ListBoxWar.ItemHeight = 20
+        Me.ListBoxWar.Location = New System.Drawing.Point(3, 6)
         Me.ListBoxWar.Name = "ListBoxWar"
         Me.ListBoxWar.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple
-        Me.ListBoxWar.Size = New System.Drawing.Size(901, 121)
+        Me.ListBoxWar.Size = New System.Drawing.Size(1350, 184)
         Me.ListBoxWar.TabIndex = 26
         '
         'TabPageErr
         '
         Me.TabPageErr.Controls.Add(Me.ListBoxErr)
         Me.TabPageErr.Location = New System.Drawing.Point(4, 4)
-        Me.TabPageErr.Margin = New System.Windows.Forms.Padding(2)
         Me.TabPageErr.Name = "TabPageErr"
-        Me.TabPageErr.Size = New System.Drawing.Size(905, 130)
+        Me.TabPageErr.Size = New System.Drawing.Size(1362, 207)
         Me.TabPageErr.TabIndex = 2
         Me.TabPageErr.Text = "Errors (0)"
         Me.TabPageErr.UseVisualStyleBackColor = True
@@ -1047,11 +1032,11 @@ Partial Class F_Main
         Me.ListBoxErr.Font = New System.Drawing.Font("Consolas", 8.5!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ListBoxErr.FormattingEnabled = True
         Me.ListBoxErr.HorizontalScrollbar = True
-        Me.ListBoxErr.Location = New System.Drawing.Point(2, 4)
-        Me.ListBoxErr.Margin = New System.Windows.Forms.Padding(2)
+        Me.ListBoxErr.ItemHeight = 20
+        Me.ListBoxErr.Location = New System.Drawing.Point(3, 6)
         Me.ListBoxErr.Name = "ListBoxErr"
         Me.ListBoxErr.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple
-        Me.ListBoxErr.Size = New System.Drawing.Size(901, 121)
+        Me.ListBoxErr.Size = New System.Drawing.Size(1350, 184)
         Me.ListBoxErr.TabIndex = 27
         '
         'TextBoxVeh
@@ -1061,7 +1046,7 @@ Partial Class F_Main
         Me.TextBoxVeh.Location = New System.Drawing.Point(98, 19)
         Me.TextBoxVeh.Margin = New System.Windows.Forms.Padding(2)
         Me.TextBoxVeh.Name = "TextBoxVeh"
-        Me.TextBoxVeh.Size = New System.Drawing.Size(506, 20)
+        Me.TextBoxVeh.Size = New System.Drawing.Size(506, 26)
         Me.TextBoxVeh.TabIndex = 23
         '
         'TabControl1
@@ -1070,10 +1055,11 @@ Partial Class F_Main
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.TabControl1.Controls.Add(Me.TPMain)
         Me.TabControl1.Controls.Add(Me.TPCriteria)
-        Me.TabControl1.Location = New System.Drawing.Point(8, 72)
+        Me.TabControl1.Location = New System.Drawing.Point(12, 111)
+        Me.TabControl1.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TabControl1.Name = "TabControl1"
         Me.TabControl1.SelectedIndex = 0
-        Me.TabControl1.Size = New System.Drawing.Size(913, 529)
+        Me.TabControl1.Size = New System.Drawing.Size(1370, 814)
         Me.TabControl1.TabIndex = 35
         '
         'TPMain
@@ -1083,10 +1069,11 @@ Partial Class F_Main
         Me.TPMain.Controls.Add(Me.GroupBoxJob)
         Me.TPMain.Controls.Add(Me.GroupBox1)
         Me.TPMain.Controls.Add(Me.GroupBoxInput)
-        Me.TPMain.Location = New System.Drawing.Point(4, 22)
+        Me.TPMain.Location = New System.Drawing.Point(4, 29)
+        Me.TPMain.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TPMain.Name = "TPMain"
-        Me.TPMain.Padding = New System.Windows.Forms.Padding(3)
-        Me.TPMain.Size = New System.Drawing.Size(905, 503)
+        Me.TPMain.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.TPMain.Size = New System.Drawing.Size(1362, 781)
         Me.TPMain.TabIndex = 0
         Me.TPMain.Text = "Main"
         Me.TPMain.UseVisualStyleBackColor = True
@@ -1097,10 +1084,9 @@ Partial Class F_Main
         Me.ButtonGenVECTO.Enabled = False
         Me.ButtonGenVECTO.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ButtonGenVECTO.Image = Global.AirDrag.My.Resources.Resources.Play
-        Me.ButtonGenVECTO.Location = New System.Drawing.Point(831, 418)
-        Me.ButtonGenVECTO.Margin = New System.Windows.Forms.Padding(2)
+        Me.ButtonGenVECTO.Location = New System.Drawing.Point(1246, 643)
         Me.ButtonGenVECTO.Name = "ButtonGenVECTO"
-        Me.ButtonGenVECTO.Size = New System.Drawing.Size(60, 80)
+        Me.ButtonGenVECTO.Size = New System.Drawing.Size(90, 123)
         Me.ButtonGenVECTO.TabIndex = 36
         Me.ButtonGenVECTO.Text = "Generate VECTO Input"
         Me.ButtonGenVECTO.TextAlign = System.Drawing.ContentAlignment.BottomCenter
@@ -1111,9 +1097,11 @@ Partial Class F_Main
         '
         Me.GroupBox4.Controls.Add(Me.GroupBox3)
         Me.GroupBox4.Controls.Add(Me.GroupBox2)
-        Me.GroupBox4.Location = New System.Drawing.Point(182, 157)
+        Me.GroupBox4.Location = New System.Drawing.Point(273, 242)
+        Me.GroupBox4.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox4.Name = "GroupBox4"
-        Me.GroupBox4.Size = New System.Drawing.Size(560, 70)
+        Me.GroupBox4.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox4.Size = New System.Drawing.Size(840, 108)
         Me.GroupBox4.TabIndex = 35
         Me.GroupBox4.TabStop = False
         Me.GroupBox4.Text = "Calibration results"
@@ -1126,15 +1114,18 @@ Partial Class F_Main
         Me.GroupBox2.Controls.Add(Me.Label15)
         Me.GroupBox2.Controls.Add(Me.Label7)
         Me.GroupBox2.Controls.Add(Me.TextBoxRAirPos)
-        Me.GroupBox2.Location = New System.Drawing.Point(147, 18)
+        Me.GroupBox2.Location = New System.Drawing.Point(220, 28)
+        Me.GroupBox2.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(405, 46)
+        Me.GroupBox2.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox2.Size = New System.Drawing.Size(608, 71)
         Me.GroupBox2.TabIndex = 34
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "From high speed test"
         '
         'TPCriteria
         '
+        Me.TPCriteria.Controls.Add(Me.cbUse2ndAmdm)
         Me.TPCriteria.Controls.Add(Me.GroupBox16)
         Me.TPCriteria.Controls.Add(Me.GroupBox5)
         Me.TPCriteria.Controls.Add(Me.GroupBox7)
@@ -1142,10 +1133,11 @@ Partial Class F_Main
         Me.TPCriteria.Controls.Add(Me.GroupBox9)
         Me.TPCriteria.Controls.Add(Me.GroupBox14)
         Me.TPCriteria.Controls.Add(Me.GroupBox10)
-        Me.TPCriteria.Location = New System.Drawing.Point(4, 22)
+        Me.TPCriteria.Location = New System.Drawing.Point(4, 29)
+        Me.TPCriteria.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TPCriteria.Name = "TPCriteria"
-        Me.TPCriteria.Padding = New System.Windows.Forms.Padding(3)
-        Me.TPCriteria.Size = New System.Drawing.Size(905, 503)
+        Me.TPCriteria.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.TPCriteria.Size = New System.Drawing.Size(1362, 781)
         Me.TPCriteria.TabIndex = 1
         Me.TPCriteria.Text = "Criteria"
         Me.TPCriteria.UseVisualStyleBackColor = True
@@ -1154,9 +1146,11 @@ Partial Class F_Main
         '
         Me.GroupBox16.Controls.Add(Me.GroupBox6)
         Me.GroupBox16.Controls.Add(Me.GroupBox8)
-        Me.GroupBox16.Location = New System.Drawing.Point(681, 107)
+        Me.GroupBox16.Location = New System.Drawing.Point(1022, 165)
+        Me.GroupBox16.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox16.Name = "GroupBox16"
-        Me.GroupBox16.Size = New System.Drawing.Size(219, 86)
+        Me.GroupBox16.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox16.Size = New System.Drawing.Size(328, 132)
         Me.GroupBox16.TabIndex = 97
         Me.GroupBox16.TabStop = False
         '
@@ -1164,9 +1158,11 @@ Partial Class F_Main
         '
         Me.GroupBox6.Controls.Add(Me.ButtonModeDec)
         Me.GroupBox6.Controls.Add(Me.ButtonModeEng)
-        Me.GroupBox6.Location = New System.Drawing.Point(6, 6)
+        Me.GroupBox6.Location = New System.Drawing.Point(9, 9)
+        Me.GroupBox6.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox6.Name = "GroupBox6"
-        Me.GroupBox6.Size = New System.Drawing.Size(97, 77)
+        Me.GroupBox6.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox6.Size = New System.Drawing.Size(146, 118)
         Me.GroupBox6.TabIndex = 95
         Me.GroupBox6.TabStop = False
         Me.GroupBox6.Text = "Mode selection"
@@ -1174,9 +1170,10 @@ Partial Class F_Main
         'ButtonModeDec
         '
         Me.ButtonModeDec.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonModeDec.Location = New System.Drawing.Point(6, 45)
+        Me.ButtonModeDec.Location = New System.Drawing.Point(9, 69)
+        Me.ButtonModeDec.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.ButtonModeDec.Name = "ButtonModeDec"
-        Me.ButtonModeDec.Size = New System.Drawing.Size(86, 27)
+        Me.ButtonModeDec.Size = New System.Drawing.Size(129, 42)
         Me.ButtonModeDec.TabIndex = 93
         Me.ButtonModeDec.Text = "Declaration"
         Me.ButtonModeDec.UseVisualStyleBackColor = True
@@ -1184,9 +1181,10 @@ Partial Class F_Main
         'ButtonModeEng
         '
         Me.ButtonModeEng.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.ButtonModeEng.Location = New System.Drawing.Point(6, 19)
+        Me.ButtonModeEng.Location = New System.Drawing.Point(9, 29)
+        Me.ButtonModeEng.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.ButtonModeEng.Name = "ButtonModeEng"
-        Me.ButtonModeEng.Size = New System.Drawing.Size(86, 27)
+        Me.ButtonModeEng.Size = New System.Drawing.Size(129, 42)
         Me.ButtonModeEng.TabIndex = 92
         Me.ButtonModeEng.Text = "Engineering"
         Me.ButtonModeEng.UseVisualStyleBackColor = True
@@ -1195,9 +1193,11 @@ Partial Class F_Main
         '
         Me.GroupBox8.Controls.Add(Me.ButtonCrtExport)
         Me.GroupBox8.Controls.Add(Me.ButtonCrtImport)
-        Me.GroupBox8.Location = New System.Drawing.Point(109, 6)
+        Me.GroupBox8.Location = New System.Drawing.Point(164, 9)
+        Me.GroupBox8.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox8.Name = "GroupBox8"
-        Me.GroupBox8.Size = New System.Drawing.Size(105, 77)
+        Me.GroupBox8.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox8.Size = New System.Drawing.Size(158, 118)
         Me.GroupBox8.TabIndex = 96
         Me.GroupBox8.TabStop = False
         Me.GroupBox8.Text = "Criteria operations"
@@ -1206,9 +1206,10 @@ Partial Class F_Main
         '
         Me.ButtonCrtExport.Image = Global.AirDrag.My.Resources.Resources.Speichern_unter_klein
         Me.ButtonCrtExport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.ButtonCrtExport.Location = New System.Drawing.Point(6, 45)
+        Me.ButtonCrtExport.Location = New System.Drawing.Point(9, 69)
+        Me.ButtonCrtExport.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.ButtonCrtExport.Name = "ButtonCrtExport"
-        Me.ButtonCrtExport.Size = New System.Drawing.Size(80, 27)
+        Me.ButtonCrtExport.Size = New System.Drawing.Size(120, 42)
         Me.ButtonCrtExport.TabIndex = 86
         Me.ButtonCrtExport.Text = " Export"
         Me.ButtonCrtExport.UseVisualStyleBackColor = True
@@ -1217,9 +1218,10 @@ Partial Class F_Main
         '
         Me.ButtonCrtImport.Image = Global.AirDrag.My.Resources.Resources.Öffnen
         Me.ButtonCrtImport.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.ButtonCrtImport.Location = New System.Drawing.Point(6, 19)
+        Me.ButtonCrtImport.Location = New System.Drawing.Point(9, 29)
+        Me.ButtonCrtImport.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.ButtonCrtImport.Name = "ButtonCrtImport"
-        Me.ButtonCrtImport.Size = New System.Drawing.Size(80, 27)
+        Me.ButtonCrtImport.Size = New System.Drawing.Size(120, 42)
         Me.ButtonCrtImport.TabIndex = 87
         Me.ButtonCrtImport.Text = "Import"
         Me.ButtonCrtImport.UseVisualStyleBackColor = True
@@ -1235,9 +1237,11 @@ Partial Class F_Main
         Me.GroupBox5.Controls.Add(Me.LB_slope_max)
         Me.GroupBox5.Controls.Add(Me.Label52)
         Me.GroupBox5.Controls.Add(Me.TB_slope_max)
-        Me.GroupBox5.Location = New System.Drawing.Point(681, 10)
+        Me.GroupBox5.Location = New System.Drawing.Point(1022, 15)
+        Me.GroupBox5.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox5.Name = "GroupBox5"
-        Me.GroupBox5.Size = New System.Drawing.Size(219, 95)
+        Me.GroupBox5.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox5.Size = New System.Drawing.Size(328, 146)
         Me.GroupBox5.TabIndex = 91
         Me.GroupBox5.TabStop = False
         Me.GroupBox5.Text = "Altitude profile criteria"
@@ -1245,78 +1249,87 @@ Partial Class F_Main
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(177, 48)
+        Me.Label6.Location = New System.Drawing.Point(266, 74)
+        Me.Label6.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(21, 13)
+        Me.Label6.Size = New System.Drawing.Size(30, 20)
         Me.Label6.TabIndex = 92
         Me.Label6.Text = "[m]"
         '
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(177, 22)
+        Me.Label4.Location = New System.Drawing.Point(266, 34)
+        Me.Label4.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label4.Name = "Label4"
-        Me.Label4.Size = New System.Drawing.Size(21, 13)
+        Me.Label4.Size = New System.Drawing.Size(30, 20)
         Me.Label4.TabIndex = 91
         Me.Label4.Text = "[m]"
         '
         'TB_dist_gridpoints_max
         '
-        Me.TB_dist_gridpoints_max.Location = New System.Drawing.Point(129, 19)
+        Me.TB_dist_gridpoints_max.Location = New System.Drawing.Point(194, 29)
+        Me.TB_dist_gridpoints_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_dist_gridpoints_max.Name = "TB_dist_gridpoints_max"
-        Me.TB_dist_gridpoints_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_dist_gridpoints_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_dist_gridpoints_max.TabIndex = 87
         Me.TB_dist_gridpoints_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_dist_grid_ms_max
         '
         Me.LB_dist_grid_ms_max.AutoSize = True
-        Me.LB_dist_grid_ms_max.Location = New System.Drawing.Point(7, 48)
+        Me.LB_dist_grid_ms_max.Location = New System.Drawing.Point(10, 74)
+        Me.LB_dist_grid_ms_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_dist_grid_ms_max.Name = "LB_dist_grid_ms_max"
-        Me.LB_dist_grid_ms_max.Size = New System.Drawing.Size(90, 13)
+        Me.LB_dist_grid_ms_max.Size = New System.Drawing.Size(137, 20)
         Me.LB_dist_grid_ms_max.TabIndex = 90
         Me.LB_dist_grid_ms_max.Text = "dist_grid_ms_max"
         '
         'LB_dist_gridpoints_max
         '
         Me.LB_dist_gridpoints_max.AutoSize = True
-        Me.LB_dist_gridpoints_max.Location = New System.Drawing.Point(7, 22)
+        Me.LB_dist_gridpoints_max.Location = New System.Drawing.Point(10, 34)
+        Me.LB_dist_gridpoints_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_dist_gridpoints_max.Name = "LB_dist_gridpoints_max"
-        Me.LB_dist_gridpoints_max.Size = New System.Drawing.Size(99, 13)
+        Me.LB_dist_gridpoints_max.Size = New System.Drawing.Size(150, 20)
         Me.LB_dist_gridpoints_max.TabIndex = 88
         Me.LB_dist_gridpoints_max.Text = "dist_gridpoints_max"
         '
         'TB_dist_grid_ms_max
         '
-        Me.TB_dist_grid_ms_max.Location = New System.Drawing.Point(129, 45)
+        Me.TB_dist_grid_ms_max.Location = New System.Drawing.Point(194, 69)
+        Me.TB_dist_grid_ms_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_dist_grid_ms_max.Name = "TB_dist_grid_ms_max"
-        Me.TB_dist_grid_ms_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_dist_grid_ms_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_dist_grid_ms_max.TabIndex = 89
         Me.TB_dist_grid_ms_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_slope_max
         '
         Me.LB_slope_max.AutoSize = True
-        Me.LB_slope_max.Location = New System.Drawing.Point(7, 74)
+        Me.LB_slope_max.Location = New System.Drawing.Point(10, 114)
+        Me.LB_slope_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_slope_max.Name = "LB_slope_max"
-        Me.LB_slope_max.Size = New System.Drawing.Size(57, 13)
+        Me.LB_slope_max.Size = New System.Drawing.Size(85, 20)
         Me.LB_slope_max.TabIndex = 69
         Me.LB_slope_max.Text = "slope_max"
         '
         'Label52
         '
         Me.Label52.AutoSize = True
-        Me.Label52.Location = New System.Drawing.Point(178, 74)
+        Me.Label52.Location = New System.Drawing.Point(267, 114)
+        Me.Label52.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label52.Name = "Label52"
-        Me.Label52.Size = New System.Drawing.Size(21, 13)
+        Me.Label52.Size = New System.Drawing.Size(31, 20)
         Me.Label52.TabIndex = 70
         Me.Label52.Text = "[%]"
         '
         'TB_slope_max
         '
-        Me.TB_slope_max.Location = New System.Drawing.Point(129, 71)
+        Me.TB_slope_max.Location = New System.Drawing.Point(194, 109)
+        Me.TB_slope_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_slope_max.Name = "TB_slope_max"
-        Me.TB_slope_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_slope_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_slope_max.TabIndex = 68
         Me.TB_slope_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1337,9 +1350,11 @@ Partial Class F_Main
         Me.GroupBox7.Controls.Add(Me.TB_length_MS_max)
         Me.GroupBox7.Controls.Add(Me.Label65)
         Me.GroupBox7.Controls.Add(Me.Label54)
-        Me.GroupBox7.Location = New System.Drawing.Point(456, 6)
+        Me.GroupBox7.Location = New System.Drawing.Point(684, 9)
+        Me.GroupBox7.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox7.Name = "GroupBox7"
-        Me.GroupBox7.Size = New System.Drawing.Size(219, 152)
+        Me.GroupBox7.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox7.Size = New System.Drawing.Size(328, 234)
         Me.GroupBox7.TabIndex = 42
         Me.GroupBox7.TabStop = False
         Me.GroupBox7.Text = "Identification of measurement section"
@@ -1347,130 +1362,145 @@ Partial Class F_Main
         'Label26
         '
         Me.Label26.AutoSize = True
-        Me.Label26.Location = New System.Drawing.Point(178, 74)
+        Me.Label26.Location = New System.Drawing.Point(267, 114)
+        Me.Label26.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label26.Name = "Label26"
-        Me.Label26.Size = New System.Drawing.Size(17, 13)
+        Me.Label26.Size = New System.Drawing.Size(22, 20)
         Me.Label26.TabIndex = 46
         Me.Label26.Text = "[°]"
         '
         'LContAng
         '
         Me.LContAng.AutoSize = True
-        Me.LContAng.Location = New System.Drawing.Point(11, 74)
+        Me.LContAng.Location = New System.Drawing.Point(16, 114)
+        Me.LContAng.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LContAng.Name = "LContAng"
-        Me.LContAng.Size = New System.Drawing.Size(85, 13)
+        Me.LContAng.Size = New System.Drawing.Size(127, 20)
         Me.LContAng.TabIndex = 45
         Me.LContAng.Text = "delta_head_max"
         '
         'TB_delta_head_max
         '
-        Me.TB_delta_head_max.Location = New System.Drawing.Point(133, 71)
+        Me.TB_delta_head_max.Location = New System.Drawing.Point(200, 109)
+        Me.TB_delta_head_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_head_max.Name = "TB_delta_head_max"
-        Me.TB_delta_head_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_head_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_head_max.TabIndex = 44
         Me.TB_delta_head_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label28
         '
         Me.Label28.AutoSize = True
-        Me.Label28.Location = New System.Drawing.Point(178, 48)
+        Me.Label28.Location = New System.Drawing.Point(267, 74)
+        Me.Label28.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label28.Name = "Label28"
-        Me.Label28.Size = New System.Drawing.Size(21, 13)
+        Me.Label28.Size = New System.Drawing.Size(30, 20)
         Me.Label28.TabIndex = 43
         Me.Label28.Text = "[m]"
         '
         'LDeltaYMax
         '
         Me.LDeltaYMax.AutoSize = True
-        Me.LDeltaYMax.Location = New System.Drawing.Point(11, 48)
+        Me.LDeltaYMax.Location = New System.Drawing.Point(16, 74)
+        Me.LDeltaYMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDeltaYMax.Name = "LDeltaYMax"
-        Me.LDeltaYMax.Size = New System.Drawing.Size(101, 13)
+        Me.LDeltaYMax.Size = New System.Drawing.Size(152, 20)
         Me.LDeltaYMax.TabIndex = 42
         Me.LDeltaYMax.Text = "trigger_delta_y_max"
         '
         'TB_trigger_delta_y_max
         '
-        Me.TB_trigger_delta_y_max.Location = New System.Drawing.Point(133, 45)
+        Me.TB_trigger_delta_y_max.Location = New System.Drawing.Point(200, 69)
+        Me.TB_trigger_delta_y_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_trigger_delta_y_max.Name = "TB_trigger_delta_y_max"
-        Me.TB_trigger_delta_y_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_trigger_delta_y_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_trigger_delta_y_max.TabIndex = 41
         Me.TB_trigger_delta_y_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label30
         '
         Me.Label30.AutoSize = True
-        Me.Label30.Location = New System.Drawing.Point(178, 22)
+        Me.Label30.Location = New System.Drawing.Point(267, 34)
+        Me.Label30.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label30.Name = "Label30"
-        Me.Label30.Size = New System.Drawing.Size(21, 13)
+        Me.Label30.Size = New System.Drawing.Size(30, 20)
         Me.Label30.TabIndex = 40
         Me.Label30.Text = "[m]"
         '
         'LDeltaXMax
         '
         Me.LDeltaXMax.AutoSize = True
-        Me.LDeltaXMax.Location = New System.Drawing.Point(11, 22)
+        Me.LDeltaXMax.Location = New System.Drawing.Point(16, 34)
+        Me.LDeltaXMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDeltaXMax.Name = "LDeltaXMax"
-        Me.LDeltaXMax.Size = New System.Drawing.Size(101, 13)
+        Me.LDeltaXMax.Size = New System.Drawing.Size(152, 20)
         Me.LDeltaXMax.TabIndex = 39
         Me.LDeltaXMax.Text = "trigger_delta_x_max"
         '
         'LB_length_MS_max
         '
         Me.LB_length_MS_max.AutoSize = True
-        Me.LB_length_MS_max.Location = New System.Drawing.Point(11, 100)
+        Me.LB_length_MS_max.Location = New System.Drawing.Point(16, 154)
+        Me.LB_length_MS_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_length_MS_max.Name = "LB_length_MS_max"
-        Me.LB_length_MS_max.Size = New System.Drawing.Size(83, 13)
+        Me.LB_length_MS_max.Size = New System.Drawing.Size(124, 20)
         Me.LB_length_MS_max.TabIndex = 54
         Me.LB_length_MS_max.Text = "length_MS_max"
         '
         'LB_length_MS_min
         '
         Me.LB_length_MS_min.AutoSize = True
-        Me.LB_length_MS_min.Location = New System.Drawing.Point(11, 126)
+        Me.LB_length_MS_min.Location = New System.Drawing.Point(16, 194)
+        Me.LB_length_MS_min.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_length_MS_min.Name = "LB_length_MS_min"
-        Me.LB_length_MS_min.Size = New System.Drawing.Size(80, 13)
+        Me.LB_length_MS_min.Size = New System.Drawing.Size(120, 20)
         Me.LB_length_MS_min.TabIndex = 66
         Me.LB_length_MS_min.Text = "length_MS_min"
         '
         'TB_trigger_delta_x_max
         '
-        Me.TB_trigger_delta_x_max.Location = New System.Drawing.Point(133, 19)
+        Me.TB_trigger_delta_x_max.Location = New System.Drawing.Point(200, 29)
+        Me.TB_trigger_delta_x_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_trigger_delta_x_max.Name = "TB_trigger_delta_x_max"
-        Me.TB_trigger_delta_x_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_trigger_delta_x_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_trigger_delta_x_max.TabIndex = 38
         Me.TB_trigger_delta_x_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_length_MS_min
         '
-        Me.TB_length_MS_min.Location = New System.Drawing.Point(133, 123)
+        Me.TB_length_MS_min.Location = New System.Drawing.Point(200, 189)
+        Me.TB_length_MS_min.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_length_MS_min.Name = "TB_length_MS_min"
-        Me.TB_length_MS_min.Size = New System.Drawing.Size(45, 20)
+        Me.TB_length_MS_min.Size = New System.Drawing.Size(66, 26)
         Me.TB_length_MS_min.TabIndex = 65
         Me.TB_length_MS_min.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_length_MS_max
         '
-        Me.TB_length_MS_max.Location = New System.Drawing.Point(133, 97)
+        Me.TB_length_MS_max.Location = New System.Drawing.Point(200, 149)
+        Me.TB_length_MS_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_length_MS_max.Name = "TB_length_MS_max"
-        Me.TB_length_MS_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_length_MS_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_length_MS_max.TabIndex = 53
         Me.TB_length_MS_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label65
         '
         Me.Label65.AutoSize = True
-        Me.Label65.Location = New System.Drawing.Point(178, 100)
+        Me.Label65.Location = New System.Drawing.Point(267, 154)
+        Me.Label65.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label65.Name = "Label65"
-        Me.Label65.Size = New System.Drawing.Size(21, 13)
+        Me.Label65.Size = New System.Drawing.Size(30, 20)
         Me.Label65.TabIndex = 55
         Me.Label65.Text = "[m]"
         '
         'Label54
         '
         Me.Label54.AutoSize = True
-        Me.Label54.Location = New System.Drawing.Point(178, 126)
+        Me.Label54.Location = New System.Drawing.Point(267, 194)
+        Me.Label54.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label54.Name = "Label54"
-        Me.Label54.Size = New System.Drawing.Size(21, 13)
+        Me.Label54.Size = New System.Drawing.Size(30, 20)
         Me.Label54.TabIndex = 67
         Me.Label54.Text = "[m]"
         '
@@ -1481,9 +1511,11 @@ Partial Class F_Main
         Me.GroupBox9.Controls.Add(Me.GroupBox13)
         Me.GroupBox9.Controls.Add(Me.TBInfoCrt)
         Me.GroupBox9.Controls.Add(Me.PBInfoIconCrt)
-        Me.GroupBox9.Location = New System.Drawing.Point(6, 199)
+        Me.GroupBox9.Location = New System.Drawing.Point(9, 306)
+        Me.GroupBox9.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox9.Name = "GroupBox9"
-        Me.GroupBox9.Size = New System.Drawing.Size(894, 298)
+        Me.GroupBox9.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox9.Size = New System.Drawing.Size(1341, 458)
         Me.GroupBox9.TabIndex = 44
         Me.GroupBox9.TabStop = False
         Me.GroupBox9.Text = "Dataset validity criteria"
@@ -1493,9 +1525,10 @@ Partial Class F_Main
         Me.LInfoDM.AutoSize = True
         Me.LInfoDM.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.LInfoDM.ForeColor = System.Drawing.Color.Blue
-        Me.LInfoDM.Location = New System.Drawing.Point(223, 279)
+        Me.LInfoDM.Location = New System.Drawing.Point(334, 429)
+        Me.LInfoDM.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LInfoDM.Name = "LInfoDM"
-        Me.LInfoDM.Size = New System.Drawing.Size(350, 13)
+        Me.LInfoDM.Size = New System.Drawing.Size(515, 20)
         Me.LInfoDM.TabIndex = 84
         Me.LInfoDM.Text = "* Varies depending on vehicle group, see info box for details"
         '
@@ -1506,9 +1539,11 @@ Partial Class F_Main
         Me.GroupBox15.Controls.Add(Me.GroupBox12)
         Me.GroupBox15.Controls.Add(Me.GroupBox11)
         Me.GroupBox15.Controls.Add(Me.Label79)
-        Me.GroupBox15.Location = New System.Drawing.Point(223, 19)
+        Me.GroupBox15.Location = New System.Drawing.Point(334, 29)
+        Me.GroupBox15.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox15.Name = "GroupBox15"
-        Me.GroupBox15.Size = New System.Drawing.Size(663, 245)
+        Me.GroupBox15.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox15.Size = New System.Drawing.Size(994, 377)
         Me.GroupBox15.TabIndex = 81
         Me.GroupBox15.TabStop = False
         Me.GroupBox15.Text = "Low and high speed test"
@@ -1516,17 +1551,19 @@ Partial Class F_Main
         'LLengCrit
         '
         Me.LLengCrit.AutoSize = True
-        Me.LLengCrit.Location = New System.Drawing.Point(6, 22)
+        Me.LLengCrit.Location = New System.Drawing.Point(9, 34)
+        Me.LLengCrit.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LLengCrit.Name = "LLengCrit"
-        Me.LLengCrit.Size = New System.Drawing.Size(47, 13)
+        Me.LLengCrit.Size = New System.Drawing.Size(69, 20)
         Me.LLengCrit.TabIndex = 80
         Me.LLengCrit.Text = "leng_crit"
         '
         'TB_leng_crit
         '
-        Me.TB_leng_crit.Location = New System.Drawing.Point(134, 19)
+        Me.TB_leng_crit.Location = New System.Drawing.Point(201, 29)
+        Me.TB_leng_crit.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_leng_crit.Name = "TB_leng_crit"
-        Me.TB_leng_crit.Size = New System.Drawing.Size(45, 20)
+        Me.TB_leng_crit.Size = New System.Drawing.Size(66, 26)
         Me.TB_leng_crit.TabIndex = 79
         Me.TB_leng_crit.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -1566,296 +1603,342 @@ Partial Class F_Main
         Me.GroupBox12.Controls.Add(Me.LB_v_wind_1s_max_HS)
         Me.GroupBox12.Controls.Add(Me.LB_v_veh_avg_min_HS)
         Me.GroupBox12.Controls.Add(Me.Label61)
-        Me.GroupBox12.Location = New System.Drawing.Point(223, 43)
+        Me.GroupBox12.Location = New System.Drawing.Point(334, 66)
+        Me.GroupBox12.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox12.Name = "GroupBox12"
-        Me.GroupBox12.Size = New System.Drawing.Size(434, 200)
+        Me.GroupBox12.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox12.Size = New System.Drawing.Size(651, 308)
         Me.GroupBox12.TabIndex = 78
         Me.GroupBox12.TabStop = False
         Me.GroupBox12.Text = "High speed test"
         '
+        'LStar2
+        '
+        Me.LStar2.AutoSize = True
+        Me.LStar2.ForeColor = System.Drawing.Color.Blue
+        Me.LStar2.Location = New System.Drawing.Point(162, 151)
+        Me.LStar2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.LStar2.Name = "LStar2"
+        Me.LStar2.Size = New System.Drawing.Size(15, 20)
+        Me.LStar2.TabIndex = 104
+        Me.LStar2.Text = "*"
+        '
         'Label21
         '
         Me.Label21.AutoSize = True
-        Me.Label21.Location = New System.Drawing.Point(389, 99)
+        Me.Label21.Location = New System.Drawing.Point(584, 152)
+        Me.Label21.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label21.Name = "Label21"
-        Me.Label21.Size = New System.Drawing.Size(16, 13)
+        Me.Label21.Size = New System.Drawing.Size(22, 20)
         Me.Label21.TabIndex = 87
         Me.Label21.Text = "[-]"
         '
         'Label11
         '
         Me.Label11.AutoSize = True
-        Me.Label11.Location = New System.Drawing.Point(387, 47)
+        Me.Label11.Location = New System.Drawing.Point(580, 72)
+        Me.Label11.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label11.Name = "Label11"
-        Me.Label11.Size = New System.Drawing.Size(38, 13)
+        Me.Label11.Size = New System.Drawing.Size(51, 20)
         Me.Label11.TabIndex = 103
         Me.Label11.Text = "[km/h]"
         '
         'Label20
         '
         Me.Label20.AutoSize = True
-        Me.Label20.Location = New System.Drawing.Point(389, 73)
+        Me.Label20.Location = New System.Drawing.Point(584, 112)
+        Me.Label20.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label20.Name = "Label20"
-        Me.Label20.Size = New System.Drawing.Size(16, 13)
+        Me.Label20.Size = New System.Drawing.Size(22, 20)
         Me.Label20.TabIndex = 86
         Me.Label20.Text = "[-]"
         '
         'TB_delta_v_avg_min_HS
         '
-        Me.TB_delta_v_avg_min_HS.Location = New System.Drawing.Point(342, 44)
+        Me.TB_delta_v_avg_min_HS.Location = New System.Drawing.Point(513, 68)
+        Me.TB_delta_v_avg_min_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_v_avg_min_HS.Name = "TB_delta_v_avg_min_HS"
-        Me.TB_delta_v_avg_min_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_v_avg_min_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_v_avg_min_HS.TabIndex = 102
         Me.TB_delta_v_avg_min_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LDsMinHeadHS
         '
         Me.LDsMinHeadHS.AutoSize = True
-        Me.LDsMinHeadHS.Location = New System.Drawing.Point(220, 99)
+        Me.LDsMinHeadHS.Location = New System.Drawing.Point(330, 152)
+        Me.LDsMinHeadHS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDsMinHeadHS.Name = "LDsMinHeadHS"
-        Me.LDsMinHeadHS.Size = New System.Drawing.Size(117, 13)
+        Me.LDsMinHeadHS.Size = New System.Drawing.Size(177, 20)
         Me.LDsMinHeadHS.TabIndex = 51
         Me.LDsMinHeadHS.Text = "segruns_min_head_HS"
         '
         'LB_delta_v_avg_min_HS
         '
         Me.LB_delta_v_avg_min_HS.AutoSize = True
-        Me.LB_delta_v_avg_min_HS.Location = New System.Drawing.Point(220, 47)
+        Me.LB_delta_v_avg_min_HS.Location = New System.Drawing.Point(330, 72)
+        Me.LB_delta_v_avg_min_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_delta_v_avg_min_HS.Name = "LB_delta_v_avg_min_HS"
-        Me.LB_delta_v_avg_min_HS.Size = New System.Drawing.Size(109, 13)
+        Me.LB_delta_v_avg_min_HS.Size = New System.Drawing.Size(160, 20)
         Me.LB_delta_v_avg_min_HS.TabIndex = 101
         Me.LB_delta_v_avg_min_HS.Text = "delta_v_avg_min_HS"
         '
         'TB_segruns_min_head_HS
         '
-        Me.TB_segruns_min_head_HS.Location = New System.Drawing.Point(342, 96)
+        Me.TB_segruns_min_head_HS.Location = New System.Drawing.Point(513, 148)
+        Me.TB_segruns_min_head_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_segruns_min_head_HS.Name = "TB_segruns_min_head_HS"
-        Me.TB_segruns_min_head_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_segruns_min_head_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_segruns_min_head_HS.TabIndex = 50
         Me.TB_segruns_min_head_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label10
         '
         Me.Label10.AutoSize = True
-        Me.Label10.Location = New System.Drawing.Point(173, 98)
+        Me.Label10.Location = New System.Drawing.Point(260, 151)
+        Me.Label10.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label10.Name = "Label10"
-        Me.Label10.Size = New System.Drawing.Size(38, 13)
+        Me.Label10.Size = New System.Drawing.Size(51, 20)
         Me.Label10.TabIndex = 100
         Me.Label10.Text = "[km/h]"
         '
         'LDsMinHS
         '
         Me.LDsMinHS.AutoSize = True
-        Me.LDsMinHS.Location = New System.Drawing.Point(220, 73)
+        Me.LDsMinHS.Location = New System.Drawing.Point(330, 112)
+        Me.LDsMinHS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDsMinHS.Name = "LDsMinHS"
-        Me.LDsMinHS.Size = New System.Drawing.Size(87, 13)
+        Me.LDsMinHS.Size = New System.Drawing.Size(132, 20)
         Me.LDsMinHS.TabIndex = 48
         Me.LDsMinHS.Text = "segruns_min_HS"
         '
         'TB_segruns_min_HS
         '
-        Me.TB_segruns_min_HS.Location = New System.Drawing.Point(342, 70)
+        Me.TB_segruns_min_HS.Location = New System.Drawing.Point(513, 108)
+        Me.TB_segruns_min_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_segruns_min_HS.Name = "TB_segruns_min_HS"
-        Me.TB_segruns_min_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_segruns_min_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_segruns_min_HS.TabIndex = 47
         Me.TB_segruns_min_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_v_veh_avg_max_HS
         '
-        Me.TB_v_veh_avg_max_HS.Location = New System.Drawing.Point(128, 95)
+        Me.TB_v_veh_avg_max_HS.Location = New System.Drawing.Point(192, 146)
+        Me.TB_v_veh_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_avg_max_HS.Name = "TB_v_veh_avg_max_HS"
-        Me.TB_v_veh_avg_max_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_avg_max_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_avg_max_HS.TabIndex = 99
         Me.TB_v_veh_avg_max_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_v_veh_avg_max_HS
         '
         Me.LB_v_veh_avg_max_HS.AutoSize = True
-        Me.LB_v_veh_avg_max_HS.Location = New System.Drawing.Point(6, 98)
+        Me.LB_v_veh_avg_max_HS.Location = New System.Drawing.Point(9, 151)
+        Me.LB_v_veh_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_avg_max_HS.Name = "LB_v_veh_avg_max_HS"
-        Me.LB_v_veh_avg_max_HS.Size = New System.Drawing.Size(107, 13)
+        Me.LB_v_veh_avg_max_HS.Size = New System.Drawing.Size(154, 20)
         Me.LB_v_veh_avg_max_HS.TabIndex = 98
         Me.LB_v_veh_avg_max_HS.Text = "v_veh_avg_max_HS"
         '
         'Label5
         '
         Me.Label5.AutoSize = True
-        Me.Label5.Location = New System.Drawing.Point(173, 177)
+        Me.Label5.Location = New System.Drawing.Point(260, 272)
+        Me.Label5.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label5.Name = "Label5"
-        Me.Label5.Size = New System.Drawing.Size(16, 13)
+        Me.Label5.Size = New System.Drawing.Size(22, 20)
         Me.Label5.TabIndex = 97
         Me.Label5.Text = "[-]"
         '
         'TB_delta_n_ec_HS
         '
-        Me.TB_delta_n_ec_HS.Location = New System.Drawing.Point(128, 174)
+        Me.TB_delta_n_ec_HS.Location = New System.Drawing.Point(192, 268)
+        Me.TB_delta_n_ec_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_n_ec_HS.Name = "TB_delta_n_ec_HS"
-        Me.TB_delta_n_ec_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_n_ec_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_n_ec_HS.TabIndex = 96
         Me.TB_delta_n_ec_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_delta_n_ec_HS
         '
         Me.LB_delta_n_ec_HS.AutoSize = True
-        Me.LB_delta_n_ec_HS.Location = New System.Drawing.Point(6, 177)
+        Me.LB_delta_n_ec_HS.Location = New System.Drawing.Point(9, 272)
+        Me.LB_delta_n_ec_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_delta_n_ec_HS.Name = "LB_delta_n_ec_HS"
-        Me.LB_delta_n_ec_HS.Size = New System.Drawing.Size(87, 13)
+        Me.LB_delta_n_ec_HS.Size = New System.Drawing.Size(130, 20)
         Me.LB_delta_n_ec_HS.TabIndex = 95
         Me.LB_delta_n_ec_HS.Text = "delta_n_eng_HS"
         '
         'Label74
         '
         Me.Label74.AutoSize = True
-        Me.Label74.Location = New System.Drawing.Point(173, 151)
+        Me.Label74.Location = New System.Drawing.Point(260, 232)
+        Me.Label74.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label74.Name = "Label74"
-        Me.Label74.Size = New System.Drawing.Size(16, 13)
+        Me.Label74.Size = New System.Drawing.Size(22, 20)
         Me.Label74.TabIndex = 94
         Me.Label74.Text = "[-]"
         '
         'TB_tq_sum_1s_delta_HS
         '
-        Me.TB_tq_sum_1s_delta_HS.Location = New System.Drawing.Point(128, 148)
+        Me.TB_tq_sum_1s_delta_HS.Location = New System.Drawing.Point(192, 228)
+        Me.TB_tq_sum_1s_delta_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_tq_sum_1s_delta_HS.Name = "TB_tq_sum_1s_delta_HS"
-        Me.TB_tq_sum_1s_delta_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_tq_sum_1s_delta_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_tq_sum_1s_delta_HS.TabIndex = 93
         Me.TB_tq_sum_1s_delta_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_tq_sum_1s_delta_HS
         '
         Me.LB_tq_sum_1s_delta_HS.AutoSize = True
-        Me.LB_tq_sum_1s_delta_HS.Location = New System.Drawing.Point(6, 151)
+        Me.LB_tq_sum_1s_delta_HS.Location = New System.Drawing.Point(9, 232)
+        Me.LB_tq_sum_1s_delta_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_tq_sum_1s_delta_HS.Name = "LB_tq_sum_1s_delta_HS"
-        Me.LB_tq_sum_1s_delta_HS.Size = New System.Drawing.Size(108, 13)
+        Me.LB_tq_sum_1s_delta_HS.Size = New System.Drawing.Size(164, 20)
         Me.LB_tq_sum_1s_delta_HS.TabIndex = 92
         Me.LB_tq_sum_1s_delta_HS.Text = "tq_sum_1s_delta_HS"
         '
         'Label76
         '
         Me.Label76.AutoSize = True
-        Me.Label76.Location = New System.Drawing.Point(173, 125)
+        Me.Label76.Location = New System.Drawing.Point(260, 192)
+        Me.Label76.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label76.Name = "Label76"
-        Me.Label76.Size = New System.Drawing.Size(38, 13)
+        Me.Label76.Size = New System.Drawing.Size(51, 20)
         Me.Label76.TabIndex = 91
         Me.Label76.Text = "[km/h]"
         '
         'TB_v_veh_1s_delta_HS
         '
-        Me.TB_v_veh_1s_delta_HS.Location = New System.Drawing.Point(128, 122)
+        Me.TB_v_veh_1s_delta_HS.Location = New System.Drawing.Point(192, 188)
+        Me.TB_v_veh_1s_delta_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_1s_delta_HS.Name = "TB_v_veh_1s_delta_HS"
-        Me.TB_v_veh_1s_delta_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_1s_delta_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_1s_delta_HS.TabIndex = 90
         Me.TB_v_veh_1s_delta_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_v_veh_1s_delta_HS
         '
         Me.LB_v_veh_1s_delta_HS.AutoSize = True
-        Me.LB_v_veh_1s_delta_HS.Location = New System.Drawing.Point(6, 125)
+        Me.LB_v_veh_1s_delta_HS.Location = New System.Drawing.Point(9, 192)
+        Me.LB_v_veh_1s_delta_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_1s_delta_HS.Name = "LB_v_veh_1s_delta_HS"
-        Me.LB_v_veh_1s_delta_HS.Size = New System.Drawing.Size(104, 13)
+        Me.LB_v_veh_1s_delta_HS.Size = New System.Drawing.Size(152, 20)
         Me.LB_v_veh_1s_delta_HS.TabIndex = 89
         Me.LB_v_veh_1s_delta_HS.Text = "v_veh_1s_delta_HS"
         '
         'Label62
         '
         Me.Label62.AutoSize = True
-        Me.Label62.Location = New System.Drawing.Point(387, 21)
+        Me.Label62.Location = New System.Drawing.Point(580, 32)
+        Me.Label62.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label62.Name = "Label62"
-        Me.Label62.Size = New System.Drawing.Size(17, 13)
+        Me.Label62.Size = New System.Drawing.Size(22, 20)
         Me.Label62.TabIndex = 88
         Me.Label62.Text = "[°]"
         '
         'TB_beta_avg_max_HS
         '
-        Me.TB_beta_avg_max_HS.Location = New System.Drawing.Point(342, 18)
+        Me.TB_beta_avg_max_HS.Location = New System.Drawing.Point(513, 28)
+        Me.TB_beta_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_beta_avg_max_HS.Name = "TB_beta_avg_max_HS"
-        Me.TB_beta_avg_max_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_beta_avg_max_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_beta_avg_max_HS.TabIndex = 87
         Me.TB_beta_avg_max_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_beta_avg_max_HS
         '
         Me.LB_beta_avg_max_HS.AutoSize = True
-        Me.LB_beta_avg_max_HS.Location = New System.Drawing.Point(220, 21)
+        Me.LB_beta_avg_max_HS.Location = New System.Drawing.Point(330, 32)
+        Me.LB_beta_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_beta_avg_max_HS.Name = "LB_beta_avg_max_HS"
-        Me.LB_beta_avg_max_HS.Size = New System.Drawing.Size(98, 13)
+        Me.LB_beta_avg_max_HS.Size = New System.Drawing.Size(145, 20)
         Me.LB_beta_avg_max_HS.TabIndex = 86
         Me.LB_beta_avg_max_HS.Text = "beta_avg_max_HS"
         '
         'LB_v_wind_avg_max_HS
         '
         Me.LB_v_wind_avg_max_HS.AutoSize = True
-        Me.LB_v_wind_avg_max_HS.Location = New System.Drawing.Point(6, 21)
+        Me.LB_v_wind_avg_max_HS.Location = New System.Drawing.Point(9, 32)
+        Me.LB_v_wind_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_wind_avg_max_HS.Name = "LB_v_wind_avg_max_HS"
-        Me.LB_v_wind_avg_max_HS.Size = New System.Drawing.Size(111, 13)
+        Me.LB_v_wind_avg_max_HS.Size = New System.Drawing.Size(161, 20)
         Me.LB_v_wind_avg_max_HS.TabIndex = 78
         Me.LB_v_wind_avg_max_HS.Text = "v_wind_avg_max_HS"
         '
         'Label57
         '
         Me.Label57.AutoSize = True
-        Me.Label57.Location = New System.Drawing.Point(173, 73)
+        Me.Label57.Location = New System.Drawing.Point(260, 112)
+        Me.Label57.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label57.Name = "Label57"
-        Me.Label57.Size = New System.Drawing.Size(38, 13)
+        Me.Label57.Size = New System.Drawing.Size(51, 20)
         Me.Label57.TabIndex = 85
         Me.Label57.Text = "[km/h]"
         '
         'TB_v_wind_avg_max_HS
         '
-        Me.TB_v_wind_avg_max_HS.Location = New System.Drawing.Point(128, 18)
+        Me.TB_v_wind_avg_max_HS.Location = New System.Drawing.Point(192, 28)
+        Me.TB_v_wind_avg_max_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_wind_avg_max_HS.Name = "TB_v_wind_avg_max_HS"
-        Me.TB_v_wind_avg_max_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_wind_avg_max_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_wind_avg_max_HS.TabIndex = 77
         Me.TB_v_wind_avg_max_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label58
         '
         Me.Label58.AutoSize = True
-        Me.Label58.Location = New System.Drawing.Point(173, 21)
+        Me.Label58.Location = New System.Drawing.Point(260, 32)
+        Me.Label58.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label58.Name = "Label58"
-        Me.Label58.Size = New System.Drawing.Size(31, 13)
+        Me.Label58.Size = New System.Drawing.Size(42, 20)
         Me.Label58.TabIndex = 79
         Me.Label58.Text = "[m/s]"
         '
         'TB_v_veh_avg_min_HS
         '
-        Me.TB_v_veh_avg_min_HS.Location = New System.Drawing.Point(128, 70)
+        Me.TB_v_veh_avg_min_HS.Location = New System.Drawing.Point(192, 108)
+        Me.TB_v_veh_avg_min_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_avg_min_HS.Name = "TB_v_veh_avg_min_HS"
-        Me.TB_v_veh_avg_min_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_avg_min_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_avg_min_HS.TabIndex = 84
         Me.TB_v_veh_avg_min_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_v_wind_1s_max_HS
         '
-        Me.TB_v_wind_1s_max_HS.Location = New System.Drawing.Point(128, 44)
+        Me.TB_v_wind_1s_max_HS.Location = New System.Drawing.Point(192, 68)
+        Me.TB_v_wind_1s_max_HS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_wind_1s_max_HS.Name = "TB_v_wind_1s_max_HS"
-        Me.TB_v_wind_1s_max_HS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_wind_1s_max_HS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_wind_1s_max_HS.TabIndex = 80
         Me.TB_v_wind_1s_max_HS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_v_wind_1s_max_HS
         '
         Me.LB_v_wind_1s_max_HS.AutoSize = True
-        Me.LB_v_wind_1s_max_HS.Location = New System.Drawing.Point(6, 47)
+        Me.LB_v_wind_1s_max_HS.Location = New System.Drawing.Point(9, 72)
+        Me.LB_v_wind_1s_max_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_wind_1s_max_HS.Name = "LB_v_wind_1s_max_HS"
-        Me.LB_v_wind_1s_max_HS.Size = New System.Drawing.Size(104, 13)
+        Me.LB_v_wind_1s_max_HS.Size = New System.Drawing.Size(153, 20)
         Me.LB_v_wind_1s_max_HS.TabIndex = 81
         Me.LB_v_wind_1s_max_HS.Text = "v_wind_1s_max_HS"
         '
         'LB_v_veh_avg_min_HS
         '
         Me.LB_v_veh_avg_min_HS.AutoSize = True
-        Me.LB_v_veh_avg_min_HS.Location = New System.Drawing.Point(6, 73)
+        Me.LB_v_veh_avg_min_HS.Location = New System.Drawing.Point(9, 112)
+        Me.LB_v_veh_avg_min_HS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_avg_min_HS.Name = "LB_v_veh_avg_min_HS"
-        Me.LB_v_veh_avg_min_HS.Size = New System.Drawing.Size(104, 13)
+        Me.LB_v_veh_avg_min_HS.Size = New System.Drawing.Size(150, 20)
         Me.LB_v_veh_avg_min_HS.TabIndex = 83
         Me.LB_v_veh_avg_min_HS.Text = "v_veh_avg_min_HS"
         '
         'Label61
         '
         Me.Label61.AutoSize = True
-        Me.Label61.Location = New System.Drawing.Point(173, 47)
+        Me.Label61.Location = New System.Drawing.Point(260, 72)
+        Me.Label61.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label61.Name = "Label61"
-        Me.Label61.Size = New System.Drawing.Size(31, 13)
+        Me.Label61.Size = New System.Drawing.Size(42, 20)
         Me.Label61.TabIndex = 82
         Me.Label61.Text = "[m/s]"
         '
@@ -1883,9 +1966,11 @@ Partial Class F_Main
         Me.GroupBox11.Controls.Add(Me.Label50)
         Me.GroupBox11.Controls.Add(Me.LB_v_veh_avg_max_LS)
         Me.GroupBox11.Controls.Add(Me.TB_v_veh_avg_min_LS)
-        Me.GroupBox11.Location = New System.Drawing.Point(6, 43)
+        Me.GroupBox11.Location = New System.Drawing.Point(9, 66)
+        Me.GroupBox11.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox11.Name = "GroupBox11"
-        Me.GroupBox11.Size = New System.Drawing.Size(211, 200)
+        Me.GroupBox11.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox11.Size = New System.Drawing.Size(316, 308)
         Me.GroupBox11.TabIndex = 77
         Me.GroupBox11.TabStop = False
         Me.GroupBox11.Text = "Low speed test"
@@ -1894,200 +1979,223 @@ Partial Class F_Main
         '
         Me.LStar.AutoSize = True
         Me.LStar.ForeColor = System.Drawing.Color.Blue
-        Me.LStar.Location = New System.Drawing.Point(111, 98)
+        Me.LStar.Location = New System.Drawing.Point(166, 151)
+        Me.LStar.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LStar.Name = "LStar"
-        Me.LStar.Size = New System.Drawing.Size(11, 13)
+        Me.LStar.Size = New System.Drawing.Size(15, 20)
         Me.LStar.TabIndex = 85
         Me.LStar.Text = "*"
         '
         'Label13
         '
         Me.Label13.AutoSize = True
-        Me.Label13.Location = New System.Drawing.Point(174, 177)
+        Me.Label13.Location = New System.Drawing.Point(261, 272)
+        Me.Label13.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label13.Name = "Label13"
-        Me.Label13.Size = New System.Drawing.Size(16, 13)
+        Me.Label13.Size = New System.Drawing.Size(22, 20)
         Me.Label13.TabIndex = 86
         Me.Label13.Text = "[-]"
         '
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(173, 125)
+        Me.Label3.Location = New System.Drawing.Point(260, 192)
+        Me.Label3.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label3.Name = "Label3"
-        Me.Label3.Size = New System.Drawing.Size(16, 13)
+        Me.Label3.Size = New System.Drawing.Size(22, 20)
         Me.Label3.TabIndex = 85
         Me.Label3.Text = "[-]"
         '
         'TB_delta_n_ec_LS
         '
-        Me.TB_delta_n_ec_LS.Location = New System.Drawing.Point(128, 122)
+        Me.TB_delta_n_ec_LS.Location = New System.Drawing.Point(192, 188)
+        Me.TB_delta_n_ec_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_n_ec_LS.Name = "TB_delta_n_ec_LS"
-        Me.TB_delta_n_ec_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_n_ec_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_n_ec_LS.TabIndex = 84
         Me.TB_delta_n_ec_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_delta_n_ec_LS
         '
         Me.LB_delta_n_ec_LS.AutoSize = True
-        Me.LB_delta_n_ec_LS.Location = New System.Drawing.Point(0, 125)
+        Me.LB_delta_n_ec_LS.Location = New System.Drawing.Point(0, 192)
+        Me.LB_delta_n_ec_LS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_delta_n_ec_LS.Name = "LB_delta_n_ec_LS"
-        Me.LB_delta_n_ec_LS.Size = New System.Drawing.Size(79, 13)
+        Me.LB_delta_n_ec_LS.Size = New System.Drawing.Size(117, 20)
         Me.LB_delta_n_ec_LS.TabIndex = 83
         Me.LB_delta_n_ec_LS.Text = "delta_n_ec_LS"
         '
         'LDistFloat
         '
         Me.LDistFloat.AutoSize = True
-        Me.LDistFloat.Location = New System.Drawing.Point(0, 151)
+        Me.LDistFloat.Location = New System.Drawing.Point(0, 232)
+        Me.LDistFloat.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDistFloat.Name = "LDistFloat"
-        Me.LDistFloat.Size = New System.Drawing.Size(49, 13)
+        Me.LDistFloat.Size = New System.Drawing.Size(74, 20)
         Me.LDistFloat.TabIndex = 83
         Me.LDistFloat.Text = "dist_float"
         '
         'LDsMinLS
         '
         Me.LDsMinLS.AutoSize = True
-        Me.LDsMinLS.Location = New System.Drawing.Point(0, 177)
+        Me.LDsMinLS.Location = New System.Drawing.Point(0, 272)
+        Me.LDsMinLS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDsMinLS.Name = "LDsMinLS"
-        Me.LDsMinLS.Size = New System.Drawing.Size(85, 13)
+        Me.LDsMinLS.Size = New System.Drawing.Size(129, 20)
         Me.LDsMinLS.TabIndex = 45
         Me.LDsMinLS.Text = "segruns_min_LS"
         '
         'TB_segruns_min_LS
         '
-        Me.TB_segruns_min_LS.Location = New System.Drawing.Point(128, 174)
+        Me.TB_segruns_min_LS.Location = New System.Drawing.Point(192, 268)
+        Me.TB_segruns_min_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_segruns_min_LS.Name = "TB_segruns_min_LS"
-        Me.TB_segruns_min_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_segruns_min_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_segruns_min_LS.TabIndex = 44
         Me.TB_segruns_min_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_dist_float
         '
-        Me.TB_dist_float.Location = New System.Drawing.Point(128, 148)
+        Me.TB_dist_float.Location = New System.Drawing.Point(192, 228)
+        Me.TB_dist_float.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_dist_float.Name = "TB_dist_float"
-        Me.TB_dist_float.Size = New System.Drawing.Size(45, 20)
+        Me.TB_dist_float.Size = New System.Drawing.Size(66, 26)
         Me.TB_dist_float.TabIndex = 82
         Me.TB_dist_float.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label72
         '
         Me.Label72.AutoSize = True
-        Me.Label72.Location = New System.Drawing.Point(173, 99)
+        Me.Label72.Location = New System.Drawing.Point(260, 152)
+        Me.Label72.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label72.Name = "Label72"
-        Me.Label72.Size = New System.Drawing.Size(16, 13)
+        Me.Label72.Size = New System.Drawing.Size(22, 20)
         Me.Label72.TabIndex = 82
         Me.Label72.Text = "[-]"
         '
         'Label81
         '
         Me.Label81.AutoSize = True
-        Me.Label81.Location = New System.Drawing.Point(173, 151)
+        Me.Label81.Location = New System.Drawing.Point(260, 232)
+        Me.Label81.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label81.Name = "Label81"
-        Me.Label81.Size = New System.Drawing.Size(21, 13)
+        Me.Label81.Size = New System.Drawing.Size(30, 20)
         Me.Label81.TabIndex = 84
         Me.Label81.Text = "[m]"
         '
         'TB_tq_sum_float_delta_LS
         '
-        Me.TB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(128, 96)
+        Me.TB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(192, 148)
+        Me.TB_tq_sum_float_delta_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_tq_sum_float_delta_LS.Name = "TB_tq_sum_float_delta_LS"
-        Me.TB_tq_sum_float_delta_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_tq_sum_float_delta_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_tq_sum_float_delta_LS.TabIndex = 81
         Me.TB_tq_sum_float_delta_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_tq_sum_float_delta_LS
         '
         Me.LB_tq_sum_float_delta_LS.AutoSize = True
-        Me.LB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(0, 99)
+        Me.LB_tq_sum_float_delta_LS.Location = New System.Drawing.Point(0, 152)
+        Me.LB_tq_sum_float_delta_LS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_tq_sum_float_delta_LS.Name = "LB_tq_sum_float_delta_LS"
-        Me.LB_tq_sum_float_delta_LS.Size = New System.Drawing.Size(115, 13)
+        Me.LB_tq_sum_float_delta_LS.Size = New System.Drawing.Size(175, 20)
         Me.LB_tq_sum_float_delta_LS.TabIndex = 80
         Me.LB_tq_sum_float_delta_LS.Text = "tq_sum_float_delta_LS"
         '
         'Label46
         '
         Me.Label46.AutoSize = True
-        Me.Label46.Location = New System.Drawing.Point(173, 73)
+        Me.Label46.Location = New System.Drawing.Point(260, 112)
+        Me.Label46.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label46.Name = "Label46"
-        Me.Label46.Size = New System.Drawing.Size(38, 13)
+        Me.Label46.Size = New System.Drawing.Size(51, 20)
         Me.Label46.TabIndex = 79
         Me.Label46.Text = "[km/h]"
         '
         'TB_v_veh_float_delta_LS
         '
-        Me.TB_v_veh_float_delta_LS.Location = New System.Drawing.Point(128, 70)
+        Me.TB_v_veh_float_delta_LS.Location = New System.Drawing.Point(192, 108)
+        Me.TB_v_veh_float_delta_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_float_delta_LS.Name = "TB_v_veh_float_delta_LS"
-        Me.TB_v_veh_float_delta_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_float_delta_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_float_delta_LS.TabIndex = 78
         Me.TB_v_veh_float_delta_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_v_veh_float_delta_LS
         '
         Me.LB_v_veh_float_delta_LS.AutoSize = True
-        Me.LB_v_veh_float_delta_LS.Location = New System.Drawing.Point(0, 73)
+        Me.LB_v_veh_float_delta_LS.Location = New System.Drawing.Point(0, 112)
+        Me.LB_v_veh_float_delta_LS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_float_delta_LS.Name = "LB_v_veh_float_delta_LS"
-        Me.LB_v_veh_float_delta_LS.Size = New System.Drawing.Size(111, 13)
+        Me.LB_v_veh_float_delta_LS.Size = New System.Drawing.Size(163, 20)
         Me.LB_v_veh_float_delta_LS.TabIndex = 77
         Me.LB_v_veh_float_delta_LS.Text = "v_veh_float_delta_LS"
         '
         'Label48
         '
         Me.Label48.AutoSize = True
-        Me.Label48.Location = New System.Drawing.Point(173, 47)
+        Me.Label48.Location = New System.Drawing.Point(260, 72)
+        Me.Label48.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label48.Name = "Label48"
-        Me.Label48.Size = New System.Drawing.Size(38, 13)
+        Me.Label48.Size = New System.Drawing.Size(51, 20)
         Me.Label48.TabIndex = 76
         Me.Label48.Text = "[km/h]"
         '
         'LB_v_veh_avg_min_LS
         '
         Me.LB_v_veh_avg_min_LS.AutoSize = True
-        Me.LB_v_veh_avg_min_LS.Location = New System.Drawing.Point(0, 21)
+        Me.LB_v_veh_avg_min_LS.Location = New System.Drawing.Point(0, 32)
+        Me.LB_v_veh_avg_min_LS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_avg_min_LS.Name = "LB_v_veh_avg_min_LS"
-        Me.LB_v_veh_avg_min_LS.Size = New System.Drawing.Size(102, 13)
+        Me.LB_v_veh_avg_min_LS.Size = New System.Drawing.Size(147, 20)
         Me.LB_v_veh_avg_min_LS.TabIndex = 75
         Me.LB_v_veh_avg_min_LS.Text = "v_veh_avg_min_LS"
         '
         'TB_v_veh_avg_max_LS
         '
-        Me.TB_v_veh_avg_max_LS.Location = New System.Drawing.Point(128, 44)
+        Me.TB_v_veh_avg_max_LS.Location = New System.Drawing.Point(192, 68)
+        Me.TB_v_veh_avg_max_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_avg_max_LS.Name = "TB_v_veh_avg_max_LS"
-        Me.TB_v_veh_avg_max_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_avg_max_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_avg_max_LS.TabIndex = 74
         Me.TB_v_veh_avg_max_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label50
         '
         Me.Label50.AutoSize = True
-        Me.Label50.Location = New System.Drawing.Point(173, 21)
+        Me.Label50.Location = New System.Drawing.Point(260, 32)
+        Me.Label50.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label50.Name = "Label50"
-        Me.Label50.Size = New System.Drawing.Size(38, 13)
+        Me.Label50.Size = New System.Drawing.Size(51, 20)
         Me.Label50.TabIndex = 73
         Me.Label50.Text = "[km/h]"
         '
         'LB_v_veh_avg_max_LS
         '
         Me.LB_v_veh_avg_max_LS.AutoSize = True
-        Me.LB_v_veh_avg_max_LS.Location = New System.Drawing.Point(0, 47)
+        Me.LB_v_veh_avg_max_LS.Location = New System.Drawing.Point(0, 72)
+        Me.LB_v_veh_avg_max_LS.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_v_veh_avg_max_LS.Name = "LB_v_veh_avg_max_LS"
-        Me.LB_v_veh_avg_max_LS.Size = New System.Drawing.Size(105, 13)
+        Me.LB_v_veh_avg_max_LS.Size = New System.Drawing.Size(151, 20)
         Me.LB_v_veh_avg_max_LS.TabIndex = 72
         Me.LB_v_veh_avg_max_LS.Text = "v_veh_avg_max_LS"
         '
         'TB_v_veh_avg_min_LS
         '
-        Me.TB_v_veh_avg_min_LS.Location = New System.Drawing.Point(128, 18)
+        Me.TB_v_veh_avg_min_LS.Location = New System.Drawing.Point(192, 28)
+        Me.TB_v_veh_avg_min_LS.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_avg_min_LS.Name = "TB_v_veh_avg_min_LS"
-        Me.TB_v_veh_avg_min_LS.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_avg_min_LS.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_avg_min_LS.TabIndex = 71
         Me.TB_v_veh_avg_min_LS.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label79
         '
         Me.Label79.AutoSize = True
-        Me.Label79.Location = New System.Drawing.Point(179, 22)
+        Me.Label79.Location = New System.Drawing.Point(268, 34)
+        Me.Label79.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label79.Name = "Label79"
-        Me.Label79.Size = New System.Drawing.Size(21, 13)
+        Me.Label79.Size = New System.Drawing.Size(30, 20)
         Me.Label79.TabIndex = 81
         Me.Label79.Text = "[m]"
         '
@@ -2111,9 +2219,11 @@ Partial Class F_Main
         Me.GroupBox13.Controls.Add(Me.Label42)
         Me.GroupBox13.Controls.Add(Me.TB_v_wind_1s_max_CAL)
         Me.GroupBox13.Controls.Add(Me.LBetaAveCALMax)
-        Me.GroupBox13.Location = New System.Drawing.Point(6, 19)
+        Me.GroupBox13.Location = New System.Drawing.Point(9, 29)
+        Me.GroupBox13.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox13.Name = "GroupBox13"
-        Me.GroupBox13.Size = New System.Drawing.Size(211, 178)
+        Me.GroupBox13.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox13.Size = New System.Drawing.Size(316, 274)
         Me.GroupBox13.TabIndex = 79
         Me.GroupBox13.TabStop = False
         Me.GroupBox13.Text = "Calibration run"
@@ -2121,174 +2231,194 @@ Partial Class F_Main
         'Label2
         '
         Me.Label2.AutoSize = True
-        Me.Label2.Location = New System.Drawing.Point(173, 129)
+        Me.Label2.Location = New System.Drawing.Point(260, 198)
+        Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(38, 13)
+        Me.Label2.Size = New System.Drawing.Size(51, 20)
         Me.Label2.TabIndex = 92
         Me.Label2.Text = "[km/h]"
         '
         'Label23
         '
         Me.Label23.AutoSize = True
-        Me.Label23.Location = New System.Drawing.Point(173, 103)
+        Me.Label23.Location = New System.Drawing.Point(260, 158)
+        Me.Label23.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label23.Name = "Label23"
-        Me.Label23.Size = New System.Drawing.Size(38, 13)
+        Me.Label23.Size = New System.Drawing.Size(51, 20)
         Me.Label23.TabIndex = 91
         Me.Label23.Text = "[km/h]"
         '
         'Lv_veh_ave_delta_CAL
         '
         Me.Lv_veh_ave_delta_CAL.AutoSize = True
-        Me.Lv_veh_ave_delta_CAL.Location = New System.Drawing.Point(6, 129)
+        Me.Lv_veh_ave_delta_CAL.Location = New System.Drawing.Point(9, 198)
+        Me.Lv_veh_ave_delta_CAL.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Lv_veh_ave_delta_CAL.Name = "Lv_veh_ave_delta_CAL"
-        Me.Lv_veh_ave_delta_CAL.Size = New System.Drawing.Size(116, 13)
+        Me.Lv_veh_ave_delta_CAL.Size = New System.Drawing.Size(168, 20)
         Me.Lv_veh_ave_delta_CAL.TabIndex = 88
         Me.Lv_veh_ave_delta_CAL.Text = "v_veh_ave_delta_CAL"
         '
         'TB_v_veh_ave_delta_CAL
         '
-        Me.TB_v_veh_ave_delta_CAL.Location = New System.Drawing.Point(128, 126)
+        Me.TB_v_veh_ave_delta_CAL.Location = New System.Drawing.Point(192, 194)
+        Me.TB_v_veh_ave_delta_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_ave_delta_CAL.Name = "TB_v_veh_ave_delta_CAL"
-        Me.TB_v_veh_ave_delta_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_ave_delta_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_ave_delta_CAL.TabIndex = 87
         Me.TB_v_veh_ave_delta_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'TB_v_veh_1s_delta_CAL
         '
-        Me.TB_v_veh_1s_delta_CAL.Location = New System.Drawing.Point(128, 100)
+        Me.TB_v_veh_1s_delta_CAL.Location = New System.Drawing.Point(192, 154)
+        Me.TB_v_veh_1s_delta_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_veh_1s_delta_CAL.Name = "TB_v_veh_1s_delta_CAL"
-        Me.TB_v_veh_1s_delta_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_veh_1s_delta_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_veh_1s_delta_CAL.TabIndex = 90
         Me.TB_v_veh_1s_delta_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Lv_veh_1s_delta_CAL
         '
         Me.Lv_veh_1s_delta_CAL.AutoSize = True
-        Me.Lv_veh_1s_delta_CAL.Location = New System.Drawing.Point(6, 103)
+        Me.Lv_veh_1s_delta_CAL.Location = New System.Drawing.Point(9, 158)
+        Me.Lv_veh_1s_delta_CAL.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Lv_veh_1s_delta_CAL.Name = "Lv_veh_1s_delta_CAL"
-        Me.Lv_veh_1s_delta_CAL.Size = New System.Drawing.Size(109, 13)
+        Me.Lv_veh_1s_delta_CAL.Size = New System.Drawing.Size(160, 20)
         Me.Lv_veh_1s_delta_CAL.TabIndex = 89
         Me.Lv_veh_1s_delta_CAL.Text = "v_veh_1s_delta_CAL"
         '
         'Label19
         '
         Me.Label19.AutoSize = True
-        Me.Label19.Location = New System.Drawing.Point(173, 155)
+        Me.Label19.Location = New System.Drawing.Point(260, 238)
+        Me.Label19.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label19.Name = "Label19"
-        Me.Label19.Size = New System.Drawing.Size(16, 13)
+        Me.Label19.Size = New System.Drawing.Size(22, 20)
         Me.Label19.TabIndex = 86
         Me.Label19.Text = "[-]"
         '
         'Label40
         '
         Me.Label40.AutoSize = True
-        Me.Label40.Location = New System.Drawing.Point(173, 75)
+        Me.Label40.Location = New System.Drawing.Point(260, 115)
+        Me.Label40.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label40.Name = "Label40"
-        Me.Label40.Size = New System.Drawing.Size(17, 13)
+        Me.Label40.Size = New System.Drawing.Size(22, 20)
         Me.Label40.TabIndex = 64
         Me.Label40.Text = "[°]"
         '
         'TB_v_wind_avg_max_CAL
         '
-        Me.TB_v_wind_avg_max_CAL.Location = New System.Drawing.Point(128, 20)
+        Me.TB_v_wind_avg_max_CAL.Location = New System.Drawing.Point(192, 31)
+        Me.TB_v_wind_avg_max_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_wind_avg_max_CAL.Name = "TB_v_wind_avg_max_CAL"
-        Me.TB_v_wind_avg_max_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_wind_avg_max_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_wind_avg_max_CAL.TabIndex = 56
         Me.TB_v_wind_avg_max_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LDsMinCAL
         '
         Me.LDsMinCAL.AutoSize = True
-        Me.LDsMinCAL.Location = New System.Drawing.Point(6, 155)
+        Me.LDsMinCAL.Location = New System.Drawing.Point(9, 238)
+        Me.LDsMinCAL.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDsMinCAL.Name = "LDsMinCAL"
-        Me.LDsMinCAL.Size = New System.Drawing.Size(92, 13)
+        Me.LDsMinCAL.Size = New System.Drawing.Size(140, 20)
         Me.LDsMinCAL.TabIndex = 42
         Me.LDsMinCAL.Text = "segruns_min_CAL"
         '
         'TB_segruns_min_CAL
         '
-        Me.TB_segruns_min_CAL.Location = New System.Drawing.Point(128, 152)
+        Me.TB_segruns_min_CAL.Location = New System.Drawing.Point(192, 234)
+        Me.TB_segruns_min_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_segruns_min_CAL.Name = "TB_segruns_min_CAL"
-        Me.TB_segruns_min_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_segruns_min_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_segruns_min_CAL.TabIndex = 41
         Me.TB_segruns_min_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LvWind1sCALMax
         '
         Me.LvWind1sCALMax.AutoSize = True
-        Me.LvWind1sCALMax.Location = New System.Drawing.Point(6, 49)
+        Me.LvWind1sCALMax.Location = New System.Drawing.Point(9, 75)
+        Me.LvWind1sCALMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LvWind1sCALMax.Name = "LvWind1sCALMax"
-        Me.LvWind1sCALMax.Size = New System.Drawing.Size(109, 13)
+        Me.LvWind1sCALMax.Size = New System.Drawing.Size(161, 20)
         Me.LvWind1sCALMax.TabIndex = 63
         Me.LvWind1sCALMax.Text = "v_wind_1s_max_CAL"
         '
         'LvWindAveCALMax
         '
         Me.LvWindAveCALMax.AutoSize = True
-        Me.LvWindAveCALMax.Location = New System.Drawing.Point(6, 23)
+        Me.LvWindAveCALMax.Location = New System.Drawing.Point(9, 35)
+        Me.LvWindAveCALMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LvWindAveCALMax.Name = "LvWindAveCALMax"
-        Me.LvWindAveCALMax.Size = New System.Drawing.Size(116, 13)
+        Me.LvWindAveCALMax.Size = New System.Drawing.Size(169, 20)
         Me.LvWindAveCALMax.TabIndex = 57
         Me.LvWindAveCALMax.Text = "v_wind_avg_max_CAL"
         '
         'TB_beta_avg_max_CAL
         '
-        Me.TB_beta_avg_max_CAL.Location = New System.Drawing.Point(128, 72)
+        Me.TB_beta_avg_max_CAL.Location = New System.Drawing.Point(192, 111)
+        Me.TB_beta_avg_max_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_beta_avg_max_CAL.Name = "TB_beta_avg_max_CAL"
-        Me.TB_beta_avg_max_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_beta_avg_max_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_beta_avg_max_CAL.TabIndex = 62
         Me.TB_beta_avg_max_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label44
         '
         Me.Label44.AutoSize = True
-        Me.Label44.Location = New System.Drawing.Point(173, 23)
+        Me.Label44.Location = New System.Drawing.Point(260, 35)
+        Me.Label44.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label44.Name = "Label44"
-        Me.Label44.Size = New System.Drawing.Size(31, 13)
+        Me.Label44.Size = New System.Drawing.Size(42, 20)
         Me.Label44.TabIndex = 58
         Me.Label44.Text = "[m/s]"
         '
         'Label42
         '
         Me.Label42.AutoSize = True
-        Me.Label42.Location = New System.Drawing.Point(173, 49)
+        Me.Label42.Location = New System.Drawing.Point(260, 75)
+        Me.Label42.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label42.Name = "Label42"
-        Me.Label42.Size = New System.Drawing.Size(31, 13)
+        Me.Label42.Size = New System.Drawing.Size(42, 20)
         Me.Label42.TabIndex = 61
         Me.Label42.Text = "[m/s]"
         '
         'TB_v_wind_1s_max_CAL
         '
-        Me.TB_v_wind_1s_max_CAL.Location = New System.Drawing.Point(128, 46)
+        Me.TB_v_wind_1s_max_CAL.Location = New System.Drawing.Point(192, 71)
+        Me.TB_v_wind_1s_max_CAL.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_v_wind_1s_max_CAL.Name = "TB_v_wind_1s_max_CAL"
-        Me.TB_v_wind_1s_max_CAL.Size = New System.Drawing.Size(45, 20)
+        Me.TB_v_wind_1s_max_CAL.Size = New System.Drawing.Size(66, 26)
         Me.TB_v_wind_1s_max_CAL.TabIndex = 59
         Me.TB_v_wind_1s_max_CAL.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LBetaAveCALMax
         '
         Me.LBetaAveCALMax.AutoSize = True
-        Me.LBetaAveCALMax.Location = New System.Drawing.Point(6, 75)
+        Me.LBetaAveCALMax.Location = New System.Drawing.Point(9, 115)
+        Me.LBetaAveCALMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LBetaAveCALMax.Name = "LBetaAveCALMax"
-        Me.LBetaAveCALMax.Size = New System.Drawing.Size(103, 13)
+        Me.LBetaAveCALMax.Size = New System.Drawing.Size(153, 20)
         Me.LBetaAveCALMax.TabIndex = 60
         Me.LBetaAveCALMax.Text = "beta_avg_max_CAL"
         '
         'TBInfoCrt
         '
         Me.TBInfoCrt.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TBInfoCrt.Location = New System.Drawing.Point(40, 203)
+        Me.TBInfoCrt.Location = New System.Drawing.Point(60, 312)
+        Me.TBInfoCrt.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TBInfoCrt.Multiline = True
         Me.TBInfoCrt.Name = "TBInfoCrt"
-        Me.TBInfoCrt.Size = New System.Drawing.Size(177, 89)
+        Me.TBInfoCrt.Size = New System.Drawing.Size(264, 135)
         Me.TBInfoCrt.TabIndex = 83
         '
         'PBInfoIconCrt
         '
         Me.PBInfoIconCrt.Image = Global.AirDrag.My.Resources.Resources.Info
-        Me.PBInfoIconCrt.Location = New System.Drawing.Point(9, 203)
+        Me.PBInfoIconCrt.Location = New System.Drawing.Point(14, 312)
+        Me.PBInfoIconCrt.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.PBInfoIconCrt.Name = "PBInfoIconCrt"
-        Me.PBInfoIconCrt.Size = New System.Drawing.Size(25, 30)
+        Me.PBInfoIconCrt.Size = New System.Drawing.Size(38, 46)
         Me.PBInfoIconCrt.TabIndex = 81
         Me.PBInfoIconCrt.TabStop = False
         '
@@ -2312,9 +2442,11 @@ Partial Class F_Main
         Me.GroupBox14.Controls.Add(Me.LDeltaHzMax)
         Me.GroupBox14.Controls.Add(Me.TB_delta_Hz_max)
         Me.GroupBox14.Controls.Add(Me.LB_t_amb_max)
-        Me.GroupBox14.Location = New System.Drawing.Point(231, 6)
+        Me.GroupBox14.Location = New System.Drawing.Point(346, 9)
+        Me.GroupBox14.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox14.Name = "GroupBox14"
-        Me.GroupBox14.Size = New System.Drawing.Size(219, 172)
+        Me.GroupBox14.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox14.Size = New System.Drawing.Size(328, 265)
         Me.GroupBox14.TabIndex = 1
         Me.GroupBox14.TabStop = False
         Me.GroupBox14.Text = "General validity criteria"
@@ -2322,156 +2454,174 @@ Partial Class F_Main
         'Label82
         '
         Me.Label82.AutoSize = True
-        Me.Label82.Location = New System.Drawing.Point(178, 150)
+        Me.Label82.Location = New System.Drawing.Point(267, 231)
+        Me.Label82.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label82.Name = "Label82"
-        Me.Label82.Size = New System.Drawing.Size(24, 13)
+        Me.Label82.Size = New System.Drawing.Size(33, 20)
         Me.Label82.TabIndex = 70
         Me.Label82.Text = "[°C]"
         '
         'LB_t_amb_tarmac
         '
         Me.LB_t_amb_tarmac.AutoSize = True
-        Me.LB_t_amb_tarmac.Location = New System.Drawing.Point(11, 98)
+        Me.LB_t_amb_tarmac.Location = New System.Drawing.Point(16, 151)
+        Me.LB_t_amb_tarmac.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_t_amb_tarmac.Name = "LB_t_amb_tarmac"
-        Me.LB_t_amb_tarmac.Size = New System.Drawing.Size(74, 13)
+        Me.LB_t_amb_tarmac.Size = New System.Drawing.Size(111, 20)
         Me.LB_t_amb_tarmac.TabIndex = 69
         Me.LB_t_amb_tarmac.Text = "t_ground_max"
         '
         'TB_t_amb_min
         '
-        Me.TB_t_amb_min.Location = New System.Drawing.Point(133, 147)
+        Me.TB_t_amb_min.Location = New System.Drawing.Point(200, 226)
+        Me.TB_t_amb_min.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_t_amb_min.Name = "TB_t_amb_min"
-        Me.TB_t_amb_min.Size = New System.Drawing.Size(45, 20)
+        Me.TB_t_amb_min.Size = New System.Drawing.Size(66, 26)
         Me.TB_t_amb_min.TabIndex = 68
         Me.TB_t_amb_min.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label24
         '
         Me.Label24.AutoSize = True
-        Me.Label24.Location = New System.Drawing.Point(178, 46)
+        Me.Label24.Location = New System.Drawing.Point(267, 71)
+        Me.Label24.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label24.Name = "Label24"
-        Me.Label24.Size = New System.Drawing.Size(17, 13)
+        Me.Label24.Size = New System.Drawing.Size(22, 20)
         Me.Label24.TabIndex = 40
         Me.Label24.Text = "[°]"
         '
         'Label84
         '
         Me.Label84.AutoSize = True
-        Me.Label84.Location = New System.Drawing.Point(178, 98)
+        Me.Label84.Location = New System.Drawing.Point(267, 151)
+        Me.Label84.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label84.Name = "Label84"
-        Me.Label84.Size = New System.Drawing.Size(24, 13)
+        Me.Label84.Size = New System.Drawing.Size(33, 20)
         Me.Label84.TabIndex = 67
         Me.Label84.Text = "[°C]"
         '
         'TB_t_ground_max
         '
-        Me.TB_t_ground_max.Location = New System.Drawing.Point(133, 95)
+        Me.TB_t_ground_max.Location = New System.Drawing.Point(200, 146)
+        Me.TB_t_ground_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_t_ground_max.Name = "TB_t_ground_max"
-        Me.TB_t_ground_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_t_ground_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_t_ground_max.TabIndex = 65
         Me.TB_t_ground_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_t_amb_min
         '
         Me.LB_t_amb_min.AutoSize = True
-        Me.LB_t_amb_min.Location = New System.Drawing.Point(11, 150)
+        Me.LB_t_amb_min.Location = New System.Drawing.Point(16, 231)
+        Me.LB_t_amb_min.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_t_amb_min.Name = "LB_t_amb_min"
-        Me.LB_t_amb_min.Size = New System.Drawing.Size(58, 13)
+        Me.LB_t_amb_min.Size = New System.Drawing.Size(88, 20)
         Me.LB_t_amb_min.TabIndex = 66
         Me.LB_t_amb_min.Text = "t_amb_min"
         '
         'LDeltaParaMax
         '
         Me.LDeltaParaMax.AutoSize = True
-        Me.LDeltaParaMax.Location = New System.Drawing.Point(11, 46)
+        Me.LDeltaParaMax.Location = New System.Drawing.Point(16, 71)
+        Me.LDeltaParaMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDeltaParaMax.Name = "LDeltaParaMax"
-        Me.LDeltaParaMax.Size = New System.Drawing.Size(94, 13)
+        Me.LDeltaParaMax.Size = New System.Drawing.Size(141, 20)
         Me.LDeltaParaMax.TabIndex = 39
         Me.LDeltaParaMax.Text = "delta_parallel_max"
         '
         'TB_delta_parallel_max
         '
-        Me.TB_delta_parallel_max.Location = New System.Drawing.Point(133, 43)
+        Me.TB_delta_parallel_max.Location = New System.Drawing.Point(200, 66)
+        Me.TB_delta_parallel_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_parallel_max.Name = "TB_delta_parallel_max"
-        Me.TB_delta_parallel_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_parallel_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_parallel_max.TabIndex = 3
         Me.TB_delta_parallel_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label66
         '
         Me.Label66.AutoSize = True
-        Me.Label66.Location = New System.Drawing.Point(178, 124)
+        Me.Label66.Location = New System.Drawing.Point(267, 191)
+        Me.Label66.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label66.Name = "Label66"
-        Me.Label66.Size = New System.Drawing.Size(24, 13)
+        Me.Label66.Size = New System.Drawing.Size(33, 20)
         Me.Label66.TabIndex = 64
         Me.Label66.Text = "[°C]"
         '
         'TB_delta_rr_max
         '
-        Me.TB_delta_rr_max.Location = New System.Drawing.Point(133, 69)
+        Me.TB_delta_rr_max.Location = New System.Drawing.Point(200, 106)
+        Me.TB_delta_rr_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_rr_max.Name = "TB_delta_rr_max"
-        Me.TB_delta_rr_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_rr_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_rr_max.TabIndex = 56
         Me.TB_delta_rr_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_delta_rr_max
         '
         Me.LB_delta_rr_max.AutoSize = True
-        Me.LB_delta_rr_max.Location = New System.Drawing.Point(11, 72)
+        Me.LB_delta_rr_max.Location = New System.Drawing.Point(16, 111)
+        Me.LB_delta_rr_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_delta_rr_max.Name = "LB_delta_rr_max"
-        Me.LB_delta_rr_max.Size = New System.Drawing.Size(67, 13)
+        Me.LB_delta_rr_max.Size = New System.Drawing.Size(101, 20)
         Me.LB_delta_rr_max.TabIndex = 57
         Me.LB_delta_rr_max.Text = "delta_rr_max"
         '
         'TB_t_amb_max
         '
-        Me.TB_t_amb_max.Location = New System.Drawing.Point(133, 121)
+        Me.TB_t_amb_max.Location = New System.Drawing.Point(200, 186)
+        Me.TB_t_amb_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_t_amb_max.Name = "TB_t_amb_max"
-        Me.TB_t_amb_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_t_amb_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_t_amb_max.TabIndex = 62
         Me.TB_t_amb_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label69
         '
         Me.Label69.AutoSize = True
-        Me.Label69.Location = New System.Drawing.Point(178, 72)
+        Me.Label69.Location = New System.Drawing.Point(267, 111)
+        Me.Label69.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label69.Name = "Label69"
-        Me.Label69.Size = New System.Drawing.Size(33, 13)
+        Me.Label69.Size = New System.Drawing.Size(43, 20)
         Me.Label69.TabIndex = 58
         Me.Label69.Text = "[kg/t]"
         '
         'Label18
         '
         Me.Label18.AutoSize = True
-        Me.Label18.Location = New System.Drawing.Point(178, 20)
+        Me.Label18.Location = New System.Drawing.Point(267, 31)
+        Me.Label18.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label18.Name = "Label18"
-        Me.Label18.Size = New System.Drawing.Size(21, 13)
+        Me.Label18.Size = New System.Drawing.Size(31, 20)
         Me.Label18.TabIndex = 31
         Me.Label18.Text = "[%]"
         '
         'LDeltaHzMax
         '
         Me.LDeltaHzMax.AutoSize = True
-        Me.LDeltaHzMax.Location = New System.Drawing.Point(11, 20)
+        Me.LDeltaHzMax.Location = New System.Drawing.Point(16, 31)
+        Me.LDeltaHzMax.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LDeltaHzMax.Name = "LDeltaHzMax"
-        Me.LDeltaHzMax.Size = New System.Drawing.Size(74, 13)
+        Me.LDeltaHzMax.Size = New System.Drawing.Size(111, 20)
         Me.LDeltaHzMax.TabIndex = 30
         Me.LDeltaHzMax.Text = "delta_Hz_max"
         '
         'TB_delta_Hz_max
         '
-        Me.TB_delta_Hz_max.Location = New System.Drawing.Point(133, 17)
+        Me.TB_delta_Hz_max.Location = New System.Drawing.Point(200, 26)
+        Me.TB_delta_Hz_max.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_Hz_max.Name = "TB_delta_Hz_max"
-        Me.TB_delta_Hz_max.Size = New System.Drawing.Size(45, 20)
+        Me.TB_delta_Hz_max.Size = New System.Drawing.Size(66, 26)
         Me.TB_delta_Hz_max.TabIndex = 0
         Me.TB_delta_Hz_max.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'LB_t_amb_max
         '
         Me.LB_t_amb_max.AutoSize = True
-        Me.LB_t_amb_max.Location = New System.Drawing.Point(11, 124)
+        Me.LB_t_amb_max.Location = New System.Drawing.Point(16, 191)
+        Me.LB_t_amb_max.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_t_amb_max.Name = "LB_t_amb_max"
-        Me.LB_t_amb_max.Size = New System.Drawing.Size(61, 13)
+        Me.LB_t_amb_max.Size = New System.Drawing.Size(92, 20)
         Me.LB_t_amb_max.TabIndex = 60
         Me.LB_t_amb_max.Text = "t_amb_max"
         '
@@ -2488,9 +2638,11 @@ Partial Class F_Main
         Me.GroupBox10.Controls.Add(Me.Label22)
         Me.GroupBox10.Controls.Add(Me.LAccCorrAve)
         Me.GroupBox10.Controls.Add(Me.TB_acc_corr_avg)
-        Me.GroupBox10.Location = New System.Drawing.Point(6, 6)
+        Me.GroupBox10.Location = New System.Drawing.Point(9, 35)
+        Me.GroupBox10.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.GroupBox10.Name = "GroupBox10"
-        Me.GroupBox10.Size = New System.Drawing.Size(219, 133)
+        Me.GroupBox10.Padding = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.GroupBox10.Size = New System.Drawing.Size(328, 205)
         Me.GroupBox10.TabIndex = 0
         Me.GroupBox10.TabStop = False
         Me.GroupBox10.Text = "Processing"
@@ -2498,78 +2650,87 @@ Partial Class F_Main
         'Label12
         '
         Me.Label12.AutoSize = True
-        Me.Label12.Location = New System.Drawing.Point(178, 111)
+        Me.Label12.Location = New System.Drawing.Point(267, 171)
+        Me.Label12.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label12.Name = "Label12"
-        Me.Label12.Size = New System.Drawing.Size(24, 13)
+        Me.Label12.Size = New System.Drawing.Size(35, 20)
         Me.Label12.TabIndex = 89
         Me.Label12.Text = "[m²]"
         '
         'LB_delta_CdxA_anemo
         '
         Me.LB_delta_CdxA_anemo.AutoSize = True
-        Me.LB_delta_CdxA_anemo.Location = New System.Drawing.Point(6, 111)
+        Me.LB_delta_CdxA_anemo.Location = New System.Drawing.Point(9, 171)
+        Me.LB_delta_CdxA_anemo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_delta_CdxA_anemo.Name = "LB_delta_CdxA_anemo"
-        Me.LB_delta_CdxA_anemo.Size = New System.Drawing.Size(99, 13)
+        Me.LB_delta_CdxA_anemo.Size = New System.Drawing.Size(149, 20)
         Me.LB_delta_CdxA_anemo.TabIndex = 88
         Me.LB_delta_CdxA_anemo.Text = "delta_CdxA_anemo"
         '
         'TB_delta_CdxA_anemo
         '
-        Me.TB_delta_CdxA_anemo.Location = New System.Drawing.Point(128, 108)
+        Me.TB_delta_CdxA_anemo.Location = New System.Drawing.Point(192, 166)
+        Me.TB_delta_CdxA_anemo.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_delta_CdxA_anemo.Name = "TB_delta_CdxA_anemo"
-        Me.TB_delta_CdxA_anemo.Size = New System.Drawing.Size(48, 20)
+        Me.TB_delta_CdxA_anemo.Size = New System.Drawing.Size(70, 26)
         Me.TB_delta_CdxA_anemo.TabIndex = 87
         Me.TB_delta_CdxA_anemo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label14
         '
         Me.Label14.AutoSize = True
-        Me.Label14.Location = New System.Drawing.Point(178, 82)
+        Me.Label14.Location = New System.Drawing.Point(267, 126)
+        Me.Label14.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label14.Name = "Label14"
-        Me.Label14.Size = New System.Drawing.Size(16, 13)
+        Me.Label14.Size = New System.Drawing.Size(22, 20)
         Me.Label14.TabIndex = 86
         Me.Label14.Text = "[-]"
         '
         'LArr_corr_factor
         '
         Me.LArr_corr_factor.AutoSize = True
-        Me.LArr_corr_factor.Location = New System.Drawing.Point(6, 82)
+        Me.LArr_corr_factor.Location = New System.Drawing.Point(9, 126)
+        Me.LArr_corr_factor.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LArr_corr_factor.Name = "LArr_corr_factor"
-        Me.LArr_corr_factor.Size = New System.Drawing.Size(70, 13)
+        Me.LArr_corr_factor.Size = New System.Drawing.Size(105, 20)
         Me.LArr_corr_factor.TabIndex = 85
         Me.LArr_corr_factor.Text = "rr_corr_factor"
         '
         'TB_rr_corr_factor
         '
-        Me.TB_rr_corr_factor.Location = New System.Drawing.Point(128, 79)
+        Me.TB_rr_corr_factor.Location = New System.Drawing.Point(192, 122)
+        Me.TB_rr_corr_factor.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_rr_corr_factor.Name = "TB_rr_corr_factor"
-        Me.TB_rr_corr_factor.Size = New System.Drawing.Size(48, 20)
+        Me.TB_rr_corr_factor.Size = New System.Drawing.Size(70, 26)
         Me.TB_rr_corr_factor.TabIndex = 84
         Me.TB_rr_corr_factor.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'Label22
         '
         Me.Label22.AutoSize = True
-        Me.Label22.Location = New System.Drawing.Point(176, 36)
+        Me.Label22.Location = New System.Drawing.Point(264, 55)
+        Me.Label22.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label22.Name = "Label22"
-        Me.Label22.Size = New System.Drawing.Size(18, 13)
+        Me.Label22.Size = New System.Drawing.Size(25, 20)
         Me.Label22.TabIndex = 37
         Me.Label22.Text = "[s]"
         '
         'LAccCorrAve
         '
         Me.LAccCorrAve.AutoSize = True
-        Me.LAccCorrAve.Location = New System.Drawing.Point(6, 36)
+        Me.LAccCorrAve.Location = New System.Drawing.Point(9, 55)
+        Me.LAccCorrAve.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LAccCorrAve.Name = "LAccCorrAve"
-        Me.LAccCorrAve.Size = New System.Drawing.Size(73, 13)
+        Me.LAccCorrAve.Size = New System.Drawing.Size(104, 20)
         Me.LAccCorrAve.TabIndex = 36
         Me.LAccCorrAve.Text = "acc_corr_avg"
         '
         'TB_acc_corr_avg
         '
-        Me.TB_acc_corr_avg.Location = New System.Drawing.Point(128, 33)
+        Me.TB_acc_corr_avg.Location = New System.Drawing.Point(192, 51)
+        Me.TB_acc_corr_avg.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
         Me.TB_acc_corr_avg.Name = "TB_acc_corr_avg"
-        Me.TB_acc_corr_avg.Size = New System.Drawing.Size(45, 20)
+        Me.TB_acc_corr_avg.Size = New System.Drawing.Size(66, 26)
         Me.TB_acc_corr_avg.TabIndex = 2
         Me.TB_acc_corr_avg.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
@@ -2578,27 +2739,28 @@ Partial Class F_Main
         Me.LB_SelMode.AutoSize = True
         Me.LB_SelMode.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.LB_SelMode.ForeColor = System.Drawing.Color.Red
-        Me.LB_SelMode.Location = New System.Drawing.Point(158, 56)
+        Me.LB_SelMode.Location = New System.Drawing.Point(237, 86)
+        Me.LB_SelMode.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.LB_SelMode.Name = "LB_SelMode"
-        Me.LB_SelMode.Size = New System.Drawing.Size(108, 13)
+        Me.LB_SelMode.Size = New System.Drawing.Size(159, 20)
         Me.LB_SelMode.TabIndex = 36
         Me.LB_SelMode.Text = "Engineering mode"
         '
-        'LStar2
+        'cbUse2ndAmdm
         '
-        Me.LStar2.AutoSize = True
-        Me.LStar2.ForeColor = System.Drawing.Color.Blue
-        Me.LStar2.Location = New System.Drawing.Point(108, 98)
-        Me.LStar2.Name = "LStar2"
-        Me.LStar2.Size = New System.Drawing.Size(11, 13)
-        Me.LStar2.TabIndex = 104
-        Me.LStar2.Text = "*"
+        Me.cbUse2ndAmdm.AutoSize = True
+        Me.cbUse2ndAmdm.Location = New System.Drawing.Point(16, 9)
+        Me.cbUse2ndAmdm.Name = "cbUse2ndAmdm"
+        Me.cbUse2ndAmdm.Size = New System.Drawing.Size(244, 24)
+        Me.cbUse2ndAmdm.TabIndex = 98
+        Me.cbUse2ndAmdm.Text = "Use 2nd amendment settings"
+        Me.cbUse2ndAmdm.UseVisualStyleBackColor = True
         '
         'F_Main
         '
-        Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
+        Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(932, 773)
+        Me.ClientSize = New System.Drawing.Size(1398, 1189)
         Me.Controls.Add(Me.LB_SelMode)
         Me.Controls.Add(Me.TabControl1)
         Me.Controls.Add(Me.PictureBox2)
@@ -2610,7 +2772,8 @@ Partial Class F_Main
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Location = Global.AirDrag.My.MySettings.Default.F_Main_location
         Me.MainMenuStrip = Me.MenuStrip1
-        Me.MinimumSize = New System.Drawing.Size(948, 765)
+        Me.Margin = New System.Windows.Forms.Padding(4, 5, 4, 5)
+        Me.MinimumSize = New System.Drawing.Size(1411, 1147)
         Me.Name = "F_Main"
         Me.Text = "VECTO Air Drag"
         Me.MenuStrip1.ResumeLayout(False)
@@ -2637,6 +2800,7 @@ Partial Class F_Main
         Me.GroupBox2.ResumeLayout(False)
         Me.GroupBox2.PerformLayout()
         Me.TPCriteria.ResumeLayout(False)
+        Me.TPCriteria.PerformLayout()
         Me.GroupBox16.ResumeLayout(False)
         Me.GroupBox6.ResumeLayout(False)
         Me.GroupBox8.ResumeLayout(False)
@@ -2892,4 +3056,5 @@ Partial Class F_Main
     Friend WithEvents LInfoDM As Label
     Friend WithEvents LStar As Label
     Friend WithEvents LStar2 As Label
+    Friend WithEvents cbUse2ndAmdm As CheckBox
 End Class

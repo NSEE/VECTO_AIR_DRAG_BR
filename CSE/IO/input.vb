@@ -628,8 +628,10 @@ Public Module input
                                 Throw New Exception("Only same coordinate system allowed for calculation. Please give the coordinates in one system [DD.DD] or [MM.MM].")
                             End If
                         Case tComp.s_brake
-                            If (MeasCheck(tComp.s_brake) = False Or Not MeasCheck(tComp.s_brake)) Then
-                                Throw New Exception("Missing signal for " & fCompName(tComp.s_brake))
+                            If (Not TransitionalService.Use2ndAmendment) Then
+                                If (MeasCheck(tComp.s_brake) = False Or Not MeasCheck(tComp.s_brake)) Then
+                                    Throw New Exception("Missing signal for " & fCompName(tComp.s_brake))
+                                End If
                             End If
                         Case Else
                             Throw New Exception("Missing signal for " & fCompName(sKVM.Key))
@@ -656,10 +658,12 @@ Public Module input
                             End If
                             CalcData(tCompCali.t).Add(CDbl(Line(sKV.Value) + nDay * DayTimeSec))
                         ElseIf sKV.Key = tComp.s_brake Then
-                            Dim wasServiceBrakeUsed = CBool(Line(sKV.Value))
-                            If wasServiceBrakeUsed Then
-                                logme(9, False, "Service brake was activated during test. Usage of service brake is not permitted.")
-                                Throw New Exception("Service brake was activated during test. Usage of service brake is not permitted.")
+                            If (Not TransitionalService.Use2ndAmendment) Then
+                                Dim wasServiceBrakeUsed = CBool(Line(sKV.Value))
+                                If wasServiceBrakeUsed Then
+                                    logme(9, False, "Service brake was activated during test. Usage of service brake is not permitted.")
+                                    Throw New Exception("Service brake was activated during test. Usage of service brake is not permitted.")
+                                End If
                             End If
                         ElseIf sKV.Key = tComp.lati Or sKV.Key = tComp.lati_D Then
                             If Line(sKV.Value).Substring(Line(sKV.Value).IndexOf(Prefs.decSep) + 1).Length < AnzDigit(Convert.ToInt32(MSCX.tUse), CoordID) Then CounterLat += 1
