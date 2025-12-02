@@ -13,7 +13,7 @@ Module declaration_public
 
     ' Description of the form
     Public Const AppName As String = "Air Drag"            ' Name of the programm
-    Public AppVers As String = "3.3.2-RC"                     ' Version of the Programm
+    Public AppVers As String = "3.3.3"                     ' Version of the Programm
     Public AppDate As String                                    ' Date of the compilation of the programm
     Public RELEASE_CANDIDATE As Boolean = AppVers.Contains("RC") 'False
     Public BETA_VERSION As Boolean = False
