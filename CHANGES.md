@@ -1,6 +1,11 @@
 VECTO-AirDrag: Changelog
 ===================
-## v3.3.2-RC (2025-11-12) ##
+## v3.3.3 (2025-12-05) ##
+
+### Bug Fixes ###
+- Official support 2nd amendment parameters for 3rd amendment transitional period
+
+## v3.3.2-RC (2025-12-02) ##
 
 ### Bug Fixes ###
 - Support 2nd amendment parameters for 3rd amendment transitional period
