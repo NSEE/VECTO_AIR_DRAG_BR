@@ -524,6 +524,7 @@ Public Class F_Main
     Function UI_PopulateToJob(Optional ByVal validate As Boolean = False) As Boolean
         ' Get the mode
         Job.mode = SelMode
+        Job.second_amdm_params = cbUse2ndAmdm.Checked
 
         ' Read the data from the textboxes (General)
         Job.vehicle_fpath = TextBoxVeh1.Text
@@ -617,6 +618,7 @@ Public Class F_Main
     Sub UI_PopulateFromJob()
         ' Transfer the data to the GUI
         SelMode = Job.mode
+        cbUse2ndAmdm.Checked = Job.second_amdm_params
         ' General
         TextBoxVeh1.Text = Job.vehicle_fpath
         TextBoxWeather.Text = Job.ambient_fpath
@@ -628,6 +630,8 @@ Public Class F_Main
         TextBoxDataLS1.Text = Job.low1_fpath
         TextBoxDataHS.Text = Job.high_fpath
         TextBoxDataLS2.Text = Job.low2_fpath
+
+        logme(1, False, $"Use 2nd amdm: {TransitionalService.Use2ndAmendment}")
 
     End Sub
 

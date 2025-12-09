@@ -27,6 +27,7 @@ Public Class cJob
     Protected Shared Function BuildBody() As JObject
         Dim b As Object = New JObject()
         b.mode = 0
+        b.second_amdm_params = False
         b.vehicle_fpath = ""
         b.ambient_fpath = ""
         b.calib_track_fpath = ""
@@ -72,6 +73,11 @@ Public Class cJob
                     "type": "number",
                     "description": "Selected calculation mode (Engeneering = 0, Declaration = 1).",
                     'default': 0,
+                }, 
+                "second_amdm_params": {
+                    "type": "boolean",
+                    "description": "Runs application with 2nd amendment parameters",
+                    'default': false,
                 }, 
                 "vehicle_fpath": {
                     "type": ["null", "string"], 
@@ -347,6 +353,14 @@ Public Class cJob
         End Get
         Set(ByVal value As Integer)
             Me.Body("mode") = value
+        End Set
+    End Property
+    Public Property second_amdm_params As Boolean
+        Get
+            Return Me.Body("second_amdm_params")
+        End Get
+        Set(ByVal value As Boolean)
+            Me.Body("second_amdm_params") = value
         End Set
     End Property
     Public Property vehicle_fpath As String

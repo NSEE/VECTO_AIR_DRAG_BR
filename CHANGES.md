@@ -1,5 +1,10 @@
 VECTO-AirDrag: Changelog
 ===================
+## v3.3.5 (2025-12-09) ##
+
+### Bug fixes ###
+- Support setting second_amdm_params via input file.
+
 ## v3.3.3 (2025-12-05) ##
 
 ### Bug Fixes ###
