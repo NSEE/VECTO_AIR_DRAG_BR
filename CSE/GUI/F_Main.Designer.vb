@@ -401,7 +401,7 @@ Partial Class F_Main
         Me.ReportBugToolStripMenuItem.Image = Global.AirDrag.My.Resources.Resources.bug_edit_icon
         Me.ReportBugToolStripMenuItem.Name = "ReportBugToolStripMenuItem"
         Me.ReportBugToolStripMenuItem.Size = New System.Drawing.Size(283, 34)
-        Me.ReportBugToolStripMenuItem.Text = "Report Bug via CITnet"
+        Me.ReportBugToolStripMenuItem.Text = "Report Bug"
         '
         'ToolStripMenuItem1
         '
