@@ -45,7 +45,7 @@ Public Class F_VECTOInput
         value.Model = Me.TBModel.Text
         value.CertNum = Me.TBCertNum.Text
         value.CdxA = Me.TBCdxA.Text
-        value.AppVers = AppName & " " & AppVers
+        value.AppVers = AppFullName
         value.TransfR = Convert.ToDouble(Me.TBTransR.Text)
         value.WorstCase = Convert.ToDouble(Me.TBWorstCase.Text)
         value.CdxACFD = If(String.IsNullOrEmpty(Me.TBCdACFD.Text), Nothing, Convert.ToDouble(Me.TBCdACFD.Text))
@@ -227,11 +227,11 @@ Public Class F_VECTOInput
     Protected Function CreateAirdrag(ns As XNamespace)
         Dim AppVersx As String
         If RELEASE_CANDIDATE Then
-            AppVersx = AppVers + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
+            AppVersx = AppFullName + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
         ElseIf BETA_VERSION Then
-            AppVersx = AppVers + " - BETA VERSION, NOT FOR CERTIFICATION!"
+            AppVersx = AppFullName + " - BETA VERSION, NOT FOR CERTIFICATION!"
         Else
-            AppVersx = AppVers
+            AppVersx = AppFullName
         End If
 
         Return New XElement(ns + "AirDrag",
@@ -240,7 +240,7 @@ Public Class F_VECTOInput
                     New XElement(tns + "Model", VECTOconf.Model),
                     New XElement(tns + "CertificationNumber", VECTOconf.CertNum),
                     New XElement(tns + "Date", XmlConvert.ToString(DateTime.Now, XmlDateTimeSerializationMode.Utc)),
-                    New XElement(tns + "AppVersion", "VECTOAirDrag_" + AppVersx),
+                    New XElement(tns + "AppVersion", AppVersx),
                     New XElement(tns + "CdxA_0", Math.Round(VECTOconf.CdxA, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     New XElement(tns + "TransferredCdxA", Math.Round(VECTOconf.CdxA + VECTOconf.TransfR, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     New XElement(tns + "DeclaredCdxA", Math.Round((VECTOconf.CdxA + VECTOconf.TransfR + VECTOconf.WorstCase), 2, MidpointRounding.AwayFromZero).ToString("0.00"))))
@@ -274,11 +274,11 @@ Public Class F_VECTOInput
         Dim AppVersx As String
         Dim xsi = XNamespace.[Get]("http://www.w3.org/2001/XMLSchema-instance")
         If RELEASE_CANDIDATE Then
-            AppVersx = AppVers + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
+            AppVersx = AppFullName + " - RELEASE CANDIDATE, NOT FOR CERTIFICATION!"
         ElseIf BETA_VERSION Then
-            AppVersx = AppVers + " - BETA VERSION, NOT FOR CERTIFICATION!"
+            AppVersx = AppFullName + " - BETA VERSION, NOT FOR CERTIFICATION!"
         Else
-            AppVersx = AppVers
+            AppVersx = AppFullName
         End If
 
         Dim v26 = "v2.6"
@@ -301,7 +301,7 @@ Public Class F_VECTOInput
                     New XElement(v26Namespace + "Model", VECTOconf.Model),
                     New XElement(v26Namespace + "CertificationNumber", VECTOconf.CertNum),
                     New XElement(v26Namespace + "Date", XmlConvert.ToString(DateTime.Now, XmlDateTimeSerializationMode.Utc)),
-                    New XElement(v26Namespace + "AppVersion", "VECTOAirDrag_" + AppVersx),
+                    New XElement(v26Namespace + "AppVersion", AppVersx),
                     New XElement(v26Namespace + "CdxA_0", Math.Round(VECTOconf.CdxA, 2, MidpointRounding.AwayFromZero).ToString("0.00")),
                     cfdXElements,
                     New XElement(v26Namespace + "DeltaCdxA_declared", Math.Round((VECTOconf.WorstCase), 2, MidpointRounding.AwayFromZero).ToString("0.00")),

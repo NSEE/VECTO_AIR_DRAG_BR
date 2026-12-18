@@ -349,7 +349,7 @@ Module utils
 
         If eventType = 1 Then
             logLevel = 1
-            text = "Session started: " & AppName & " " & AppVers
+            text = "Session started: " & AppFullName & " (" & AppBasedOn & ")"
 
             '' Truncate log-file if size exceeded on session-start.
             ''
@@ -359,7 +359,7 @@ Module utils
             End If
         ElseIf eventType = 3 Then
             logLevel = 1
-            text = "Session finished: " & AppName & " " & AppVers
+            text = "Session finished: " & AppFullName
         End If
 
         Dim slevel As String

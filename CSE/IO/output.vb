@@ -55,7 +55,7 @@ Module output
             FileOut.OpenWrite(NameOutFile, , False)
 
             ' Filekopf
-            FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
+            FileOut.WriteLine("# Resultfile Programm " & AppFullName & " (" & AppBasedOn & ") Comp " & AppDate)
             FileOut.WriteLine("# Datafile: " & Prefs.listSep & Datafile)
             FileOut.WriteLine("#")
 
@@ -132,7 +132,7 @@ Module output
             FileOut.OpenWrite(NameOutFile, , False)
 
             ' Filekopf
-            FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
+            FileOut.WriteLine("# Resultfile Programm " & AppFullName & " (" & AppBasedOn & ") Comp " & AppDate)
             If calibration Then
                 FileOut.WriteLine("# Datafile: " & Prefs.listSep & Job.calib_run_fpath)
             Else
@@ -225,7 +225,7 @@ Module output
             FileOut.OpenWrite(NameOutFile, , False)
 
             ' Filekopf
-            FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
+            FileOut.WriteLine("# Resultfile Programm " & AppFullName & " (" & AppBasedOn & ") Comp " & AppDate)
             FileOut.WriteLine("# Datafile LS1: " & Prefs.listSep & coasting_fpaths(1))
             FileOut.WriteLine("# Datafile HS: " & Prefs.listSep & coasting_fpaths(0))
             FileOut.WriteLine("# Datafile LS2: " & Prefs.listSep & coasting_fpaths(2))

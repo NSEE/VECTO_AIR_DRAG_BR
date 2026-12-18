@@ -220,7 +220,7 @@ When False, it overrides Application's choice and is not replaced ever.",
         End If
         h("CreatedBy") = format("{0})", username)
 
-        h("AppVersion") = AppVers
+        h("AppVersion") = AppFullName
 
         '' Ensure StrictBody element always there.
 

@@ -11,9 +11,20 @@
 
 Module declaration_public
 
+    ' Value of an AssemblyMetadata attribute written at build time (see BeforeBuild in AirDrag.vbproj)
+    Private Function GetAssemblyMetadata(ByVal key As String) As String
+        For Each a As System.Reflection.AssemblyMetadataAttribute In System.Reflection.Assembly.GetExecutingAssembly().GetCustomAttributes(GetType(System.Reflection.AssemblyMetadataAttribute), False)
+            If a.Key = key Then Return a.Value
+        Next
+        Return "?"
+    End Function
+
     ' Description of the form
-    Public Const AppName As String = "Air Drag"            ' Name of the programm
-    Public AppVers As String = "3.3.5"                     ' Version of the Programm
+    Public Const AppName As String = "VECTO_Air_Drag"                       ' Name of the programm
+    Public AppVers As String = GetAssemblyMetadata("AirDragBrVersion")         ' Version of the programm (AirDragBrVersion in Directory.Build.props)
+    Public AppBaseVers As String = GetAssemblyMetadata("AirDragBaseVersion")   ' European VECTO Air Drag version it is based on (Version in Directory.Build.props)
+    Public AppFullName As String = AppName & "_" & AppVers                  ' e.g. VECTO_Air_Drag_1.0
+    Public AppBasedOn As String = "based on VECTO Air Drag " & AppBaseVers  ' e.g. based on VECTO Air Drag 3.3.5
     Public AppDate As String                                    ' Date of the compilation of the programm
     Public RELEASE_CANDIDATE As Boolean = AppVers.Contains("RC") 'False
     Public BETA_VERSION As Boolean = False

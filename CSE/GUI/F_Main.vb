@@ -38,7 +38,7 @@ Public Class F_Main
         BWorker = Me.BackgroundWorkerVECTO
 
         ' Name of the GUI
-        Me.Text = AppName & " " & AppVers
+        Me.Text = AppFullName
 
         ' Write the beginning in the Log
         fWriteLog(1)

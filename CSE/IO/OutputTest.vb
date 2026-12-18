@@ -43,7 +43,7 @@ Public Module OutputTest
             FileOut.OpenWrite(NameOutFile, , False)
 
             ' Filekopf
-            FileOut.WriteLine("# Resultfile Programm " & AppName & " " & AppVers & " Comp " & AppDate)
+            FileOut.WriteLine("# Resultfile Programm " & AppFullName & " (" & AppBasedOn & ") Comp " & AppDate)
             FileOut.WriteLine("# Datafile: ", Datafile)
             FileOut.WriteLine("#")
 
