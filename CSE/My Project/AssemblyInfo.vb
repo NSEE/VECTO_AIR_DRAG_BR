@@ -9,7 +9,7 @@ Imports System.Runtime.InteropServices
 ' Die Werte der Assemblyattribute überprüfen
 
 ' AssemblyTitle and AssemblyProduct are generated at build time from Directory.Build.props (see BeforeBuild in AirDrag.vbproj)
-<Assembly: AssemblyDescription("VECTO_Air_Drag: Air Drag Tool for VECTO (Brazil), based on the European VECTO Air Drag")>
+<Assembly: AssemblyDescription("VECTO_Air_Drag_BR: Air Drag Tool for VECTO (Brazil), based on the European VECTO Air Drag")>
 <Assembly: AssemblyCompany("")>
 <Assembly: AssemblyCopyright("Copyright ©  2014 European Commission")>
 <Assembly: AssemblyTrademark("")>

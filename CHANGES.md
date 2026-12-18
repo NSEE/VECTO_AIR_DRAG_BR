@@ -1,12 +1,12 @@
 VECTO-AirDrag: Changelog
 ===================
-## VECTO_Air_Drag_1.0 (2026-12-18) ##
+## VECTO_Air_Drag_BR_1.0 (2026-12-18) ##
 First Brazilian version, based on VECTO Air Drag v3.3.5 (European Commission).
 
 ### Versioning ###
-- The application is named VECTO_Air_Drag_<version> (window titles, log, output files, job files, XML for VECTO, product name of AirDrag.exe and Deploy/Package names). The version is defined once in `Directory.Build.props` (`AirDragBrVersion`).
+- The application is named VECTO_Air_Drag_BR_<version> (window titles, log, output files, job files, XML for VECTO, product name of AirDrag.exe and Deploy/Package names). The version is defined once in `Directory.Build.props` (`AirDragBrVersion`).
 - The European base version (v3.3.5) is kept for traceability in the About dialog, the log, the header of the output files and the file version of AirDrag.exe.
-- The `AppVersion` written to the XML for VECTO changes from `VECTOAirDrag_3.3.5` to `VECTO_Air_Drag_1.0`.
+- The `AppVersion` written to the XML for VECTO changes from `VECTOAirDrag_3.3.5` to `VECTO_Air_Drag_BR_1.0`.
 
 ### Features ###
 - Add mandatory hemisphere selection (North/South, job property `southern_hemisphere`), editable in declaration and engineering mode. South applies the UTM false northing of 10 000 000 m. The calculation is refused while no hemisphere is selected (also for job files of older versions) and when the sign of a latitude does not match the selection.

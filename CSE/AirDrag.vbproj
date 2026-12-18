@@ -364,7 +364,7 @@
       <AssemblyAttributes Include="AssemblyVersion">
         <_Parameter1>$(Version)</_Parameter1>
       </AssemblyAttributes>
-      <!-- VECTO_Air_Drag version and European base version (Directory.Build.props), read at runtime in declaration_public.vb -->
+      <!-- VECTO_Air_Drag_BR version and European base version (Directory.Build.props), read at runtime in declaration_public.vb -->
       <AssemblyAttributes Include="System.Reflection.AssemblyMetadataAttribute">
         <_Parameter1>AirDragBrVersion</_Parameter1>
         <_Parameter2>$(AirDragBrVersion)</_Parameter2>
@@ -373,12 +373,12 @@
         <_Parameter1>AirDragBaseVersion</_Parameter1>
         <_Parameter2>$(Version)</_Parameter2>
       </AssemblyAttributes>
-      <!-- File properties of AirDrag.exe: product = VECTO_Air_Drag_<version>; the file version stays the European base version -->
+      <!-- File properties of AirDrag.exe: product = VECTO_Air_Drag_BR_<version>; the file version stays the European base version -->
       <AssemblyAttributes Include="System.Reflection.AssemblyTitleAttribute">
-        <_Parameter1>VECTO_Air_Drag_$(AirDragBrVersion)</_Parameter1>
+        <_Parameter1>VECTO_Air_Drag_BR_$(AirDragBrVersion)</_Parameter1>
       </AssemblyAttributes>
       <AssemblyAttributes Include="System.Reflection.AssemblyProductAttribute">
-        <_Parameter1>VECTO_Air_Drag_$(AirDragBrVersion)</_Parameter1>
+        <_Parameter1>VECTO_Air_Drag_BR_$(AirDragBrVersion)</_Parameter1>
       </AssemblyAttributes>
       <AssemblyAttributes Include="System.Reflection.AssemblyInformationalVersionAttribute">
         <_Parameter1>$(AirDragBrVersion)</_Parameter1>

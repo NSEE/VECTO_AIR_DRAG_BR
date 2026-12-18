@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <!-- VECTO_Air_Drag version: change ONLY here. Used for the window titles, the log, the output files, the job files, the XML for VECTO, the product name of AirDrag.exe and the Deploy/Package folder and zip names -->
+    <!-- VECTO_Air_Drag_BR version: change ONLY here. Used for the window titles, the log, the output files, the job files, the XML for VECTO, the product name of AirDrag.exe and the Deploy/Package folder and zip names -->
     <AirDragBrVersion>1.0</AirDragBrVersion>
     <!-- European VECTO Air Drag version this build is based on: shown for traceability (About, log, output files) and used as the file version of AirDrag.exe -->
     <Version>3.3.5</Version>
