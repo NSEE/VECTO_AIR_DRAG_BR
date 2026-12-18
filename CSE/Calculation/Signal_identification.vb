@@ -71,11 +71,12 @@ Module Signal_identification
             len(i) = Math.Sqrt(Math.Pow(UTMCoordV.Easting - UTMCoordP.Easting, 2) + Math.Pow(UTMCoordV.Northing - UTMCoordP.Northing, 2))
             If (Math.Sqrt(1 - (Math.Cos((MSCOrg.longS(i) - MSCOrg.longE(i)) / 60 * Math.PI / 180) * Math.Cos(MSCOrg.latS(i) / 60 * Math.PI / 180) * _
                 Math.Cos(MSCOrg.latE(i) / 60 * Math.PI / 180) + Math.Sin(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Sin(MSCOrg.latE(i) / 60 * Math.PI / 180)) ^ 2)) <> 0 Then
-                Head(i) = Math.Acos((Math.Cos(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Sin(MSCOrg.latE(i) / 60 * Math.PI / 180) - _
+                ' Limit to [-1, 1]: rounding can exceed it for exact north/south headings (Acos would return NaN)
+                Head(i) = Math.Acos(Math.Max(-1, Math.Min(1, (Math.Cos(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Sin(MSCOrg.latE(i) / 60 * Math.PI / 180) - _
                            Math.Cos((MSCOrg.longE(i) - MSCOrg.longS(i)) / 60 * Math.PI / 180) * Math.Cos(MSCOrg.latE(i) / 60 * Math.PI / 180) * _
                            Math.Sin(MSCOrg.latS(i) / 60 * Math.PI / 180)) / (Math.Sqrt(1 - (Math.Cos((MSCOrg.longS(i) - MSCOrg.longE(i)) / 60 * Math.PI / 180) * _
                            Math.Cos(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Cos(MSCOrg.latE(i) / 60 * Math.PI / 180) + _
-                           Math.Sin(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Sin(MSCOrg.latE(i) / 60 * Math.PI / 180)) ^ 2))) * 180 / Math.PI
+                           Math.Sin(MSCOrg.latS(i) / 60 * Math.PI / 180) * Math.Sin(MSCOrg.latE(i) / 60 * Math.PI / 180)) ^ 2))))) * 180 / Math.PI
                 If (MSCOrg.longE(i) - MSCOrg.longS(i)) < 0 Then Head(i) = 360 - Head(i)
             Else
                 Head(i) = 0
@@ -113,7 +114,7 @@ Module Signal_identification
                 logme(9, False, "SecID(" & MSCOrg.meID(i) & "), DirID(" & MSCOrg.dID(i) & "), spez. Len(" & MSCOrg.len(i) & "), coord. Len(" & Math.Round(len(i), 2, MidpointRounding.AwayFromZero) & ")")
                 LenDiff = True
             End If
-            If Math.Abs(Head(i) - MSCOrg.head(i)) > Crt.delta_head_max Then
+            If HeadingDiff(Head(i), MSCOrg.head(i)) > Crt.delta_head_max Then
                 If Not HeadDiff Then logme(9, False, "Heading difference between given coordinates and spezified section heading in *.csms file!")
                 logme(9, False, "SecID(" & MSCOrg.meID(i) & "), DirID(" & MSCOrg.dID(i) & "), spez. heading(" & MSCOrg.head(i) & "), coord. Heading(" & Math.Round(Head(i), 2, MidpointRounding.AwayFromZero) & ")")
                 HeadDiff = True
@@ -237,7 +238,7 @@ Module Signal_identification
                 ' Set the direction ID
                 For j = 1 To UBound(SecTest)
                     If SecTest(j) Then
-                        If Math.Abs(InputData(tComp.hdg)(i) - vMSCX.Head(j)) <= Crt.delta_head_max Then
+                        If HeadingDiff(InputData(tComp.hdg)(i), vMSCX.Head(j)) <= Crt.delta_head_max Then
                             DirID = vMSCX.dID(j)
                         End If
                     End If

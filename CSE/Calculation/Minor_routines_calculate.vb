@@ -52,6 +52,26 @@ Module Minor_routines_calculate
         End If
     End Function
 
+    ' Smallest absolute difference between two headings [0-180°], taking the 0°/360° transition into account
+    Public Function HeadingDiff(ByVal HeadA As Double, ByVal HeadB As Double) As Double
+        Dim diff As Double = Math.Abs(HeadA - HeadB) Mod 360
+        If diff > 180 Then diff = 360 - diff
+        Return diff
+    End Function
+
+    ' Remove the 0°/360° jumps from a heading signal, so that it can be averaged or interpolated
+    Public Function UnwrapHeading(ByVal Head As List(Of Double)) As List(Of Double)
+        Dim result As New List(Of Double)(Head.Count)
+        Dim offset As Double = 0
+
+        For i = 0 To Head.Count - 1
+            If i > 0 Then offset -= 360 * Math.Round((Head(i) - Head(i - 1)) / 360)
+            result.Add(Head(i) + offset)
+        Next i
+
+        Return result
+    End Function
+
     ' Höhe-Höhenfüßpunkt calculation
     Public Function HHF(ByVal KoordA As Array, ByVal KoordE As Array, ByVal KoordP As Array) As cHHF
         ' Declaration
@@ -457,11 +477,16 @@ Module Minor_routines_calculate
         Const A4 As Double = (15 / 256) * (Eccent4 + ((3 * Eccent6) / 4))
         Const A6 As Double = (35 * Eccent6) / 3072
         Const FalseEasting = 500000                                                         ' Adjusts to keep UTM coords from going negative
-        Const FalseNorthing = 0                                                             ' False Northing of 10 000 000 for southern hemisphere only
+        Dim FalseNorthing As Double = If(SouthernHemisphere, 10000000, 0)                   ' False Northing of 10 000 000 for southern hemisphere only
         Const CentralScaleFactor As Double = 0.9996
         Const ZoneWidth = 6
         Dim Zone0WestMeridian = Zone1CentralMeridian - (1.5 * ZoneWidth)
         Dim Zone0CentralMeridian = Zone0WestMeridian + ZoneWidth / 2
+
+        ' The sign of the latitude must match the selected hemisphere (negative = south)
+        If (SouthernHemisphere And Lat > 0) Or (Not SouthernHemisphere And Lat < 0) Then
+            Throw New Exception(format("Latitude {0}° does not match the selected hemisphere ({1}). Check the hemisphere selection and the sign of the latitudes (southern latitudes must be negative)!", Math.Round(Lat, 6), If(SouthernHemisphere, "South", "North")))
+        End If
 
         ' Parameters to radians
         LatRad = Lat / 180 * Math.PI

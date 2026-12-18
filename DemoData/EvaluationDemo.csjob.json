@@ -10,6 +10,7 @@
   },
   "Body": {
     "mode": 0,
+    "southern_hemisphere": false,
     "vehicle_fpath": "I:\\martindippold\\Git\\VECTO-AirDrag\\DemoData\\VehicleDemo.csveh.json",
     "ambient_fpath": "I:\\martindippold\\Git\\VECTO-AirDrag\\DemoData\\AmbientConditionsDemo.csamb",
     "calib_track_fpath": "I:\\martindippold\\Git\\VECTO-AirDrag\\DemoData\\CalibrationTrackDemo.csms",

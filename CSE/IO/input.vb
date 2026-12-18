@@ -123,10 +123,10 @@ Public Module input
                     RefHead = MSCX.head(i)
                     MSCX.headID.Add(1)
                 Else
-                    If Math.Abs(MSCX.head(i) - RefHead) < Crt.delta_parallel_max Then
+                    If HeadingDiff(MSCX.head(i), RefHead) < Crt.delta_parallel_max Then
                         MSCX.headID.Add(1)
                         Continue For
-                    ElseIf (Math.Abs(MSCX.head(i) - RefHead + 180) < Crt.delta_parallel_max Or Math.Abs(MSCX.head(i) - RefHead - 180) < Crt.delta_parallel_max) Then
+                    ElseIf 180 - HeadingDiff(MSCX.head(i), RefHead) < Crt.delta_parallel_max Then
                         MSCX.headID.Add(2)
                         Continue For
                     Else
@@ -154,7 +154,7 @@ Public Module input
                 RefHead = MSCX.head(i)
                 RefDID = MSCX.dID(i)
                 For j = i + 1 To MSCX.meID.Count - 1
-                    If RefID = MSCX.meID(j) And RefDID = MSCX.dID(j) And RefHead <> MSCX.head(j) Or RefID = MSCX.meID(j) And RefDID <> MSCX.dID(j) And RefHead = MSCX.head(j) Then
+                    If RefID = MSCX.meID(j) And RefDID = MSCX.dID(j) And HeadingDiff(RefHead, MSCX.head(j)) <> 0 Or RefID = MSCX.meID(j) And RefDID <> MSCX.dID(j) And HeadingDiff(RefHead, MSCX.head(j)) = 0 Then
                         Throw New Exception("Two different directions for same heading given. Please correct your input in the File: " & MSCfile)
                     End If
                 Next j

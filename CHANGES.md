@@ -1,5 +1,13 @@
 VECTO-AirDrag: Changelog
 ===================
+## Unreleased ##
+
+### Features ###
+- Add mandatory hemisphere selection (North/South, job property `southern_hemisphere`), editable in declaration and engineering mode. South applies the UTM false northing of 10 000 000 m. The calculation is refused while no hemisphere is selected (also for job files of older versions) and when the sign of a latitude does not match the selection.
+
+### Bug fixes ###
+- Handle the 0°/360° transition when comparing and averaging headings (tracks aligned north/south).
+
 ## v3.3.5 (2025-12-09) ##
 
 ### Bug fixes ###

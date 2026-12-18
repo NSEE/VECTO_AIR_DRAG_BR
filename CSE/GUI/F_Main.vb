@@ -282,6 +282,7 @@ Public Class F_Main
         UI_PopulatePath()
         UI_PopulateToJob(True)
         UI_PopulateToCriteria()
+        If Not UI_CheckHemisphere() Then Exit Sub
 
         Me.TextBoxRVeh.Text = 0
         Me.TextBoxRAirPos.Text = 0
@@ -365,6 +366,7 @@ Public Class F_Main
         ' Read the data from the GUI
         UI_PopulateToJob(True)
         UI_PopulateToCriteria()
+        If Not UI_CheckHemisphere() Then Exit Sub
 
         Me.TextBoxRVeh.Text = 0
         Me.TextBoxRAirPos.Text = 0
@@ -525,6 +527,7 @@ Public Class F_Main
         ' Get the mode
         Job.mode = SelMode
         Job.second_amdm_params = cbUse2ndAmdm.Checked
+        Job.southern_hemisphere = UI_GetHemisphere()
 
         ' Read the data from the textboxes (General)
         Job.vehicle_fpath = TextBoxVeh1.Text
@@ -615,10 +618,30 @@ Public Class F_Main
         Crt.delta_v_avg_min_HS = TB_delta_v_avg_min_HS.Text
     End Sub
 
+    ' Hemisphere of the test track: Nothing = not selected yet, False = north, True = south
+    Function UI_GetHemisphere() As Boolean?
+        If RB_HemiSouth.Checked Then Return True
+        If RB_HemiNorth.Checked Then Return False
+        Return Nothing
+    End Function
+
+    Sub UI_SetHemisphere(ByVal southern As Boolean?)
+        RB_HemiNorth.Checked = southern.HasValue AndAlso Not southern.Value
+        RB_HemiSouth.Checked = southern.HasValue AndAlso southern.Value
+    End Sub
+
+    ' The hemisphere must be chosen explicitly before every calculation
+    Function UI_CheckHemisphere() As Boolean
+        If UI_GetHemisphere().HasValue Then Return True
+        logme(9, Environment.GetCommandLineArgs().Length <= 1, "Select the hemisphere of the test track (North or South) before running the calculation!")
+        Return False
+    End Function
+
     Sub UI_PopulateFromJob()
         ' Transfer the data to the GUI
         SelMode = Job.mode
         cbUse2ndAmdm.Checked = Job.second_amdm_params
+        UI_SetHemisphere(Job.southern_hemisphere)
         ' General
         TextBoxVeh1.Text = Job.vehicle_fpath
         TextBoxWeather.Text = Job.ambient_fpath

@@ -24,6 +24,10 @@ Public Module main_calculation_call
         CalcData = Nothing
         ErgValues = Nothing
         ErgValuesUndef = Nothing
+        If Not Job.southern_hemisphere.HasValue Then
+            Throw New Exception("The hemisphere of the test track (North or South) is not selected in the job!")
+        End If
+        SouthernHemisphere = Job.southern_hemisphere.Value
 
         If isCalibrate Then
             ' Declarations

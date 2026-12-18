@@ -814,6 +814,9 @@ Module output
             End If
         Next z
 
+        ' The heading must be averaged without the 0°/360° jump
+        If ValuesX.ContainsKey(tComp.hdg) Then ValuesX(tComp.hdg) = UnwrapHeading(ValuesX(tComp.hdg))
+
         'Define Time-range
         t0 = CInt(Math.Round(fTime(0), 0, MidpointRounding.AwayFromZero))
         If Sprung Then tIns = fTime(tI - 1)
@@ -963,6 +966,14 @@ Module output
                 Anz = Anz + 1
             Next z
         Next lauf
+
+        ' Bring the averaged heading back to 0-360°
+        If NewValues.ContainsKey(tComp.hdg) Then
+            For z = 0 To NewValues(tComp.hdg).Count - 1
+                Dim hdg As Double = NewValues(tComp.hdg)(z)
+                If hdg < 0 Or hdg > 360 Then NewValues(tComp.hdg)(z) = hdg - 360 * Math.Floor(hdg / 360)
+            Next z
+        End If
 
         'Accept New fields
         ValuesX = NewValues

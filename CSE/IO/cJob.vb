@@ -28,6 +28,7 @@ Public Class cJob
         Dim b As Object = New JObject()
         b.mode = 0
         b.second_amdm_params = False
+        b.southern_hemisphere = Nothing
         b.vehicle_fpath = ""
         b.ambient_fpath = ""
         b.calib_track_fpath = ""
@@ -78,6 +79,11 @@ Public Class cJob
                     "type": "boolean",
                     "description": "Runs application with 2nd amendment parameters",
                     'default': false,
+                }, 
+                "southern_hemisphere": {
+                    "type": ["null", "boolean"],
+                    "description": "Hemisphere of the test track: false = north, true = south (UTM false northing = 10 000 000 m instead of 0 m), null = not selected (calculation refused).",
+                    'default': null,
                 }, 
                 "vehicle_fpath": {
                     "type": ["null", "string"], 
@@ -361,6 +367,21 @@ Public Class cJob
         End Get
         Set(ByVal value As Boolean)
             Me.Body("second_amdm_params") = value
+        End Set
+    End Property
+    ' Nothing = not selected (also for job-files of older versions), False = north, True = south
+    Public Property southern_hemisphere As Boolean?
+        Get
+            Dim value As JToken = Me.Body("southern_hemisphere")
+            If value Is Nothing OrElse value.Type = JTokenType.Null Then Return Nothing
+            Return CBool(value)
+        End Get
+        Set(ByVal value As Boolean?)
+            If value.HasValue Then
+                Me.Body("southern_hemisphere") = value.Value
+            Else
+                Me.Body("southern_hemisphere") = Newtonsoft.Json.Linq.JValue.CreateNull()
+            End If
         End Set
     End Property
     Public Property vehicle_fpath As String

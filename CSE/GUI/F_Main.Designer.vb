@@ -253,6 +253,10 @@ Partial Class F_Main
         Me.TB_acc_corr_avg = New System.Windows.Forms.TextBox()
         Me.LB_SelMode = New System.Windows.Forms.Label()
         Me.cbUse2ndAmdm = New System.Windows.Forms.CheckBox()
+        Me.PanelHemisphere = New System.Windows.Forms.Panel()
+        Me.LB_Hemisphere = New System.Windows.Forms.Label()
+        Me.RB_HemiNorth = New System.Windows.Forms.RadioButton()
+        Me.RB_HemiSouth = New System.Windows.Forms.RadioButton()
         Me.MenuStrip1.SuspendLayout()
         Me.GroupBoxJob.SuspendLayout()
         Me.GB_hz_out.SuspendLayout()
@@ -2756,11 +2760,52 @@ Partial Class F_Main
         Me.cbUse2ndAmdm.Text = "Use 2nd amendment settings"
         Me.cbUse2ndAmdm.UseVisualStyleBackColor = True
         '
+        'PanelHemisphere
+        '
+        Me.PanelHemisphere.Controls.Add(Me.LB_Hemisphere)
+        Me.PanelHemisphere.Controls.Add(Me.RB_HemiNorth)
+        Me.PanelHemisphere.Controls.Add(Me.RB_HemiSouth)
+        Me.PanelHemisphere.Location = New System.Drawing.Point(420, 80)
+        Me.PanelHemisphere.Name = "PanelHemisphere"
+        Me.PanelHemisphere.Size = New System.Drawing.Size(310, 30)
+        Me.PanelHemisphere.TabIndex = 99
+        '
+        'LB_Hemisphere
+        '
+        Me.LB_Hemisphere.AutoSize = True
+        Me.LB_Hemisphere.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.LB_Hemisphere.Location = New System.Drawing.Point(3, 6)
+        Me.LB_Hemisphere.Name = "LB_Hemisphere"
+        Me.LB_Hemisphere.Size = New System.Drawing.Size(110, 20)
+        Me.LB_Hemisphere.TabIndex = 0
+        Me.LB_Hemisphere.Text = "Hemisphere*:"
+        '
+        'RB_HemiNorth
+        '
+        Me.RB_HemiNorth.AutoSize = True
+        Me.RB_HemiNorth.Location = New System.Drawing.Point(125, 4)
+        Me.RB_HemiNorth.Name = "RB_HemiNorth"
+        Me.RB_HemiNorth.Size = New System.Drawing.Size(80, 24)
+        Me.RB_HemiNorth.TabIndex = 1
+        Me.RB_HemiNorth.Text = "North"
+        Me.RB_HemiNorth.UseVisualStyleBackColor = True
+        '
+        'RB_HemiSouth
+        '
+        Me.RB_HemiSouth.AutoSize = True
+        Me.RB_HemiSouth.Location = New System.Drawing.Point(215, 4)
+        Me.RB_HemiSouth.Name = "RB_HemiSouth"
+        Me.RB_HemiSouth.Size = New System.Drawing.Size(80, 24)
+        Me.RB_HemiSouth.TabIndex = 2
+        Me.RB_HemiSouth.Text = "South"
+        Me.RB_HemiSouth.UseVisualStyleBackColor = True
+        '
         'F_Main
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(9.0!, 20.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(1398, 1189)
+        Me.Controls.Add(Me.PanelHemisphere)
         Me.Controls.Add(Me.LB_SelMode)
         Me.Controls.Add(Me.TabControl1)
         Me.Controls.Add(Me.PictureBox2)
@@ -3057,4 +3102,8 @@ Partial Class F_Main
     Friend WithEvents LStar As Label
     Friend WithEvents LStar2 As Label
     Friend WithEvents cbUse2ndAmdm As CheckBox
+    Friend WithEvents PanelHemisphere As Panel
+    Friend WithEvents LB_Hemisphere As Label
+    Friend WithEvents RB_HemiNorth As RadioButton
+    Friend WithEvents RB_HemiSouth As RadioButton
 End Class
