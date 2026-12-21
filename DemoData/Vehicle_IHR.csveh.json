@@ -1,0 +1,27 @@
+{
+  "Header": {
+    "Title": "VECTO-Air Drag Frankstein - tractor only",
+    "FileVersion": "1.0.2",
+    "AppVersion": "3.0.0",
+    "ModifiedDate": "2026.12.26 14:50:59",
+    "Strict": true,
+    "BodySchema": null,
+  },
+  "Body": {
+        "classCode":                    "4",
+        "configuration with trailer":   "no",
+        "TPMLM":                        16000,
+        "vVehMax":                      85,
+        "vehHeight":                    4.00,
+        "anemometerHeight":             4.55,
+        "testMass":                     9000,
+        "gearRatio_low":                "12.923",
+        "gearRatio_high":               "1.000",
+        "axleRatio":                    "2.920",
+        "fixedTransmission":            "yes",
+        "tqDriftLeft":                  ".01",
+        "tqDriftRight":                 ".01",
+        "tDriftZero":                   "3000",
+        "tDriftCheck":                  "8000",
+   }
+}

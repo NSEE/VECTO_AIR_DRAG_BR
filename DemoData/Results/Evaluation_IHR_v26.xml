@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tns:VectoInputDeclaration schemaVersion="2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2" xmlns:v2.0="urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v2.0" xmlns:v2.3="urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v2.3" xmlns:v2.6="urn:tugraz:ivt:VectoAPI:DeclarationDefinitions:v2.6" xmlns:tns="urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2" xsi:schemaLocation="urn:tugraz:ivt:VectoAPI:DeclarationComponent:v2.2 https://webgate.ec.europa.eu/CITnet/svn/VECTO/trunk/Share/XML/XSD/VectoComponent.xsd">
+  <tns:AirDrag>
+    <v2.0:Data xsi:type="v2.6:AirDragDataDeclarationType" id="AD-cfc25f3d97c448b2be3b">
+      <v2.6:Manufacturer>IHR</v2.6:Manufacturer>
+      <v2.6:Model>IHR - Fake data</v2.6:Model>
+      <v2.6:CertificationNumber>12345</v2.6:CertificationNumber>
+      <v2.6:Date>2026-12-21T18:30:59.0713765Z</v2.6:Date>
+      <v2.6:AppVersion>VECTO_Air_Drag_BR_1.0</v2.6:AppVersion>
+      <v2.6:CdxA_0>4.42</v2.6:CdxA_0>
+      <v2.6:DeltaCdxA_declared>0.00</v2.6:DeltaCdxA_declared>
+      <v2.6:DeltaTransferredCdxA>0.00</v2.6:DeltaTransferredCdxA>
+    </v2.0:Data>
+    <v2.0:Signature>
+      <Reference URI="#AD-cfc25f3d97c448b2be3b" xmlns="http://www.w3.org/2000/09/xmldsig#">
+        <Transforms>
+          <Transform Algorithm="urn:vecto:xml:2017:canonicalization" />
+          <Transform Algorithm="http://www.w3.org/2001/10/xml-exc-c14n#" />
+        </Transforms>
+        <DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256" />
+        <DigestValue>vk3t/OcQw+wzz+yTjcG01XOJO8eAJmz0yckeb4PIL3Y=</DigestValue>
+      </Reference>
+    </v2.0:Signature>
+  </tns:AirDrag>
+</tns:VectoInputDeclaration>

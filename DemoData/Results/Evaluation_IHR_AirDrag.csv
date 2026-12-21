@@ -1,0 +1,35 @@
+﻿# Resultfile Programm VECTO_Air_Drag_BR_1.0 (based on VECTO Air Drag 3.3.5) Comp 12/18/2026
+# Datafile LS1: ,C:\Users\Tevisa\Documents\GitHub\VECTO_AIR_DRAG_BR\DemoData\LS1_IHR.csdat
+# Datafile HS: ,C:\Users\Tevisa\Documents\GitHub\VECTO_AIR_DRAG_BR\DemoData\HS_IHR.csdat
+# Datafile LS2: ,C:\Users\Tevisa\Documents\GitHub\VECTO_AIR_DRAG_BR\DemoData\LS2_IHR.csdat
+#
+RESULTS CALCULATED IN DECLARATION MODE
+#
+# Results
+# fv_veh:,0.980960784313743,[-] calibration factor for vehicle speed
+# fv_pe:,1.00098039215689,[-] calibration factor for air speed (position error)
+# fa_pe:,1,[-] position error correction factor for measured air inflow angle (beta)
+# beta_ame:,0,[°] calibration factor for beta (misalignment)
+# t_amb_LS1:,20,[°] average ambient temperature during first low speed test
+# v_avg_LS:,10.7905686274504,[km/h] average vehicle speed used datasets low speed tests
+# v_avg_HS:,88.2864705882381,[km/h] average vehicle speed used datasets high speed test
+# CdxA(ß)_H1:,4.66828573417992,[m²] average CdxA before yaw angle correction for heading 1
+# beta_H1:,0,[°] average absolute yaw angle from high speed tests for heading 1
+# CdxA(ß)_H2:,4.46916167992004,[m²] average CdxA before yaw angle correction for heading 2
+# beta_H2:,0,[°] average absolute yaw angle from high speed tests for heading 2
+# CdxA(ß):,4.56872370704998,[m²] average CdxA before yaw angle correction
+# beta:,0,[°] average absolute yaw angle from high speed tests
+# delta_CdxA_beta:,0,[m²] correction of CdxA for yaw angle
+# CdxA(0)meas:,4.56872370704998,[m²] average measured CdxA for zero yaw angle
+# delta_CdxA_height:,0,[m²] correction of CdxA to reference vehicle height
+# delta_CdxA_anemo:,-0.15,[m²] CdxA influence from anemometer
+# CdxA(0):,4.42,[m²] average CdxA for zero yaw angle
+#
+# Validity criteria:
+# RRC:,Ok
+#
+SecID [-],DirID [-],HeadID [-],NumUsed [-],F0_singleMS [N],F0_singleMS_LS1 [N],F0_singleMS_LS2 [N],CdxA(ß)_ave_singleMS [m2],CdxA(0)_singleMS [m2],delta_CdxA_singleMS [m2],beta_ave_singleMS [°],RRC_singleMS [kg/t],RRC_singleMS_LS1 [kg/t],RRC_singleMS_LS2 [kg/t],valid_RRC [-],F2_singleMS [N/(m2/s2)],F2_singleMS_LS1 [N/(m2/s2)],F2_singleMS_LS2 [N/(m2/s2)]
+1,1,1,6,453.360486377814,453.374481146471,453.346491609156,3.96953165517808,3.96953165517808,0,0,5.13490187312055,5.13506038222303,5.13474336401808,1,2.38352330415171,2.38350003490017,2.38354657340325
+2,1,1,10,447.372784076586,447.386778845244,447.358789307928,5.08753818158102,5.08753818158102,0,0,5.06708329455868,5.06724180366117,5.06692478545621,1,3.05473393793346,3.05471066868192,3.05475720718499
+2,2,2,10,448.214433230764,448.228427999422,448.200438462107,4.93049213713579,4.93049213713579,0,0,5.07661607464905,5.07677458375153,5.07645756554658,1,2.96058771519823,2.96056444594669,2.96061098444977
+1,2,2,10,453.185608918139,453.199603686797,453.171614149482,4.00783122270428,4.00783122270428,0,0,5.13292115662181,5.13307966572429,5.13276264751933,1,2.40654739781737,2.40652412856583,2.40657066706891

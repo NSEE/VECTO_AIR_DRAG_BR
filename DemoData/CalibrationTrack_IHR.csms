@@ -1,0 +1,8 @@
+# trigger used (1=yes; 0=no),,,,,,,,
+0,,,,,,,,
+meas. section ID,direction ID,lenght,heading,lat start ,long start ,lat end ,long end ,altitude file
+# [id],[id],[m],[°],[mm.mm],[mm.mm],[mm.mm],[mm.mm],[-]
+1,1,250.145,180,-1749.737431,-3077.111988,-1749.872895,-3077.112362,TrackIHR_1_1.csalt
+2,1,250.145,180,-1749.872895,-3077.112362,-1750.008358,-3077.112737,TrackIHR_2_1.csalt
+2,2,250.145,0,-1750.008358,-3077.112737,-1749.872895,-3077.112362,TrackIHR_2_2.csalt
+1,2,250.145,0,-1749.872895,-3077.112362,-1749.737431,-3077.111988,TrackIHR_1_2.csalt
