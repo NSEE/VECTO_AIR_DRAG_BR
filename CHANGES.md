@@ -1,6 +1,6 @@
-VECTO-AirDrag: Changelog
-===================
-## VECTO_Air_Drag_BR_1.0 (2026-12-18) ##
+VECTO_Air_Drag_BR: Changelog
+============================
+## VECTO_Air_Drag_BR_1.0 (2026-12-21) ##
 First Brazilian version, based on VECTO Air Drag v3.3.5 (European Commission).
 
 ### Versioning ###
@@ -13,6 +13,20 @@ First Brazilian version, based on VECTO Air Drag v3.3.5 (European Commission).
 
 ### Bug fixes ###
 - Handle the 0°/360° transition when comparing and averaging headings (tracks aligned north/south).
+
+### Demo data ###
+- Replace the European demo data with the IHR data set for a test track in the southern hemisphere (negative latitudes, north–south track with headings 0°/180°, job `Evaluation_IHR.csjob.json` with hemisphere South). The data are synthetic, adjusted to pass all validity criteria, and intended for demonstration and testing only.
+
+### Documentation ###
+- User manual updated to VECTO_Air_Drag_BR 1.0 (`Docs/VECTO_AirDrag_UserManual_BR_1.0.pdf`, replaces the manual of v3.3.3): hemisphere selection, southern latitudes, UTM false northing, headings around 0°/360°, job property `southern_hemisphere`, new demo data, direct start, no license file, new screenshots, new section 6.7 "Differences to the European version" and support via GitHub issues.
+- `Docs/GitHub Issues Quick Start Guide.pdf` replaces the JIRA Quick Start Guide.
+- README.md and BUILD.md rewritten for VECTO_Air_Drag_BR (installation, differences to the European version, support, build and release).
+- Release notes: `Docs/convert_release_notes.py` generates the PDF without pandoc/weasyprint.
+
+---
+
+# VECTO Air Drag (European Commission) #
+The versions below are the European versions of VECTO Air Drag, on which VECTO_Air_Drag_BR is based.
 
 ## v3.3.5 (2025-12-09) ##
 

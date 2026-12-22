@@ -25,6 +25,7 @@ Partial Class F_JIRA
         Me.OK_Button = New System.Windows.Forms.Button()
         Me.GroupBox1 = New System.Windows.Forms.GroupBox()
         Me.LinkLabel3 = New System.Windows.Forms.LinkLabel()
+        Me.LinkLabel1 = New System.Windows.Forms.LinkLabel()
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Button1 = New System.Windows.Forms.Button()
         Me.GroupBox1.SuspendLayout()
@@ -42,13 +43,14 @@ Partial Class F_JIRA
         '
         'GroupBox1
         '
+        Me.GroupBox1.Controls.Add(Me.LinkLabel1)
         Me.GroupBox1.Controls.Add(Me.LinkLabel3)
         Me.GroupBox1.Controls.Add(Me.Label2)
         Me.GroupBox1.Location = New System.Drawing.Point(16, 106)
         Me.GroupBox1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
         Me.GroupBox1.Name = "GroupBox1"
         Me.GroupBox1.Padding = New System.Windows.Forms.Padding(4, 4, 4, 4)
-        Me.GroupBox1.Size = New System.Drawing.Size(548, 72)
+        Me.GroupBox1.Size = New System.Drawing.Size(548, 100)
         Me.GroupBox1.TabIndex = 3
         Me.GroupBox1.TabStop = False
         Me.GroupBox1.Text = "Help"
@@ -63,6 +65,17 @@ Partial Class F_JIRA
         Me.LinkLabel3.TabIndex = 18
         Me.LinkLabel3.TabStop = True
         Me.LinkLabel3.Text = "clayton@maua.br"
+        '
+        'LinkLabel1
+        '
+        Me.LinkLabel1.AutoSize = True
+        Me.LinkLabel1.Location = New System.Drawing.Point(8, 64)
+        Me.LinkLabel1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.LinkLabel1.Name = "LinkLabel1"
+        Me.LinkLabel1.Size = New System.Drawing.Size(330, 16)
+        Me.LinkLabel1.TabIndex = 19
+        Me.LinkLabel1.TabStop = True
+        Me.LinkLabel1.Text = "How to report an issue: GitHub Issues Quick Start Guide"
         '
         'Label2
         '
@@ -111,6 +124,7 @@ Partial Class F_JIRA
 	Friend WithEvents GroupBox1 As System.Windows.Forms.GroupBox
 	Friend WithEvents Label2 As System.Windows.Forms.Label
 	Friend WithEvents LinkLabel3 As System.Windows.Forms.LinkLabel
+	Friend WithEvents LinkLabel1 As System.Windows.Forms.LinkLabel
 	Friend WithEvents Button1 As System.Windows.Forms.Button
 
 End Class

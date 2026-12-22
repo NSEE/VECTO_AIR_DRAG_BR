@@ -12,12 +12,12 @@ Public Class F_JIRA
 		Me.Close()
 	End Sub
 
-	Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs)
-		Dim Jira_fname As String = joinPaths(MyPath, "Docs", "JIRA Quick Start Guide.pdf")
+	Private Sub LinkLabel1_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles LinkLabel1.LinkClicked
+		Dim guide_fname As String = joinPaths(MyPath, "Docs", "GitHub Issues Quick Start Guide.pdf")
 		Try
-			System.Diagnostics.Process.Start(Jira_fname)
+			System.Diagnostics.Process.Start(guide_fname)
 		Catch ex As Exception
-			logme(8, False, format("Failed opening JIRA Quick Start({0}) due to: {1}", Jira_fname, ex.Message), ex)
+			logme(8, False, format("Failed opening GitHub Issues Quick Start Guide({0}) due to: {1}", guide_fname, ex.Message), ex)
 		End Try
 	End Sub
 
